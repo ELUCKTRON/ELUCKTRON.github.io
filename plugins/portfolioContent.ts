@@ -1,38 +1,38 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import path from 'node:path'
 import type { Plugin } from 'vite'
+import { syncPlaceholders } from './assetPlaceholders.ts'
 import { buildPortfolio } from '../src/lib/content/buildPortfolio.ts'
 import { findCopyViolations } from '../src/lib/content/copyRules.ts'
 
 const VIRTUAL_ID = 'virtual:portfolio'
 const RESOLVED_ID = `\0${VIRTUAL_ID}`
 
-/** Every image path in the content (fields named photo or image). */
-function collectImages(value: unknown, found: string[] = []): string[] {
-  if (Array.isArray(value)) value.forEach((entry) => collectImages(entry, found))
-  else if (value && typeof value === 'object') {
-    for (const [key, entry] of Object.entries(value)) {
-      if ((key === 'photo' || key === 'image') && typeof entry === 'string') found.push(entry)
-      else collectImages(entry, found)
-    }
-  }
-  return found
-}
-
 /**
  * Reads content/userdata.md at build time and exposes it as `import portfolio from 'virtual:portfolio'`.
  * Any parse, validation or copy-rule error fails dev and build with the file and line.
- * Images referenced but not yet in public/assets/ are listed (they render as placeholders).
+ * In dev, missing files in public/assets/ get a ".tmp" reminder (see assetPlaceholders.ts).
  */
 export function portfolioContent(file = 'content/userdata.md'): Plugin {
   let absolute = ''
   let assetsDir = ''
+  let serving = false
+  let outDir = ''
 
   return {
     name: 'portfolio-content',
     configResolved(config) {
       absolute = path.resolve(config.root, file)
       assetsDir = path.resolve(config.publicDir, 'assets')
+      serving = config.command === 'serve'
+      outDir = path.resolve(config.root, config.build.outDir)
+    },
+    // Vite copies public/ as is: drop the .tmp reminders from the build output.
+    closeBundle() {
+      if (serving || !existsSync(outDir)) return
+      for (const entry of readdirSync(outDir, { recursive: true, encoding: 'utf8' })) {
+        if (entry.endsWith('.tmp')) rmSync(path.join(outDir, entry))
+      }
     },
     resolveId(id) {
       return id === VIRTUAL_ID ? RESOLVED_ID : undefined
@@ -57,19 +57,21 @@ export function portfolioContent(file = 'content/userdata.md'): Plugin {
       if (result.todos || result.drafts) {
         this.info(`${result.todos} todo note(s), ${result.drafts} draft item(s) hidden`)
       }
+      // In dev, keep a ".tmp" reminder next to every missing file (git-ignored, never deployed).
+      if (serving) {
+        const missing = syncPlaceholders(result.portfolio, assetsDir)
+        if (missing.length) {
+          this.info(
+            `${missing.length} asset file(s) still missing, see public/assets/_MISSING-FILES.tmp`,
+          )
+        }
+      }
+
       // A CV link must never point to a missing file: drop it until the PDF is added.
       const cv = result.portfolio.profile.cv
       if (cv && !existsSync(path.join(assetsDir, cv))) {
         delete result.portfolio.profile.cv
-        this.info(`CV not added yet, download button hidden: public/assets/${cv}`)
-      }
-
-      const missing = collectImages(result.portfolio).filter(
-        (image) => !existsSync(path.join(assetsDir, image)),
-      )
-      if (missing.length) {
-        const list = missing.map((image) => `  public/assets/${image}`).join('\n')
-        this.info(`${missing.length} image(s) not added yet (placeholders shown):\n${list}`)
+        if (!serving) this.info(`CV not added yet, download button hidden: public/assets/${cv}`)
       }
 
       return `export default ${JSON.stringify(result.portfolio)}`

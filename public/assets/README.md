@@ -11,7 +11,11 @@ for example `- image: timeline/eit-food.jpg` means `public/assets/timeline/eit-f
 | `projects/<slug>/` | `cover.jpg` and any screenshots for a project or hackathon page |
 | `coursework/` | images for coursework entries |
 
-- `npm run dev` and `npm run build` list every image that is referenced but still missing.
+- Every missing file has a reminder next to where it goes: the real name plus `.tmp`
+  (for example `cv/saeed-khanloo-cv.pdf.tmp`). Each reminder says what the file is, where it
+  shows and what size to use. `_MISSING-FILES.tmp` lists them all with a count.
+- Reminders are refreshed by `npm run dev` and `npm run assets`, and deleted once the real file
+  is in place. They are git-ignored and never published.
 - Until a file exists, its spot shows an empty frame (in dev the frame shows the expected path).
 - Use `.jpg` or `.webp` for photos, around 1600 px on the long side, under 400 KB.
 - Everything in this folder is public. Do not add documents with personal data: check that the
