@@ -2,6 +2,7 @@ import type { ComponentType } from 'react'
 import type { Section, SectionKey } from '@/types/portfolio'
 import AboutSection from './about/AboutSection'
 import CourseworkSection from './coursework/CourseworkSection'
+import ExperienceSection from './experience/ExperienceSection'
 import HackathonsSection from './hackathons/HackathonsSection'
 import HeroSection from './hero/HeroSection'
 import NewsSection from './news/NewsSection'
@@ -23,6 +24,7 @@ const registry: Partial<Record<SectionKey, ComponentType<SectionProps>>> = {
   hackathons: HackathonsSection,
   projects: ProjectsSection,
   coursework: CourseworkSection,
+  experience: ExperienceSection,
 }
 
 export function getSectionComponent(key: SectionKey): ComponentType<SectionProps> {
