@@ -7,12 +7,6 @@ import GenomeTimeline from './GenomeTimeline'
 import KindMarker from './KindMarker'
 import { KIND_META, KIND_ORDER } from './kinds'
 
-// Open on the newest event that has happened, not on an upcoming one.
-const initialIndex = Math.max(
-  0,
-  timeline.findIndex((event) => !event.upcoming),
-)
-
 export default function NewsSection({ page }: PageProps) {
   const wide = useMediaQuery('(min-width: 768px)')
   const kindsInUse = KIND_ORDER.filter((kind) => timeline.some((event) => event.kind === kind))
@@ -30,11 +24,7 @@ export default function NewsSection({ page }: PageProps) {
           </li>
         ))}
       </ul>
-      {wide ? (
-        <GenomeTimeline events={timeline} initialIndex={initialIndex} />
-      ) : (
-        <GenomeList events={timeline} initialIndex={initialIndex} />
-      )}
+      {wide ? <GenomeTimeline events={timeline} /> : <GenomeList events={timeline} />}
     </PageShell>
   )
 }

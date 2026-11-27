@@ -1,7 +1,8 @@
-import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { useNavigate } from 'react-router'
 import { cn } from '@/lib/utils'
 import type { TimelineEntry } from '@/data/timelineData'
-import EventDetails from './EventDetails'
+import EventHoverCard from './EventHoverCard'
 import HelixCanvas from './HelixCanvas'
 import KindMarker from './KindMarker'
 
@@ -12,14 +13,19 @@ const TOP = 8
 
 const positionOf = (index: number) => PADDING + index * SPACING
 
-interface GenomeTimelineProps {
-  events: TimelineEntry[]
-  initialIndex: number
+interface Preview {
+  index: number
+  anchor: DOMRect
 }
 
-/** Desktop: a horizontal helix, newest on the left. Hover, focus, drag or arrow keys move through time. */
-export default function GenomeTimeline({ events, initialIndex }: GenomeTimelineProps) {
-  const [selected, setSelected] = useState(initialIndex)
+/**
+ * Desktop: a horizontal helix, newest on the left.
+ * Hover or focus a gene to preview it, click (or Enter) to open it. Drag or arrow keys move through time.
+ */
+export default function GenomeTimeline({ events }: { events: TimelineEntry[] }) {
+  const navigate = useNavigate()
+  const [preview, setPreview] = useState<Preview>()
+  const [focused, setFocused] = useState(0)
   const scrollerRef = useRef<HTMLDivElement>(null)
   const markerRefs = useRef<(HTMLButtonElement | null)[]>([])
   const drag = useRef({ active: false, moved: false, startX: 0, startScroll: 0 })
@@ -32,29 +38,60 @@ export default function GenomeTimeline({ events, initialIndex }: GenomeTimelineP
         pos: positionOf(index),
         kind: event.kind,
         upcoming: event.upcoming,
-        active: index === selected,
+        active: index === preview?.index,
       })),
-    [events, selected],
+    [events, preview?.index],
   )
 
-  const focusMarker = (index: number) => {
+  const show = (index: number) => {
+    const marker = markerRefs.current[index]?.querySelector('[data-marker]')
+    if (marker) setPreview({ index, anchor: marker.getBoundingClientRect() })
+  }
+  const hide = () => setPreview(undefined)
+
+  // The card floats in the window: keep it on its gene while the page or the track scrolls.
+  const previewIndex = preview?.index
+  useEffect(() => {
+    if (previewIndex === undefined) return
+    const scroller = scrollerRef.current
+    let frame = 0
+    const follow = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const marker = markerRefs.current[previewIndex]?.querySelector('[data-marker]')
+        if (marker) setPreview({ index: previewIndex, anchor: marker.getBoundingClientRect() })
+      })
+    }
+    window.addEventListener('scroll', follow, { passive: true })
+    scroller?.addEventListener('scroll', follow, { passive: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', follow)
+      scroller?.removeEventListener('scroll', follow)
+    }
+  }, [previewIndex])
+
+  const moveFocus = (index: number) => {
     const next = Math.max(0, Math.min(events.length - 1, index))
-    setSelected(next)
+    setFocused(next)
     const marker = markerRefs.current[next]
     marker?.focus({ preventScroll: true })
-    marker?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' })
+    marker?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' })
+    show(next)
   }
 
   const onKeyDown = (event: KeyboardEvent) => {
     const keys: Record<string, number> = {
-      ArrowRight: selected + 1,
-      ArrowLeft: selected - 1,
+      ArrowRight: focused + 1,
+      ArrowLeft: focused - 1,
       Home: 0,
       End: events.length - 1,
     }
     if (event.key in keys) {
       event.preventDefault()
-      focusMarker(keys[event.key])
+      moveFocus(keys[event.key])
+    } else if (event.key === 'Escape') {
+      hide()
     }
   }
 
@@ -89,7 +126,7 @@ export default function GenomeTimeline({ events, initialIndex }: GenomeTimelineP
           onPointerUp={endDrag}
           onPointerLeave={endDrag}
           onClickCapture={(event) => {
-            // A drag that ends on a marker is not a click.
+            // A drag that ends on a gene is not a click.
             if (drag.current.moved) {
               event.stopPropagation()
               drag.current.moved = false
@@ -107,10 +144,10 @@ export default function GenomeTimeline({ events, initialIndex }: GenomeTimelineP
             />
             <ol aria-label="Events, newest first" onKeyDown={onKeyDown}>
               {events.map((event, index) => {
-                const active = index === selected
+                const active = index === preview?.index
                 return (
                   <li
-                    key={`${event.date}-${event.title}`}
+                    key={event.slug}
                     className="absolute -translate-x-1/2"
                     style={{ left: positionOf(index), top: TOP }}
                   >
@@ -119,16 +156,20 @@ export default function GenomeTimeline({ events, initialIndex }: GenomeTimelineP
                         markerRefs.current[index] = element
                       }}
                       type="button"
-                      tabIndex={active ? 0 : -1}
-                      aria-current={active ? 'true' : undefined}
-                      aria-controls="news-details"
-                      onPointerEnter={() => setSelected(index)}
-                      onFocus={() => setSelected(index)}
-                      onClick={() => setSelected(index)}
-                      className="group grid place-items-center rounded-full focus-visible:outline-none"
+                      tabIndex={index === focused ? 0 : -1}
+                      onPointerEnter={() => show(index)}
+                      onPointerLeave={hide}
+                      onFocus={() => {
+                        setFocused(index)
+                        show(index)
+                      }}
+                      onBlur={hide}
+                      onClick={() => navigate(event.href)}
+                      className="group grid cursor-pointer place-items-center rounded-full focus-visible:outline-none"
                       style={{ height: THICKNESS, width: 44 }}
                     >
                       <span
+                        data-marker
                         className={cn(
                           'grid size-9 place-items-center rounded-full transition-[transform,background-color] duration-200 group-focus-visible:ring-3 group-focus-visible:ring-ring/60',
                           active ? 'scale-125 bg-background/90' : 'bg-background/60',
@@ -137,7 +178,7 @@ export default function GenomeTimeline({ events, initialIndex }: GenomeTimelineP
                         <KindMarker kind={event.kind} hollow={event.upcoming} />
                       </span>
                       <span className="sr-only">
-                        {event.label}: {event.title}
+                        {event.label}: {event.title}. {event.description[0]}
                       </span>
                     </button>
                     <span
@@ -162,12 +203,11 @@ export default function GenomeTimeline({ events, initialIndex }: GenomeTimelineP
       </div>
 
       <p className="mt-2 font-mono text-xs text-muted-foreground">
-        Newest on the left. Hover, drag or use the arrow keys to go back in time.
+        Newest on the left. Hover a gene to preview it, click to open it. Drag or use the arrow keys
+        to go back in time.
       </p>
 
-      <div id="news-details" className="mt-10 min-h-64 border-t border-border pt-10">
-        <EventDetails event={events[selected]} />
-      </div>
+      {preview && <EventHoverCard event={events[preview.index]} anchor={preview.anchor} />}
     </div>
   )
 }

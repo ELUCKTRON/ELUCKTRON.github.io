@@ -1,20 +1,14 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { cn } from '@/lib/utils'
+import { Link } from 'react-router'
+import AssetImage from '@/components/ui/AssetImage'
 import type { TimelineEntry } from '@/data/timelineData'
-import EventDetails from './EventDetails'
 import HelixCanvas from './HelixCanvas'
 import KindMarker from './KindMarker'
 
 const COLUMN = 84
 
-interface GenomeListProps {
-  events: TimelineEntry[]
-  initialIndex: number
-}
-
-/** Phones: a vertical helix down the left edge, events beside it. Tap an event to open it. */
-export default function GenomeList({ events, initialIndex }: GenomeListProps) {
-  const [open, setOpen] = useState(initialIndex)
+/** Phones: a vertical helix down the left edge, each event beside it. Tap an event to open it. */
+export default function GenomeList({ events }: { events: TimelineEntry[] }) {
   const listRef = useRef<HTMLOListElement>(null)
   const markerRefs = useRef<(HTMLSpanElement | null)[]>([])
   const [layout, setLayout] = useState({ length: 0, positions: [] as number[] })
@@ -45,9 +39,9 @@ export default function GenomeList({ events, initialIndex }: GenomeListProps) {
         pos: layout.positions[index] ?? 0,
         kind: event.kind,
         upcoming: event.upcoming,
-        active: index === open,
+        active: false,
       })),
-    [events, layout.positions, open],
+    [events, layout.positions],
   )
 
   return (
@@ -60,52 +54,46 @@ export default function GenomeList({ events, initialIndex }: GenomeListProps) {
         className="absolute top-0 left-0"
       />
       <ol ref={listRef} aria-label="Events, newest first" className="relative">
-        {events.map((event, index) => {
-          const expanded = index === open
-          const panelId = `news-event-${index}`
-          return (
-            <li
-              key={`${event.date}-${event.title}`}
-              className="grid gap-x-3 py-4"
-              style={{ gridTemplateColumns: `${COLUMN}px minmax(0, 1fr)` }}
+        {events.map((event, index) => (
+          <li
+            key={event.slug}
+            className="grid gap-x-3 py-3"
+            style={{ gridTemplateColumns: `${COLUMN}px minmax(0, 1fr)` }}
+          >
+            <span className="flex justify-center pt-3">
+              <span
+                ref={(element) => {
+                  markerRefs.current[index] = element
+                }}
+                className="grid size-8 place-items-center rounded-full bg-background/85"
+              >
+                <KindMarker kind={event.kind} hollow={event.upcoming} />
+              </span>
+            </span>
+            <Link
+              to={event.href}
+              className="flex min-w-0 gap-3 rounded-md p-2 transition-colors hover:bg-card focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:bg-card"
             >
-              <span className="flex justify-center pt-1.5">
-                <span
-                  ref={(element) => {
-                    markerRefs.current[index] = element
-                  }}
-                  className={cn(
-                    'grid size-8 place-items-center rounded-full bg-background/85 transition-transform',
-                    expanded && 'scale-125',
-                  )}
-                >
-                  <KindMarker kind={event.kind} hollow={event.upcoming} />
+              <span className="min-w-0 flex-1">
+                <span className="block font-mono text-xs text-muted-foreground">
+                  {event.upcoming ? `Upcoming, ${event.label}` : event.label}
+                </span>
+                <span className="mt-1 block font-heading text-lg leading-snug">{event.title}</span>
+                <span className="mt-1 line-clamp-2 block text-sm text-muted-foreground">
+                  {event.description[0]}
                 </span>
               </span>
-              <div className="min-w-0">
-                <button
-                  type="button"
-                  aria-expanded={expanded}
-                  aria-controls={panelId}
-                  onClick={() => setOpen(expanded ? -1 : index)}
-                  className="w-full rounded-sm text-left focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-                >
-                  <span className="block font-mono text-xs text-muted-foreground">
-                    {event.label}
-                  </span>
-                  <span className="mt-1 block font-heading text-lg leading-snug">
-                    {event.title}
-                  </span>
-                </button>
-                {expanded && (
-                  <div id={panelId} className="mt-4 animate-in fade-in">
-                    <EventDetails event={event} showTitle={false} />
-                  </div>
-                )}
-              </div>
-            </li>
-          )
-        })}
+              {event.image && (
+                <AssetImage
+                  src={event.image}
+                  alt=""
+                  aspect="aspect-square"
+                  className="w-16 shrink-0"
+                />
+              )}
+            </Link>
+          </li>
+        ))}
       </ol>
     </div>
   )

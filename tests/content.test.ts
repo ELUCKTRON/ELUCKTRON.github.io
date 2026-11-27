@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { buildPortfolio } from '../src/lib/content/buildPortfolio.ts'
 import { checkText, findCopyViolations } from '../src/lib/content/copyRules.ts'
 import { parseMarkdown, splitList } from '../src/lib/parser/parseMarkdown.ts'
+import { slugify } from '../src/utils/slugify.ts'
 
 const real = readFileSync(new URL('../content/userdata.md', import.meta.url), 'utf8')
 
@@ -156,6 +157,12 @@ describe('timeline', () => {
     expect(() => buildPortfolio(minimal('', event('E', '2026', '- image: ../secret.jpg')))).toThrow(
       /public\/assets/,
     )
+  })
+
+  it('gives every event in the real file its own page address', () => {
+    const { portfolio } = buildPortfolio(real)
+    const slugs = portfolio.timeline.map((e) => e.slug ?? slugify(e.title))
+    expect(new Set(slugs).size).toBe(slugs.length)
   })
 
   it('puts the upcoming item first in the real file', () => {
