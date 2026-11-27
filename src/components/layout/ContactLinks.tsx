@@ -14,7 +14,7 @@ const ICONS: Record<string, IconComponent> = {
 }
 
 const itemClass =
-  'inline-flex items-center gap-1 rounded-md px-1.5 py-1.5 transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none'
+  'inline-flex items-center gap-1 rounded-md px-1.5 py-1.5 text-highlight underline-offset-4 transition-colors hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none'
 
 /**
  * CV, GitHub, LinkedIn, Email. The CV item appears only when the build found the PDF
