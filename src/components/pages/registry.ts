@@ -1,6 +1,5 @@
 import type { ComponentType } from 'react'
 import type { Page, PageKey } from '@/types/portfolio'
-import AboutContent from './about/AboutContent'
 import EducationContent from './education/EducationContent'
 import ExperienceContent from './experience/ExperienceContent'
 import HomeContent from './home/HomeContent'
@@ -22,7 +21,6 @@ const registry: Partial<Record<PageKey, ComponentType<PageProps>>> = {
   projects: ProjectsContent,
   experience: ExperienceContent,
   education: EducationContent,
-  about: AboutContent,
 }
 
 export function getPageComponent(key: PageKey): ComponentType<PageProps> {

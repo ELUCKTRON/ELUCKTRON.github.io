@@ -18,7 +18,7 @@
 # Pages
 
 <!--
-  The site's pages, in menu order. key: home | news | projects | experience | education | about.
+  The site's pages, in menu order. key: home | news | projects | education | experience.
   nav: false keeps a page out of the menu. intro: optional lead line under the page title.
 -->
 
@@ -33,15 +33,12 @@
 ## Projects
 - key: projects
 
-## Experience
-- key: experience
-
 ## Education
 - key: education
 - intro: Everything I have studied so far, newest first.
 
-## About
-- key: about
+## Experience
+- key: experience
 
 # Profile
 
@@ -601,7 +598,7 @@ move them out.
 ## Software Development Intern
 - org: ELTE Faculty of Informatics (Cybersecurity Lab)
 - period: Mar 2026 to May 2026
-- summary: Built and deployed the lab portal.
+- summary: Built and deployed the lab portal, during the sixth and last semester of my BSc.
 - project: elte-cybersec-portal
 
 ## Blockchain Technology Educator

@@ -1,7 +1,7 @@
 import { z } from 'zod'
 
 /** Keys of the site's pages. The page registry maps each key to a component; "home" is "/". */
-export const PAGE_KEYS = ['home', 'news', 'projects', 'experience', 'education', 'about'] as const
+export const PAGE_KEYS = ['home', 'news', 'projects', 'education', 'experience'] as const
 
 const text = z.string().trim().min(1)
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'use lowercase-words-with-dashes')
