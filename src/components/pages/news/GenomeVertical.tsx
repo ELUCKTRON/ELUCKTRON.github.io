@@ -94,7 +94,7 @@ export default function GenomeVertical({ events }: { events: TimelineEntry[] }) 
 
   return (
     <div>
-      <p className="mb-8 font-mono text-xs text-muted-foreground">
+      <p className="mb-10 text-center font-mono text-xs text-muted-foreground">
         Newest at the top. Hover a gene to preview it, click to open it. Up and Down keys move
         through time.
       </p>

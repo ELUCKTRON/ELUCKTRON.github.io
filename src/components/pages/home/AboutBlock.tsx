@@ -6,7 +6,7 @@ export default function AboutBlock() {
 
   return (
     <section aria-labelledby="about-title" className="mt-24">
-      <h2 id="about-title" className="text-3xl">
+      <h2 id="about-title" className="text-center text-3xl">
         About me
       </h2>
       <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">

@@ -51,7 +51,7 @@ export default function ProjectsSection({ page }: PageProps) {
 
       {moreProjects.length > 0 && (
         <div className="mt-20">
-          <h3 className="text-2xl">More projects</h3>
+          <h2 className="text-center text-2xl">More projects</h2>
           <ul className="mt-6 divide-y divide-border border-y border-border">
             {moreProjects.map((project) => (
               <li

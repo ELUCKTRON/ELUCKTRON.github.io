@@ -8,7 +8,7 @@ export default function EducationContent({ page }: PageProps) {
     <PageShell page={page}>
       <ul
         aria-label="Legend"
-        className="-mt-4 mb-12 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-muted-foreground"
+        className="mb-14 flex flex-wrap justify-center gap-x-6 gap-y-2 font-mono text-xs text-muted-foreground"
       >
         <li className="flex items-center gap-2">
           <span className="h-4 w-1.5 bg-primary [clip-path:polygon(0_0,100%_0,100%_100%,50%_75%,0_100%)]" />

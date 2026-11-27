@@ -7,17 +7,22 @@ interface PageShellProps {
   children: ReactNode
 }
 
-/** Common frame of a page: title, optional intro line, content. */
+/**
+ * Common frame of a page. The menu already shows which page is open, so the title is only
+ * for screen readers and the browser tab; the optional intro line sits centred on top.
+ */
 export default function PageShell({ page, children }: PageShellProps) {
   useDocumentTitle(page.title)
 
   return (
-    <div className="mx-auto max-w-6xl px-5 pt-14 pb-24 sm:pt-20">
-      <h1 className="text-4xl sm:text-5xl">{page.title}</h1>
+    <div className="mx-auto max-w-6xl px-5 pt-12 pb-24 sm:pt-16">
+      <h1 className="sr-only">{page.title}</h1>
       {page.intro && (
-        <p className="mt-4 max-w-2xl text-lg text-pretty text-muted-foreground">{page.intro}</p>
+        <p className="mx-auto max-w-2xl text-center text-lg text-pretty text-muted-foreground">
+          {page.intro}
+        </p>
       )}
-      <div className="mt-12">{children}</div>
+      <div className={page.intro ? 'mt-10' : undefined}>{children}</div>
     </div>
   )
 }

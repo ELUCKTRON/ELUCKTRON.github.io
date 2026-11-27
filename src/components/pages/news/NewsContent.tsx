@@ -13,7 +13,7 @@ export default function NewsSection({ page }: PageProps) {
 
   return (
     <PageShell page={page}>
-      <ul aria-label="Event kinds" className="mb-10 flex flex-wrap gap-x-6 gap-y-2">
+      <ul aria-label="Event kinds" className="mb-6 flex flex-wrap justify-center gap-x-6 gap-y-2">
         {kindsInUse.map((kind) => (
           <li
             key={kind}

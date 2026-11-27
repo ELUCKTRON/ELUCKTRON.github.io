@@ -4,7 +4,7 @@ import { awards, footnotes, notes } from '@/data/recognitionData'
 export default function RecognitionBlock() {
   return (
     <section aria-labelledby="recognition-title" className="mt-24">
-      <h2 id="recognition-title" className="text-3xl">
+      <h2 id="recognition-title" className="text-center text-3xl">
         Recognition
       </h2>
       <ul className="mt-8 divide-y divide-border border-y border-border">
