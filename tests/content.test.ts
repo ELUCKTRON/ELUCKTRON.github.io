@@ -6,8 +6,8 @@ import { parseMarkdown, splitList } from '../src/lib/parser/parseMarkdown.ts'
 
 const real = readFileSync(new URL('../content/userdata.md', import.meta.url), 'utf8')
 
-/** Smallest valid file, with `extra` appended inside the Projects collection. */
-function minimal(extraProject = '') {
+/** Smallest valid file, with extra lines appended inside the Projects or Timeline collection. */
+function minimal(extraProject = '', timeline = '') {
   return `
 # Sections
 ## Home
@@ -24,7 +24,8 @@ function minimal(extraProject = '') {
 Text.
 ### Contact
 Text.
-# Now
+# Timeline
+${timeline}
 # Hackathons
 # Projects
 ## One
@@ -131,6 +132,37 @@ describe('builder', () => {
 
   it('rejects links that are not https, mailto, section or route', () => {
     expect(() => buildPortfolio(minimal('- link: Old | http://x.dev'))).toThrow(/Link target/)
+  })
+})
+
+describe('timeline', () => {
+  const event = (title: string, date: string, extra = '') =>
+    `## ${title}\n- date: ${date}\n- kind: study\n${extra}\n### Description\nText.\n`
+
+  it('validates dates and kinds', () => {
+    expect(() => buildPortfolio(minimal('', event('Bad', '2026-13')))).toThrow(/YYYY/)
+    expect(() =>
+      buildPortfolio(minimal('', event('Bad', '2026').replace('study', 'party'))),
+    ).toThrow(/"kind" in "Bad"/)
+  })
+
+  it('rejects links to unknown hackathons', () => {
+    expect(() => buildPortfolio(minimal('', event('E', '2026', '- hackathon: nope')))).toThrow(
+      /unknown hackathon "nope"/,
+    )
+  })
+
+  it('rejects image paths outside public/assets', () => {
+    expect(() => buildPortfolio(minimal('', event('E', '2026', '- image: ../secret.jpg')))).toThrow(
+      /public\/assets/,
+    )
+  })
+
+  it('puts the upcoming item first in the real file', () => {
+    const { portfolio } = buildPortfolio(real)
+    const newest = [...portfolio.timeline].sort((a, b) => b.date.localeCompare(a.date))[0]
+    expect(newest.upcoming).toBe(true)
+    expect(portfolio.timeline.length).toBeGreaterThan(10)
   })
 })
 

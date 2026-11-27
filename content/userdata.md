@@ -2,8 +2,8 @@
   userdata.md: the only file to edit when site content changes.
 
   Format
-    # Collection        Sections, Profile, Now, Hackathons, Projects, Experience,
-                        Education, Skills, Recognition
+    # Collection        Sections, Profile, Timeline, Hackathons, Projects, Coursework,
+                        Experience, Education, Skills, Recognition
     ## Item title       one entry
     - key: value        a field. Some keys take a comma list, some can repeat.
     ### Block          a list ("- " lines) or paragraphs, depending on the block
@@ -26,14 +26,17 @@
 ## About
 - key: about
 
-## Now
-- key: now
+## News
+- key: news
 
 ## Hackathons
 - key: hackathons
 
 ## Projects
 - key: projects
+
+## Coursework
+- key: coursework
 
 ## Experience
 - key: experience
@@ -94,25 +97,189 @@ I'm looking for part-time work in Budapest, up to 30 hours a week, in person or 
 applied AI, computer vision, automation, autonomous systems, simulation or lab work. Email is
 the fastest way to reach me.
 
-# Now
+# Timeline
 
-<!-- One "##" per term. status: current | next. Update every semester. -->
+<!--
+  The News section (the genome). Newest first, sorted by date automatically.
+  - date: YYYY, YYYY-MM or YYYY-MM-DD (sort key)
+  - dateLabel: optional text shown instead of the date, e.g. Autumn 2026
+  - kind: study | course | work | hackathon | life (sets colour and shape)
+  - upcoming: true for things that have not started yet
+  - image: path inside public/assets/ (optional); imageAlt: describes it
+  - hackathon: <slug> or project: <slug> links the event to its page
+  ### Description is required.
+-->
 
-## Autumn 2026
-- status: current
-- updated: November 2026
-- item: Semester 1 of the AUSIR master's at ELTE: 3D Computer Vision, Principles of
-  Artificial Intelligence, Deep Network Development (an extra course), Introduction to
-  Vehicles and Sensors, I&E Basics, Business Development Lab I.
-- item: Planning the first hardware prototype of FridgeMate after the EIT Food win.
-- item: Part-time developer at the ELTE Cybersecurity Lab, continuing the work from my
-  internship with Dr. Mohammed Alshawki.
-- item: Demonstrator for the "Applications of Discrete Models" practice course at ELTE
-  Faculty of Informatics.
+## Next semester
+- date: 2027-02
+- dateLabel: Spring 2027
+- kind: course
+- upcoming: true
 
-## Spring 2027
-- status: next
-- item: Deep Reinforcement Learning, Intelligent Mobile Robots, Image and Video Processing.
+### Description
+Deep Reinforcement Learning, Intelligent Mobile Robots, and Image and Video Processing.
+
+## Planning the first FridgeMate prototype
+- date: 2026-11-27
+- dateLabel: Now
+- kind: hackathon
+- hackathon: fridgemate
+
+### Description
+After the EIT Food win I'm planning the first hardware prototype of FridgeMate. Nothing
+physical exists yet.
+
+## EIT Water CLICK BLUE: 2nd place
+- date: 2026-11-24
+- dateLabel: November 2026
+- kind: hackathon
+- hackathon: blupest
+- image: timeline/eit-water-click-blue.jpg
+- imageAlt: Final pitch of EIT Water CLICK BLUE 2026 at TU Wien
+
+### Description
+Final pitch at TU Wien in Vienna. Our team placed 2nd with BluPest, a community-run green
+floating space on Danube pontoons in Budapest. I made the canvas and the business plan.
+
+## EIT Food Challenge Labs Hungary: 1st place
+- date: 2026-11
+- dateLabel: November 2026
+- kind: hackathon
+- hackathon: fridgemate
+- image: timeline/eit-food-challenge-labs.jpg
+- imageAlt: EIT Food Challenge Labs Hungary 2026 in Budapest
+
+### Description
+Our team took 1st place with FridgeMate, a clip-on camera for any fridge. I designed the device
+and the two-stage on-device camera pipeline.
+
+## 3D Computer Vision
+- date: 2026-10
+- dateLabel: Autumn 2026
+- kind: course
+- project: point-cloud-segmentation
+- image: timeline/3d-computer-vision.jpg
+- imageAlt: Point cloud with fitted planes and a sphere in different colours
+
+### Description
+Fitting planes and spheres to point clouds with RANSAC, calibrating cameras and working through
+stereo geometry.
+
+## Deep Network Development
+- date: 2026-10
+- dateLabel: Autumn 2026
+- kind: course
+
+### Description
+Taken as an extra course in my first master's semester.
+
+## Demonstrator, Applications of Discrete Models
+- date: 2026-09-15
+- dateLabel: Autumn 2026
+- kind: work
+
+### Description
+I support students in the practice sessions of a course I took myself, at ELTE Faculty of
+Informatics.
+
+## Started the MSc in Autonomous Systems and Intelligent Robots
+- date: 2026-09
+- kind: study
+- image: timeline/msc-start.jpg
+- imageAlt: ELTE Faculty of Informatics in Budapest
+
+### Description
+EIT Digital Master School, double degree: first year at ELTE Budapest, second year at KTH
+Stockholm. Full tuition scholarship. Semester 1: 3D Computer Vision, Principles of Artificial
+Intelligence, Deep Network Development, Introduction to Vehicles and Sensors, I&E Basics and
+Business Development Lab I.
+
+## Finished the BSc in Computer Science
+- date: 2026-07
+- kind: study
+- project: what2wear
+- image: timeline/bsc-graduation.jpg
+- imageAlt: BSc graduation at ELTE
+
+### Description
+ELTE, 4.73/5.00, classification excellent. My thesis, What2Wear, was graded 5/5.
+
+## Part-time developer, ELTE Cybersecurity Lab
+- date: 2026-06
+- dateLabel: 2026
+- kind: work
+
+### Description
+Continued paid work for the lab after my internship.
+
+## Software development intern, ELTE Cybersecurity Lab
+- date: 2026-03
+- dateLabel: Mar to May 2026
+- kind: work
+- project: elte-cybersec-portal
+- image: timeline/cybersec-portal.jpg
+- imageAlt: The ELTE Cybersecurity Lab portal home page
+
+### Description
+Built and deployed the lab's public portal with Dr. Mohammed Alshawki: nine pages, a Markdown
+parser that turns repository READMEs into walkthroughs, and CI/CD to GitHub Pages.
+
+## What2Wear, my BSc thesis
+- date: 2025-12
+- dateLabel: Dec 2025 to Mar 2026
+- kind: study
+- project: what2wear
+- image: timeline/what2wear.jpg
+- imageAlt: What2Wear outfit suggestion screen
+
+### Description
+An app that suggests outfits from your own wardrobe based on the weather and the day. The model
+proposes, the code validates: every AI call is checked against a strict schema.
+
+## Arena Battle Sim
+- date: 2024-11
+- kind: study
+- project: arena-battle-sim
+
+### Description
+A real-time arena simulation in Java where every character runs on its own schedule.
+
+## Started the BSc in Computer Science
+- date: 2023-09
+- kind: study
+
+### Description
+Eötvös Loránd University in Budapest, taught in English. 180 credits in six semesters, on
+time.
+
+## Blockchain technology educator
+- date: 2017
+- dateLabel: 2017 to 2023
+- kind: work
+
+### Description
+Taught blockchain fundamentals, self-custody wallet security and practical risk management,
+one-to-one and in groups.
+
+## Amore Café, Tehran
+- date: 2015
+- dateLabel: 2015 to 2020
+- kind: life
+- image: timeline/amore-cafe.jpg
+- imageAlt: Amore Café in Tehran
+
+### Description
+Founded and ran my own café for five years. Hired and trained a team of 10+, handled suppliers,
+inventory and budget, and grew its Instagram to 13.5K followers. It closed in March 2020 when
+COVID shut hospitality down.
+
+## Associate degree, Electrical Technology (Power)
+- date: 2011
+- dateLabel: 2011 to 2014
+- kind: study
+
+### Description
+Sadra University, Tehran.
 
 # Hackathons
 

@@ -11,12 +11,12 @@ import {
   EducationSchema,
   ExperienceSchema,
   HackathonSchema,
-  NowPeriodSchema,
   PortfolioSchema,
   ProfileSchema,
   ProjectSchema,
   SectionSchema,
   SkillGroupSchema,
+  TimelineEventSchema,
   type Link,
   type Portfolio,
 } from './schema.ts'
@@ -92,15 +92,21 @@ const SPECS: Record<string, CollectionSpec> = {
     },
     schema: ProfileSchema,
   },
-  Now: {
-    key: 'now',
+  Timeline: {
+    key: 'timeline',
     titleAs: 'title',
     fields: {
-      status: { kind: 'text' },
-      updated: { kind: 'text' },
-      item: { kind: 'repeat', as: 'items' },
+      date: { kind: 'text' },
+      dateLabel: { kind: 'text' },
+      kind: { kind: 'text' },
+      upcoming: { kind: 'bool' },
+      image: { kind: 'text' },
+      imageAlt: { kind: 'text' },
+      hackathon: { kind: 'text' },
+      project: { kind: 'text' },
     },
-    schema: NowPeriodSchema,
+    blocks: { Description: { key: 'description', kind: 'prose' } },
+    schema: TimelineEventSchema,
   },
   Hackathons: {
     key: 'hackathons',
@@ -203,6 +209,7 @@ const SPECS: Record<string, CollectionSpec> = {
 /** Values filled in when a key is left out, so the file stays short. */
 const DEFAULTS: Partial<Record<keyof Portfolio, Record<string, unknown>>> = {
   sections: { nav: true },
+  timeline: { upcoming: false },
   projects: { featured: false },
   experience: { current: false },
   education: { compact: false },
@@ -347,6 +354,14 @@ function checkReferences(portfolio: Portfolio, lineOf: (key: string) => number) 
   const hackathons = new Set(portfolio.hackathons.map((h) => h.slug))
   const sections = new Set(portfolio.sections.map((s) => s.key as string))
 
+  for (const event of portfolio.timeline) {
+    if (event.hackathon && !hackathons.has(event.hackathon)) {
+      throw new ContentError(`"${event.title}" points to unknown hackathon "${event.hackathon}".`, lineOf('timeline'))
+    }
+    if (event.project && !projects.has(event.project)) {
+      throw new ContentError(`"${event.title}" points to unknown project "${event.project}".`, lineOf('timeline'))
+    }
+  }
   for (const job of portfolio.experience) {
     if (job.project && !projects.has(job.project)) {
       throw new ContentError(`"${job.title}" points to unknown project "${job.project}".`, lineOf('experience'))

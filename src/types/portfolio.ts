@@ -4,7 +4,6 @@ export type {
   Experience,
   Hackathon,
   Link,
-  NowPeriod,
   Portfolio,
   Profile,
   Project,
@@ -12,4 +11,6 @@ export type {
   SectionKey,
   SkillGroup,
   Status,
+  TimelineEvent,
+  TimelineKind,
 } from '@/lib/content/schema'

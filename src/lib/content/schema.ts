@@ -4,9 +4,10 @@ import { z } from 'zod'
 export const SECTION_KEYS = [
   'hero',
   'about',
-  'now',
+  'news',
   'hackathons',
   'projects',
+  'coursework',
   'experience',
   'education',
   'skills',
@@ -58,11 +59,23 @@ export const ProfileSchema = z.object({
   contact: paragraphs.min(1),
 })
 
-export const NowPeriodSchema = z.object({
+export const TIMELINE_KINDS = ['study', 'course', 'work', 'hackathon', 'life'] as const
+
+export const TimelineEventSchema = z.object({
   title: text,
-  status: z.enum(['current', 'next']),
-  updated: text.optional(),
-  items: list.min(1),
+  /** Sort key: YYYY, YYYY-MM or YYYY-MM-DD. Newest is shown first. */
+  date: z
+    .string()
+    .regex(/^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/, 'use YYYY, YYYY-MM or YYYY-MM-DD'),
+  /** What visitors see instead of the formatted date, e.g. "Autumn 2026". */
+  dateLabel: text.optional(),
+  kind: z.enum(TIMELINE_KINDS),
+  upcoming: z.boolean(),
+  image: assetPath.optional(),
+  imageAlt: text.optional(),
+  hackathon: slug.optional(),
+  project: slug.optional(),
+  description: paragraphs.min(1),
 })
 
 export const HackathonSchema = z.object({
@@ -146,7 +159,7 @@ export const AwardSchema = z.object({
 export const PortfolioSchema = z.object({
   sections: z.array(SectionSchema).min(1),
   profile: ProfileSchema,
-  now: z.array(NowPeriodSchema),
+  timeline: z.array(TimelineEventSchema),
   hackathons: z.array(HackathonSchema),
   projects: z.array(ProjectSchema),
   experience: z.array(ExperienceSchema),
@@ -160,7 +173,8 @@ export type Link = z.infer<typeof LinkSchema>
 export type Status = z.infer<typeof StatusSchema>
 export type Section = z.infer<typeof SectionSchema>
 export type Profile = z.infer<typeof ProfileSchema>
-export type NowPeriod = z.infer<typeof NowPeriodSchema>
+export type TimelineKind = (typeof TIMELINE_KINDS)[number]
+export type TimelineEvent = z.infer<typeof TimelineEventSchema>
 export type Hackathon = z.infer<typeof HackathonSchema>
 export type Project = z.infer<typeof ProjectSchema>
 export type Experience = z.infer<typeof ExperienceSchema>
