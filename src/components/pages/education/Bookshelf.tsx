@@ -1,4 +1,4 @@
-import { motion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import { useRef, useState } from 'react'
 import type { EducationNode, ShelfBook } from '@/data/educationData'
 import { cn } from '@/lib/utils'
@@ -42,12 +42,19 @@ function spineSize(book: ShelfBook) {
 function Shelf({ node }: { node: EducationNode }) {
   const [pointed, setPointed] = useState<{ book: ShelfBook; anchor: DOMRect }>()
   const [open, setOpen] = useState<string>()
+  /** The book flying back to its slot: drawn above everything until it lands. */
+  const [returning, setReturning] = useState<string>()
   const spineRefs = useRef(new Map<string, HTMLButtonElement>())
   const openBook = node.courses.find((book) => bookKey(node, book) === open)
 
   const closeBook = () => {
     const key = open
+    setReturning(key)
     setOpen(undefined)
+    window.setTimeout(
+      () => setReturning((current) => (current === key ? undefined : current)),
+      1500,
+    )
     // Give focus back to the book once it is on the shelf again.
     requestAnimationFrame(() => key && spineRefs.current.get(key)?.focus({ preventScroll: true }))
   }
@@ -93,7 +100,7 @@ function Shelf({ node }: { node: EducationNode }) {
               {node.period}
             </p>
             <div
-              className="overflow-hidden rounded-sm shadow-[inset_0_10px_28px_rgb(0_0_0/0.6)]"
+              className="rounded-sm shadow-[inset_0_10px_28px_rgb(0_0_0/0.6)]"
               style={{ background: `${WOOD.grain}, ${WOOD.back}` }}
             >
               <ul
@@ -121,6 +128,9 @@ function Shelf({ node }: { node: EducationNode }) {
                           }}
                           layoutId={`book-${key}`}
                           transition={{ type: 'spring', stiffness: 170, damping: 24 }}
+                          onLayoutAnimationComplete={() => {
+                            if (returning === key) setReturning(undefined)
+                          }}
                           type="button"
                           aria-haspopup={book.hasDetails ? 'dialog' : undefined}
                           onClick={() => {
@@ -138,6 +148,7 @@ function Shelf({ node }: { node: EducationNode }) {
                           )}
                           style={{
                             ...spineSize(book),
+                            zIndex: returning === key ? 60 : undefined,
                             background: spineColor(book.title, book.course?.color),
                           }}
                         >
@@ -171,14 +182,17 @@ function Shelf({ node }: { node: EducationNode }) {
               </ul>
             </div>
           </div>
-          {openBook && open && (
-            <BookDialog
-              node={node}
-              book={openBook}
-              layoutId={`book-${open}`}
-              onClosed={closeBook}
-            />
-          )}
+          <AnimatePresence>
+            {openBook && open && (
+              <BookDialog
+                key={open}
+                node={node}
+                book={openBook}
+                layoutId={`book-${open}`}
+                onClosed={closeBook}
+              />
+            )}
+          </AnimatePresence>
         </>
       )}
       {pointed && <BookHoverCard book={pointed.book} anchor={pointed.anchor} />}

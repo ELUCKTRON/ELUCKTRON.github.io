@@ -193,7 +193,13 @@ export default function BookDialog({ node, book, layoutId, onClosed }: BookDialo
   const pageHeight = wide ? 'min(36rem, calc(100vh - 8rem))' : 'min(42rem, calc(100vh - 7rem))'
 
   return createPortal(
-    <div className="fixed inset-0 z-50 grid place-items-center p-4">
+    // Kept on screen for a moment after closing (AnimatePresence) so the spine can measure where
+    // the book was and fly back from there.
+    <motion.div
+      className="pointer-events-none fixed inset-0 z-50 grid place-items-center p-4 [&>*]:pointer-events-auto"
+      exit={{ opacity: 1 }}
+      transition={{ duration: 0.05 }}
+    >
       <motion.div
         aria-hidden="true"
         className="absolute inset-0 bg-black/65 backdrop-blur-sm"
@@ -225,7 +231,7 @@ export default function BookDialog({ node, book, layoutId, onClosed }: BookDialo
             color: INK,
           }}
           initial={{ opacity: 0 }}
-          animate={{ opacity: stage === 'arriving' ? 0 : 1 }}
+          animate={{ opacity: stage === 'open' ? 1 : 0 }}
           transition={{ duration: 0.2 }}
         >
           {wide ? (
@@ -264,6 +270,7 @@ export default function BookDialog({ node, book, layoutId, onClosed }: BookDialo
         >
           <motion.div
             layoutId={layoutId}
+            exit={{ opacity: 0, transition: { duration: 0 } }}
             className="absolute inset-0 flex flex-col items-center justify-center rounded-r-md rounded-l-sm px-8 text-center shadow-2xl [backface-visibility:hidden]"
             style={{ background: cover }}
             transition={{ type: 'spring', stiffness: 170, damping: 24 }}
@@ -303,7 +310,7 @@ export default function BookDialog({ node, book, layoutId, onClosed }: BookDialo
           <X className="size-5" />
         </button>
       </div>
-    </div>,
+    </motion.div>,
     document.body,
   )
 }
