@@ -32,3 +32,14 @@ Recorded 27 Nov 2026 at project kickoff.
 | 21 | `# Timeline` collection replaces `# Now`; Experience stays as a list | Timeline replacing Experience too | Recruiters look for a plain work history | - |
 | 22 | `# Coursework` collection; courses without details listed by name only | Placeholder cards | Brief: show only real work; no claims about model training | Course details arrive |
 | 23 | Images in `public/assets/`, paths validated, missing files listed by dev/build and shown as an empty frame | Hard-coded imports | Owner adds images later without touching code | - |
+
+## Pages (27 Nov 2026)
+
+| # | Decision | Rejected | Why | Revisit when |
+|---|---|---|---|---|
+| 24 | Separate pages (Home, News, Projects, Experience, Education, About) from `# Pages` | One long page with section scrolling | Owner found the long page boring; Back from a detail page lost the list position | - |
+| 25 | Back = history back (`useBack`), fallback to the list when opened directly; no global smooth scroll | Back as a link to the list | A link is a new navigation, so the scroll position is lost | - |
+| 26 | Removed Hackathons, Skills and Contact sections; Recognition moved to About | Keeping them | Hackathons live in News; contact is on Home and in the footer | - |
+| 27 | News genes: hover/focus preview card beside the gene, click opens the event (hackathon page or event page) | Details panel under the helix | Owner's request; keeps the helix the focus | - |
+| 28 | Education as a circuit-board tree; # Coursework entries point to their degree by slug | Separate Coursework section; a second genome | Owner wanted all studies in one vertical tree, distinct from the genome | - |
+| 29 | CV download under the photo, hidden by the build until the PDF exists | Always-on link | A broken download link looks careless | CV contents change: re-check for personal data |

@@ -12,11 +12,11 @@ Phase 5: real images, polish and the brief checklist. All sections and detail pa
 - Phase 2: theme, ThemeProvider + toggle, header, footer, hash router, section registry, error boundary.
 - Redesign: dark-first navy, serif headings, decorations removed.
 - Assets: `public/assets/` with placeholder frames and a missing-image report.
-- Home: Hero (photo slot, name reveal), About, News (genome helix timeline), Hackathons, Projects, Coursework, Experience, Education, Skills, Recognition, Contact.
-- Detail pages: projects and hackathons, real work first, status explained, honest limits.
+- Pages: Home (photo, CV, links), News (genome; hover preview, click to open), Projects, Experience, Education (circuit-board tree), About (with recognition).
+- Detail pages: projects, hackathons and News events. Back restores the list position (tested).
 
 ## Next
-1. Owner adds images (see `public/assets/README.md`; `npm run dev` lists missing files).
+1. Owner adds images and the CV PDF (see `public/assets/README.md`; `npm run dev` lists missing files). Check the CV for personal data first.
 2. Owner sends Coursework details for the other courses.
 3. Accessibility pass with a screen reader and keyboard only; brief section 9 checklist.
 4. Later: hero video with Motion.
@@ -38,17 +38,16 @@ content/userdata.md            all site content
 docs/DECISIONS.md
 plugins/portfolioContent.ts    md -> virtual:portfolio, image report
 private/                       (git-ignored) BRIEF.md
-public/assets/                 profile/ timeline/ projects/ coursework/ README.md
+public/assets/                 profile/ cv/ timeline/ projects/ coursework/ README.md
 tests/content.test.ts
 src/
   components/detail/           DetailParts (blocks, lists, facts, callout)
   components/layout/           Layout, Header, Footer, ThemeToggle, ContactLinks, ErrorFallback
-  components/sections/         registry, SectionShell, hero/ about/ news/ hackathons/ projects/
-                               coursework/ experience/ education/ skills/ recognition/ contact/
+  components/pages/            registry, PageShell, home/ news/ projects/ experience/ education/ about/
   components/ui/               button, ActionLink, AssetImage, Tag, StatusTag, InlineText, brandIcons
   data/                        typed accessors per collection
-  hooks/                       useSectionNavigation, useActiveSection, useMediaQuery, useDocumentTitle
+  hooks/                       useBack, useMediaQuery, useDocumentTitle
   lib/parser/  lib/content/    parser; schema, builder, copy rules
-  pages/                       HomePage, ProjectPage, HackathonPage, NotFoundPage
+  pages/                       ProjectPage, HackathonPage, EventPage, NotFoundPage
   providers/  types/  utils/  styles/theme.css
 ```

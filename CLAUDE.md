@@ -12,8 +12,8 @@ Personal portfolio of Saeed Khanloo, a React app served by GitHub Pages at https
 - **Phase 0:** scaffold, tooling, deploy workflow; empty page live.
 - **Phase 1:** `content/userdata.md`, parser, Zod schemas, types, `src/data/*` accessors, tests.
 - **Phase 2:** shell: theme tokens, ThemeProvider + toggle, layout, nav, footer, router, error boundary.
-- **Phase 3 (done):** home sections: Hero (photo-led), About, News (genome timeline), Hackathons, Projects, Coursework, Experience, Education, Skills, Recognition, Contact.
-- **Phase 4 (done):** project and hackathon detail pages (real work first).
+- **Phase 3 (done):** pages: Home (photo, CV, links), News (genome timeline), Projects, Experience, Education (circuit-board tree with coursework), About (with recognition).
+- **Phase 4 (done):** detail pages for projects, hackathons and News events (real work first).
 - **Phase 5:** add real images, accessibility pass, brief checklist, TODOs.
 - **Then:** scroll-scrubbed hero video with Motion.
 
@@ -57,14 +57,16 @@ src/
   types/                  Project, Hackathon, Experience, ...
   data/                   typed accessors over parsed content (no copy)
   components/layout/      Header, Footer, Layout
-  components/sections/    one component per home section + registry
+  components/pages/       one folder per page + registry (key -> component) + PageShell
+  components/detail/      blocks shared by detail pages
   components/ui/          shadcn
-  pages/                  HomePage, ProjectPage, HackathonPage, NotFoundPage
+  pages/                  ProjectPage, HackathonPage, EventPage, NotFoundPage (routes)
   providers/  hooks/  utils/  styles/
 ```
 - `userdata.md` format: `#` collection, `##` item, `- key: value` fields (comma = list), `###` sub-list or prose block, links as `- link: Label | https://...`, images as `- image: folder/file.jpg`. Unknown keys fail the build. Each collection documents its keys in a comment at its top.
 - News timeline: `# Timeline` events (date, kind study|course|work|hackathon|life, image, description); kind sets colour and marker shape (`src/components/sections/news/kinds.ts`).
-- Components only render data from `src/data`. Section order and visibility come from `userdata.md`; the section registry maps keys to components with a safe fallback.
+- Components only render data from `src/data`. `# Pages` in `userdata.md` sets the menu and the routes; the page registry maps keys to components with a safe fallback.
+- Back buttons use `useBack(fallback)` (history back, so ScrollRestoration restores the list position). No global smooth scrolling: it breaks scroll-to-top on new pages.
 
 ## Skills
 Library not copied yet (`gh` CLI not installed). Project-specific: none yet.
