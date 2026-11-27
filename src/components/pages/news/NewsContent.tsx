@@ -14,8 +14,8 @@ export default function NewsSection({ page }: PageProps) {
 
   return (
     <PageShell page={page}>
-      <SectionCard>
-        <ul aria-label="Event kinds" className="mb-6 flex flex-wrap justify-center gap-x-6 gap-y-2">
+      <SectionCard eyebrow="News" title={page.intro ?? page.title}>
+        <ul aria-label="Event kinds" className="mb-6 flex flex-wrap gap-x-6 gap-y-2">
           {kindsInUse.map((kind) => (
             <li
               key={kind}

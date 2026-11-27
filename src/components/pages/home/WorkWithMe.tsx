@@ -4,8 +4,8 @@ import { profile } from '@/data/profileData'
 
 export default function WorkWithMe() {
   return (
-    <SectionCard title="Work with me" titleId="work-title" className="text-center">
-      <div className="mx-auto max-w-3xl space-y-4 text-lg text-pretty text-muted-foreground">
+    <SectionCard eyebrow="04 / Let's connect" title="Work with me" titleId="work-title">
+      <div className="max-w-3xl space-y-4 text-lg text-pretty text-muted-foreground">
         {profile.contact.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
@@ -16,7 +16,7 @@ export default function WorkWithMe() {
       >
         {profile.email}
       </a>
-      <ContactLinks className="mt-6 justify-center text-muted-foreground" />
+      <ContactLinks className="mt-6 -ml-2 text-muted-foreground" />
     </SectionCard>
   )
 }

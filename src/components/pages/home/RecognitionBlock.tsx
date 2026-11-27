@@ -4,7 +4,7 @@ import { awards, footnotes, notes } from '@/data/recognitionData'
 
 export default function RecognitionBlock() {
   return (
-    <SectionCard title="Recognition" titleId="recognition-title">
+    <SectionCard eyebrow="03 / Recognition" title="Recognition" titleId="recognition-title">
       <ul className="divide-y divide-border border-y border-border">
         {awards.map((award) => (
           <li

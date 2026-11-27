@@ -11,8 +11,8 @@ const STACK_ON_CARD = 4
 export default function ProjectsContent({ page }: PageProps) {
   return (
     <PageShell page={page}>
-      <div className="space-y-6">
-        <SectionCard title="Featured projects" label>
+      <>
+        <SectionCard eyebrow="01 / Selected work" title="Featured projects">
           <ul className="grid gap-5 md:grid-cols-2">
             {featuredProjects.map((project) => (
               <li key={project.slug}>
@@ -50,7 +50,7 @@ export default function ProjectsContent({ page }: PageProps) {
         </SectionCard>
 
         {moreProjects.length > 0 && (
-          <SectionCard title="More projects" label>
+          <SectionCard eyebrow="02 / Smaller builds" title="More projects">
             <ul className="divide-y divide-border">
               {moreProjects.map((project) => (
                 <li
@@ -68,7 +68,7 @@ export default function ProjectsContent({ page }: PageProps) {
             </ul>
           </SectionCard>
         )}
-      </div>
+      </>
     </PageShell>
   )
 }

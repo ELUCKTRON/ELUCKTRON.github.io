@@ -6,7 +6,7 @@ export default function AboutBlock() {
   const [lead, ...rest] = profile.about
 
   return (
-    <SectionCard title="About me" titleId="about-title">
+    <SectionCard eyebrow="01 / About" title="About me" titleId="about-title">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
         <p className="font-heading text-2xl leading-relaxed text-pretty">{lead}</p>
         <div className="space-y-6 text-lg leading-relaxed text-pretty text-muted-foreground">

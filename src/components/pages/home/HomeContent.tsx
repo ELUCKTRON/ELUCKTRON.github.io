@@ -61,7 +61,7 @@ export default function HomeContent({ page }: PageProps) {
           </div>
         </div>
       </section>
-      <div className="mx-auto max-w-6xl space-y-6 px-5 pb-24">
+      <div className="mx-auto mt-10 max-w-6xl px-5">
         <AboutBlock />
         <NetworkBlock />
         <RecognitionBlock />

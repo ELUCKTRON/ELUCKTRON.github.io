@@ -39,7 +39,7 @@ function spineSize(book: ShelfBook) {
   }
 }
 
-function Shelf({ node }: { node: EducationNode }) {
+function Shelf({ node, index }: { node: EducationNode; index: number }) {
   const [pointed, setPointed] = useState<{ book: ShelfBook; anchor: DOMRect }>()
   /** The open book and where its spine stood when it was clicked. */
   const [open, setOpen] = useState<{ key: string; from: DOMRect }>()
@@ -59,28 +59,25 @@ function Shelf({ node }: { node: EducationNode }) {
     setPointed({ book, anchor: element.getBoundingClientRect() })
 
   return (
-    <SectionCard titleId={`shelf-${node.slug}`}>
-      <header className="text-center">
-        <p className="font-mono text-xs text-muted-foreground">
-          {node.period}
-          {node.current && <span className="ml-2 text-primary">now</span>}
-          <span className="ml-2">/ {node.courses.length} courses</span>
-        </p>
-        <h2 id={`shelf-${node.slug}`} className="mt-1.5 text-3xl text-balance">
-          {node.title}
-        </h2>
-        <p className="mt-1 text-muted-foreground">
+    <SectionCard
+      eyebrow={`${String(index + 1).padStart(2, '0')} / ${node.period}${node.current ? ' / now' : ''}`}
+      title={node.title}
+      titleId={`shelf-${node.slug}`}
+      subtitle={
+        <>
           {node.school}
           {node.result && <span className="text-foreground"> / {node.result}</span>}
-        </p>
-        {node.details.length > 0 && (
-          <ul className="mx-auto mt-3 max-w-3xl space-y-1 text-sm text-pretty text-muted-foreground">
-            {node.details.map((detail) => (
-              <li key={detail}>{detail}</li>
-            ))}
-          </ul>
-        )}
-      </header>
+          <span className="ml-2 font-mono text-xs">/ {node.courses.length} courses</span>
+        </>
+      }
+    >
+      {node.details.length > 0 && (
+        <ul className="-mt-4 max-w-3xl space-y-1 text-sm text-pretty text-muted-foreground">
+          {node.details.map((detail) => (
+            <li key={detail}>{detail}</li>
+          ))}
+        </ul>
+      )}
 
       {node.courses.length > 0 && (
         <>
@@ -199,10 +196,10 @@ function Shelf({ node }: { node: EducationNode }) {
 /** Education as bookshelves: one bookcase per degree, newest first; each course is a book. */
 export default function Bookshelf({ nodes }: { nodes: EducationNode[] }) {
   return (
-    <div className="space-y-8">
-      {nodes.map((node) => (
-        <Shelf key={node.slug} node={node} />
+    <>
+      {nodes.map((node, index) => (
+        <Shelf key={node.slug} node={node} index={index} />
       ))}
-    </div>
+    </>
   )
 }
