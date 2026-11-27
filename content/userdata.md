@@ -617,7 +617,8 @@ move them out.
     rust, red, rose, plum, violet, slate, sand, or #rrggbb. Left out, one is picked for you.
   - status: in progress | done (optional: done unless the degree is current)
   - term, school, image, imageAlt, project, link, ### Topics, ### What I built: optional
-  Books appear in the order written here.
+  Books appear in the order written here: newest course first, so add a new course at the
+  top of its degree's group.
 -->
 
 ## 3D Computer Vision
@@ -670,317 +671,317 @@ move them out.
 - school: ELTE Faculty of Informatics
 - status: in progress
 
-<!-- BSc Computer Science, ELTE (2023 to 2026) -->
-
-## Basic Mathematics
-- degree: bsc-computer-science
-- description: Foundational mathematical logic, set theory, relations, functions, polynomials, and elementary algebra.
-
-## Business Fundamentals
-- degree: bsc-computer-science
-- description: Core principles of business administration, organizational structures, finance, marketing, and entrepreneurship.
-
-## Computer Systems
-- degree: bsc-computer-science
-- description: Computer architecture, binary representation, assembly basics, shell scripting, and Linux/Windows system fundamentals.
-
-## Functional Programming
-- degree: bsc-computer-science
-- description: Declarative programming using pure functions, recursion, higher-order functions, algebraic data types, and lazy evaluation.
-
-## Imperative Programming
-- degree: bsc-computer-science
-- description: Low-level procedural programming in C covering pointers, manual memory management, structs, and file I/O.
-
-## Learning Methodology
-- degree: bsc-computer-science
-- description: Academic study strategies, time management, scientific communication, and university learning workflows.
-
-## Programming
-- degree: bsc-computer-science
-- description: Algorithmic problem-solving, structured program design, specification writing, and implementation of fundamental patterns.
-
-## Algorithms and Data Structures I
-- degree: bsc-computer-science
-- description: Asymptotic complexity analysis, arrays, linked lists, stacks, queues, trees, hash tables, and sorting algorithms.
-
-## Analysis I
-- degree: bsc-computer-science
-- description: Single-variable real analysis covering sequences, series, limits, continuity, and differential calculus.
-
-## Discrete Mathematics I
-- degree: bsc-computer-science
-- description: Combinatorics, number theory, modular arithmetic, induction, and foundational graph theory.
-
-## Object-Oriented Programming
-- degree: bsc-computer-science
-- description: Object-oriented design principles including encapsulation, inheritance, polymorphism, interfaces, and exception handling.
-
-## Programming Languages
-- degree: bsc-computer-science
-- description: Comparative study of language paradigms, type systems, scoping rules, memory models, and runtime semantics.
-
-## Web Development
-- degree: bsc-computer-science
-- description: Front-end web fundamentals using semantic HTML5, responsive CSS3, web accessibility, and standards-compliant design.
-
-## Algorithms and Data Structures II
-- degree: bsc-computer-science
-- description: Advanced balanced search trees, heaps, graph traversal, shortest-path, minimum spanning tree, and string-matching algorithms.
-
-## Analysis II
-- degree: bsc-computer-science
-- description: Integral calculus, sequences and series of functions, power series, and introductory multivariable calculus.
-
-## Application of Discrete Models
-- degree: bsc-computer-science
-- description: Practical modeling and algorithmic optimization using graphs, networks, linear programming, and discrete structures.
-
-## Introduction to Machine Learning
-- degree: bsc-computer-science
-- description: Core supervised and unsupervised learning methods, model evaluation, overfitting prevention, and feature engineering.
-
-## Programming Technology
-- degree: bsc-computer-science
-- description: Software design patterns, SOLID principles, unit testing, version control, and maintainable code architecture.
-
-## Python
-- degree: bsc-computer-science
-- description: Idiomatic Python development, built-in data structures, generators, decorators, and standard scientific/utility libraries.
-
-## Web Programming
-- degree: bsc-computer-science
-- description: Interactive client-side and server-side web applications using JavaScript, DOM manipulation, PHP, and asynchronous requests.
-
-## Advanced Web Programming
-- degree: bsc-computer-science
-- description: Modern full-stack web architecture, reactive front-end frameworks, RESTful APIs, authentication, and state management.
-
-## Cybersecurity Basics
-- degree: bsc-computer-science
-- description: Fundamentals of information security, threat modeling, common vulnerabilities, network defenses, and access control.
-
-## Databases I
-- degree: bsc-computer-science
-- description: Relational database theory, entity-relationship modeling, normalization, relational algebra, and SQL querying.
-
-## Fundamentals of Theory of Computation I
-- degree: bsc-computer-science
-- description: Formal languages, regular expressions, finite automata, context-free grammars, and pushdown automata.
-
-## Numerical Methods
-- degree: bsc-computer-science
-- description: Floating-point error analysis, numerical linear algebra, root-finding, interpolation, and numerical integration.
-
-## Operating Systems
-- degree: bsc-computer-science
-- description: Process and thread management, CPU scheduling, synchronization primitives, virtual memory, and file systems.
-
-## Programming Theory
-- degree: bsc-computer-science
-- description: Formal program semantics, Hoare logic, loop invariants, program verification, and formal specification.
-
-## Software Technology
-- degree: bsc-computer-science
-- description: Team-based software engineering lifecycle, agile workflows, requirements analysis, CI/CD, and system testing.
-
-## Advanced Java Programming
-- degree: bsc-computer-science
-- description: Enterprise and advanced Java features including generics, reflection, streams, multithreading, networking, and JVM internals.
-
-## Applied Data Science
-- degree: bsc-computer-science
-- description: End-to-end data analysis workflows including data cleaning, exploratory visualization, statistical modeling, and insight extraction.
-
-## Artificial Intelligence
-- degree: bsc-computer-science
-- description: Heuristic search, adversarial game playing, constraint satisfaction, knowledge representation, and automated reasoning.
-
-## Concurrent Programming
-- degree: bsc-computer-science
-- description: Parallel execution models, thread safety, locks, deadlock prevention, and asynchronous/concurrent design patterns.
-
-## Databases II
-- degree: bsc-computer-science
-- description: Database internals, indexing structures, query optimization, transaction isolation, concurrency control, and recovery.
-
-## Fundamentals of Theory of Computation II
-- degree: bsc-computer-science
-- description: Turing machines, decidability, halting problem, computational complexity classes (P, NP, NP-completeness), and reductions.
-
-## Probability and Statistics
-- degree: bsc-computer-science
-- description: Probability spaces, random variables, common distributions, estimation, hypothesis testing, and regression analysis.
-
-## Telecommunication Networks
-- degree: bsc-computer-science
-- description: OSI and TCP/IP protocol stacks, routing, switching, transport protocols, DNS, and network troubleshooting.
-
-## Cryptography and Security
-- degree: bsc-computer-science
-- description: Symmetric and public-key encryption, cryptographic hash functions, digital signatures, key exchange, and security protocols.
+<!-- BSc Computer Science, ELTE (2023 to 2026) newest first -->
 
 ## Diploma Work Consultations
 - degree: bsc-computer-science
 - description: Supervised research, software design, implementation, and academic writing for the BSc thesis project.
 
-<!-- Associate degree, Electrical Technology (Power), Sadra University (2011 to 2014) -->
+## Cryptography and Security
+- degree: bsc-computer-science
+- description: Symmetric and public-key encryption, cryptographic hash functions, digital signatures, key exchange, and security protocols.
 
-## English Language
-- degree: associate-electrical-technology
-- description: Foundational academic English grammar, reading comprehension, and technical vocabulary.
+## Telecommunication Networks
+- degree: bsc-computer-science
+- description: OSI and TCP/IP protocol stacks, routing, switching, transport protocols, DNS, and network troubleshooting.
 
-## General Mathematics
-- degree: associate-electrical-technology
-- description: Core calculus and algebraic concepts including functions, limits, derivatives, and integrals.
+## Probability and Statistics
+- degree: bsc-computer-science
+- description: Probability spaces, random variables, common distributions, estimation, hypothesis testing, and regression analysis.
 
-## General Electrical Workshop
-- degree: associate-electrical-technology
-- description: Hands-on training in basic electrical tools, wiring techniques, switches, and residential circuit installation.
+## Fundamentals of Theory of Computation II
+- degree: bsc-computer-science
+- description: Turing machines, decidability, halting problem, computational complexity classes (P, NP, NP-completeness), and reductions.
 
-## Physics (Electricity and Magnetism)
-- degree: associate-electrical-technology
-- description: Fundamental principles of electrostatics, electric fields, magnetism, and electromagnetic induction.
+## Databases II
+- degree: bsc-computer-science
+- description: Database internals, indexing structures, query optimization, transaction isolation, concurrency control, and recovery.
 
-## Persian Literature
-- degree: associate-electrical-technology
-- description: Study of classical and modern Persian prose, poetry, and literary history.
+## Concurrent Programming
+- degree: bsc-computer-science
+- description: Parallel execution models, thread safety, locks, deadlock prevention, and asynchronous/concurrent design patterns.
 
-## Electrical Lab.
-- degree: associate-electrical-technology
-- description: Introductory laboratory experiments verifying basic electrical laws and circuit behavior.
+## Artificial Intelligence
+- degree: bsc-computer-science
+- description: Heuristic search, adversarial game playing, constraint satisfaction, knowledge representation, and automated reasoning.
 
-## Islamic Thought I
-- degree: associate-electrical-technology
-- description: Foundational theological concepts covering monotheism, epistemology, and philosophical worldview.
+## Applied Data Science
+- degree: bsc-computer-science
+- description: End-to-end data analysis workflows including data cleaning, exploratory visualization, statistical modeling, and insight extraction.
 
-## Technical Drawing for Electricity
-- degree: associate-electrical-technology
-- description: Reading and drafting standardized electrical schematics, wiring diagrams, and industrial blueprints.
+## Advanced Java Programming
+- degree: bsc-computer-science
+- description: Enterprise and advanced Java features including generics, reflection, streams, multithreading, networking, and JVM internals.
 
-## Islamic Ethics
-- degree: associate-electrical-technology
-- description: Principles of moral philosophy, personal character development, and professional ethics.
+## Software Technology
+- degree: bsc-computer-science
+- description: Team-based software engineering lifecycle, agile workflows, requirements analysis, CI/CD, and system testing.
 
-## Electrical Circuits I
-- degree: associate-electrical-technology
-- description: Analysis of DC and single-phase AC circuits using Ohm's law, Kirchhoff's laws, and network theorems.
+## Programming Theory
+- degree: bsc-computer-science
+- description: Formal program semantics, Hoare logic, loop invariants, program verification, and formal specification.
 
-## Mechanical Workshop
-- degree: associate-electrical-technology
-- description: Practical introduction to metalworking, hand tools, measuring instruments, and basic machining.
+## Operating Systems
+- degree: bsc-computer-science
+- description: Process and thread management, CPU scheduling, synchronization primitives, virtual memory, and file systems.
 
-## Physics (Mechanics and Heat)
-- degree: associate-electrical-technology
-- description: Classical mechanics covering kinematics, dynamics, energy, and the laws of thermodynamics.
+## Numerical Methods
+- degree: bsc-computer-science
+- description: Floating-point error analysis, numerical linear algebra, root-finding, interpolation, and numerical integration.
 
-## Electrical Circuits II
-- degree: associate-electrical-technology
-- description: Advanced AC circuit analysis, three-phase systems, resonance, frequency response, and two-port networks.
+## Fundamentals of Theory of Computation I
+- degree: bsc-computer-science
+- description: Formal languages, regular expressions, finite automata, context-free grammars, and pushdown automata.
 
-## Technical Lighting and Project
-- degree: associate-electrical-technology
-- description: Design and calculation of indoor and outdoor illumination systems, lamp types, and lighting layouts.
+## Databases I
+- degree: bsc-computer-science
+- description: Relational database theory, entity-relationship modeling, normalization, relational algebra, and SQL querying.
 
-## Transformers
-- degree: associate-electrical-technology
-- description: Operating principles, equivalent circuits, efficiency, voltage regulation, and testing of single- and three-phase transformers.
+## Cybersecurity Basics
+- degree: bsc-computer-science
+- description: Fundamentals of information security, threat modeling, common vulnerabilities, network defenses, and access control.
 
-## Power Station Equipment
-- degree: associate-electrical-technology
-- description: Components and operation of electrical substations and power plants, including switchgear, busbars, and circuit breakers.
+## Advanced Web Programming
+- degree: bsc-computer-science
+- description: Modern full-stack web architecture, reactive front-end frameworks, RESTful APIs, authentication, and state management.
 
-## Principles of Measurement
-- degree: associate-electrical-technology
-- description: Theory and operation of analog and digital instruments for measuring voltage, current, power, and impedance.
+## Web Programming
+- degree: bsc-computer-science
+- description: Interactive client-side and server-side web applications using JavaScript, DOM manipulation, PHP, and asynchronous requests.
 
-## Electrical Machine Components
-- degree: associate-electrical-technology
-- description: Mechanical and electromagnetic construction of motors and generators, including rotors, stators, bearings, and windings.
+## Python
+- degree: bsc-computer-science
+- description: Idiomatic Python development, built-in data structures, generators, decorators, and standard scientific/utility libraries.
 
-## Principles of Measurement Lab.
-- degree: associate-electrical-technology
-- description: Practical calibration and use of oscilloscopes, multimeters, bridges, and power meters.
+## Programming Technology
+- degree: bsc-computer-science
+- description: Software design patterns, SOLID principles, unit testing, version control, and maintainable code architecture.
 
-## DC Electrical Machines
-- degree: associate-electrical-technology
-- description: Characteristics, speed control, starting, and operation of DC motors and generators.
+## Introduction to Machine Learning
+- degree: bsc-computer-science
+- description: Core supervised and unsupervised learning methods, model evaluation, overfitting prevention, and feature engineering.
 
-## Electrical Control Circuits Workshop
-- degree: associate-electrical-technology
-- description: Designing and wiring industrial contactor, relay, timer, and motor-starter control panels.
+## Application of Discrete Models
+- degree: bsc-computer-science
+- description: Practical modeling and algorithmic optimization using graphs, networks, linear programming, and discrete structures.
 
-## Electronics Lab.
-- degree: associate-electrical-technology
-- description: Hands-on circuit building and testing with diodes, rectifiers, BJTs, and operational amplifiers.
+## Analysis II
+- degree: bsc-computer-science
+- description: Integral calculus, sequences and series of functions, power series, and introductory multivariable calculus.
 
-## Electrical Machines I Lab.
-- degree: associate-electrical-technology
-- description: Experimental testing of transformers and DC machines under no-load and loaded conditions.
+## Algorithms and Data Structures II
+- degree: bsc-computer-science
+- description: Advanced balanced search trees, heaps, graph traversal, shortest-path, minimum spanning tree, and string-matching algorithms.
 
-## Electrical Circuits Lab.
-- degree: associate-electrical-technology
-- description: Laboratory verification of AC/DC circuit theorems, transient responses, and three-phase power.
+## Web Development
+- degree: bsc-computer-science
+- description: Front-end web fundamentals using semantic HTML5, responsive CSS3, web accessibility, and standards-compliant design.
 
-## Industrial Electronics
-- degree: associate-electrical-technology
-- description: Power semiconductor devices, controlled rectifiers, inverters, DC-DC converters, and motor drives.
+## Programming Languages
+- degree: bsc-computer-science
+- description: Comparative study of language paradigms, type systems, scoping rules, memory models, and runtime semantics.
 
-## Computer Programming
-- degree: associate-electrical-technology
-- description: Fundamentals of algorithmic thinking, control structures, and writing basic computer programs.
+## Object-Oriented Programming
+- degree: bsc-computer-science
+- description: Object-oriented design principles including encapsulation, inheritance, polymorphism, interfaces, and exception handling.
 
-## Electric Energy Distribution
-- degree: associate-electrical-technology
-- description: Design, load calculation, voltage drop analysis, and operation of medium- and low-voltage power distribution networks.
+## Discrete Mathematics I
+- degree: bsc-computer-science
+- description: Combinatorics, number theory, modular arithmetic, induction, and foundational graph theory.
 
-## Applied Mathematics
-- degree: associate-electrical-technology
-- description: Differential equations, Laplace transforms, and complex variables applied to electrical engineering.
+## Analysis I
+- degree: bsc-computer-science
+- description: Single-variable real analysis covering sequences, series, limits, continuity, and differential calculus.
 
-## Understanding Catalogues (Technical English Language) Power
-- degree: associate-electrical-technology
-- description: Interpreting English datasheets, technical manuals, and equipment specifications in power engineering.
+## Algorithms and Data Structures I
+- degree: bsc-computer-science
+- description: Asymptotic complexity analysis, arrays, linked lists, stacks, queues, trees, hash tables, and sorting algorithms.
 
-## Industrial Electronics Lab.
-- degree: associate-electrical-technology
-- description: Practical testing of thyristor/TRIAC firing circuits, power converters, and speed controllers.
+## Programming
+- degree: bsc-computer-science
+- description: Algorithmic problem-solving, structured program design, specification writing, and implementation of fundamental patterns.
 
-## Electrical Machines II Lab.
-- degree: associate-electrical-technology
-- description: Experimental analysis of induction and synchronous AC motors and alternators.
+## Learning Methodology
+- degree: bsc-computer-science
+- description: Academic study strategies, time management, scientific communication, and university learning workflows.
 
-## Physical Education I
-- degree: associate-electrical-technology
-- description: Physical fitness training, exercise fundamentals, and team sports activities.
+## Imperative Programming
+- degree: bsc-computer-science
+- description: Low-level procedural programming in C covering pointers, manual memory management, structs, and file I/O.
 
-## Electrical Systems Protection
-- degree: associate-electrical-technology
-- description: Fault analysis, protective relays, fuses, and coordination schemes for safeguarding power grids.
+## Functional Programming
+- degree: bsc-computer-science
+- description: Declarative programming using pure functions, recursion, higher-order functions, algebraic data types, and lazy evaluation.
 
-## Population and Family Knowledge
-- degree: associate-electrical-technology
-- description: Sociological overview of family dynamics, demographics, and population health.
+## Computer Systems
+- degree: bsc-computer-science
+- description: Computer architecture, binary representation, assembly basics, shell scripting, and Linux/Windows system fundamentals.
 
-## Motor Coiling Workshop
-- degree: associate-electrical-technology
-- description: Practical rewinding, insulation, and testing of single-phase and three-phase electric motor stators.
+## Business Fundamentals
+- degree: bsc-computer-science
+- description: Core principles of business administration, organizational structures, finance, marketing, and entrepreneurship.
 
-## Splicing and Overhead Power Line Workshop
-- degree: associate-electrical-technology
-- description: Practical installation, jointing, tensioning, and maintenance of overhead distribution conductors and cables.
+## Basic Mathematics
+- degree: bsc-computer-science
+- description: Foundational mathematical logic, set theory, relations, functions, polynomials, and elementary algebra.
 
-## Internship (Training)
+<!-- Associate degree, Electrical Technology (Power), Sadra University (2011 to 2014) newest first -->
+
+## AC Electrical Machines
 - degree: associate-electrical-technology
-- description: Supervised field placement applying electrical power engineering skills in an industrial workplace.
+- description: Theory, equivalent circuits, torque-speed characteristics, and operation of induction and synchronous machines.
 
 ## General Electronics
 - degree: associate-electrical-technology
 - description: Semiconductor physics, diode applications, bipolar/field-effect transistors, and small-signal amplifiers.
 
-## AC Electrical Machines
+## Internship (Training)
 - degree: associate-electrical-technology
-- description: Theory, equivalent circuits, torque-speed characteristics, and operation of induction and synchronous machines.
+- description: Supervised field placement applying electrical power engineering skills in an industrial workplace.
+
+## Splicing and Overhead Power Line Workshop
+- degree: associate-electrical-technology
+- description: Practical installation, jointing, tensioning, and maintenance of overhead distribution conductors and cables.
+
+## Motor Coiling Workshop
+- degree: associate-electrical-technology
+- description: Practical rewinding, insulation, and testing of single-phase and three-phase electric motor stators.
+
+## Population and Family Knowledge
+- degree: associate-electrical-technology
+- description: Sociological overview of family dynamics, demographics, and population health.
+
+## Electrical Systems Protection
+- degree: associate-electrical-technology
+- description: Fault analysis, protective relays, fuses, and coordination schemes for safeguarding power grids.
+
+## Physical Education I
+- degree: associate-electrical-technology
+- description: Physical fitness training, exercise fundamentals, and team sports activities.
+
+## Electrical Machines II Lab.
+- degree: associate-electrical-technology
+- description: Experimental analysis of induction and synchronous AC motors and alternators.
+
+## Industrial Electronics Lab.
+- degree: associate-electrical-technology
+- description: Practical testing of thyristor/TRIAC firing circuits, power converters, and speed controllers.
+
+## Understanding Catalogues (Technical English Language) Power
+- degree: associate-electrical-technology
+- description: Interpreting English datasheets, technical manuals, and equipment specifications in power engineering.
+
+## Applied Mathematics
+- degree: associate-electrical-technology
+- description: Differential equations, Laplace transforms, and complex variables applied to electrical engineering.
+
+## Electric Energy Distribution
+- degree: associate-electrical-technology
+- description: Design, load calculation, voltage drop analysis, and operation of medium- and low-voltage power distribution networks.
+
+## Computer Programming
+- degree: associate-electrical-technology
+- description: Fundamentals of algorithmic thinking, control structures, and writing basic computer programs.
+
+## Industrial Electronics
+- degree: associate-electrical-technology
+- description: Power semiconductor devices, controlled rectifiers, inverters, DC-DC converters, and motor drives.
+
+## Electrical Circuits Lab.
+- degree: associate-electrical-technology
+- description: Laboratory verification of AC/DC circuit theorems, transient responses, and three-phase power.
+
+## Electrical Machines I Lab.
+- degree: associate-electrical-technology
+- description: Experimental testing of transformers and DC machines under no-load and loaded conditions.
+
+## Electronics Lab.
+- degree: associate-electrical-technology
+- description: Hands-on circuit building and testing with diodes, rectifiers, BJTs, and operational amplifiers.
+
+## Electrical Control Circuits Workshop
+- degree: associate-electrical-technology
+- description: Designing and wiring industrial contactor, relay, timer, and motor-starter control panels.
+
+## DC Electrical Machines
+- degree: associate-electrical-technology
+- description: Characteristics, speed control, starting, and operation of DC motors and generators.
+
+## Principles of Measurement Lab.
+- degree: associate-electrical-technology
+- description: Practical calibration and use of oscilloscopes, multimeters, bridges, and power meters.
+
+## Electrical Machine Components
+- degree: associate-electrical-technology
+- description: Mechanical and electromagnetic construction of motors and generators, including rotors, stators, bearings, and windings.
+
+## Principles of Measurement
+- degree: associate-electrical-technology
+- description: Theory and operation of analog and digital instruments for measuring voltage, current, power, and impedance.
+
+## Power Station Equipment
+- degree: associate-electrical-technology
+- description: Components and operation of electrical substations and power plants, including switchgear, busbars, and circuit breakers.
+
+## Transformers
+- degree: associate-electrical-technology
+- description: Operating principles, equivalent circuits, efficiency, voltage regulation, and testing of single- and three-phase transformers.
+
+## Technical Lighting and Project
+- degree: associate-electrical-technology
+- description: Design and calculation of indoor and outdoor illumination systems, lamp types, and lighting layouts.
+
+## Electrical Circuits II
+- degree: associate-electrical-technology
+- description: Advanced AC circuit analysis, three-phase systems, resonance, frequency response, and two-port networks.
+
+## Physics (Mechanics and Heat)
+- degree: associate-electrical-technology
+- description: Classical mechanics covering kinematics, dynamics, energy, and the laws of thermodynamics.
+
+## Mechanical Workshop
+- degree: associate-electrical-technology
+- description: Practical introduction to metalworking, hand tools, measuring instruments, and basic machining.
+
+## Electrical Circuits I
+- degree: associate-electrical-technology
+- description: Analysis of DC and single-phase AC circuits using Ohm's law, Kirchhoff's laws, and network theorems.
+
+## Islamic Ethics
+- degree: associate-electrical-technology
+- description: Principles of moral philosophy, personal character development, and professional ethics.
+
+## Technical Drawing for Electricity
+- degree: associate-electrical-technology
+- description: Reading and drafting standardized electrical schematics, wiring diagrams, and industrial blueprints.
+
+## Islamic Thought I
+- degree: associate-electrical-technology
+- description: Foundational theological concepts covering monotheism, epistemology, and philosophical worldview.
+
+## Electrical Lab.
+- degree: associate-electrical-technology
+- description: Introductory laboratory experiments verifying basic electrical laws and circuit behavior.
+
+## Persian Literature
+- degree: associate-electrical-technology
+- description: Study of classical and modern Persian prose, poetry, and literary history.
+
+## Physics (Electricity and Magnetism)
+- degree: associate-electrical-technology
+- description: Fundamental principles of electrostatics, electric fields, magnetism, and electromagnetic induction.
+
+## General Electrical Workshop
+- degree: associate-electrical-technology
+- description: Hands-on training in basic electrical tools, wiring techniques, switches, and residential circuit installation.
+
+## General Mathematics
+- degree: associate-electrical-technology
+- description: Core calculus and algebraic concepts including functions, limits, derivatives, and integrals.
+
+## English Language
+- degree: associate-electrical-technology
+- description: Foundational academic English grammar, reading comprehension, and technical vocabulary.
 
 # Experience
 

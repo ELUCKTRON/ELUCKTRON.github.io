@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { ErrorBoundary } from 'react-error-boundary'
 import { Outlet, ScrollRestoration, useLocation } from 'react-router'
 import ErrorFallback from './ErrorFallback'
@@ -13,7 +14,10 @@ export default function Layout() {
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         {/* resetKeys: a broken page recovers when the visitor navigates away. */}
         <ErrorBoundary FallbackComponent={ErrorFallback} resetKeys={[pathname]}>
-          <Outlet />
+          {/* Pages load on first visit; keep the space so the footer does not jump. */}
+          <Suspense fallback={<div className="min-h-dvh" />}>
+            <Outlet />
+          </Suspense>
         </ErrorBoundary>
       </main>
       <Footer />

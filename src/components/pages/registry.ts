@@ -1,11 +1,7 @@
-import type { ComponentType } from 'react'
+import { lazy, type ComponentType } from 'react'
 import type { Page, PageKey } from '@/types/portfolio'
-import EducationContent from './education/EducationContent'
-import ExperienceContent from './experience/ExperienceContent'
 import HomeContent from './home/HomeContent'
-import NewsContent from './news/NewsContent'
 import PlaceholderPage from './PlaceholderPage'
-import ProjectsContent from './projects/ProjectsContent'
 
 export interface PageProps {
   page: Page
@@ -13,14 +9,15 @@ export interface PageProps {
 
 /**
  * Page key (from the # Pages collection in content/userdata.md) -> component.
+ * Home loads with the site; every other page's code loads the first time it is opened.
  * Add a page by writing its component and registering it here.
  */
 const registry: Partial<Record<PageKey, ComponentType<PageProps>>> = {
   home: HomeContent,
-  news: NewsContent,
-  projects: ProjectsContent,
-  experience: ExperienceContent,
-  education: EducationContent,
+  news: lazy(() => import('./news/NewsContent')),
+  projects: lazy(() => import('./projects/ProjectsContent')),
+  education: lazy(() => import('./education/EducationContent')),
+  experience: lazy(() => import('./experience/ExperienceContent')),
 }
 
 export function getPageComponent(key: PageKey): ComponentType<PageProps> {
