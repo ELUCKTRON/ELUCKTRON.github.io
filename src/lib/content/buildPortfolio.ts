@@ -73,6 +73,7 @@ const SPECS: Record<string, CollectionSpec> = {
     key: 'coursework',
     titleAs: 'title',
     fields: {
+      degree: { kind: 'text' },
       term: { kind: 'text' },
       school: { kind: 'text' },
       status: { kind: 'text' },
@@ -199,6 +200,8 @@ const SPECS: Record<string, CollectionSpec> = {
     key: 'education',
     titleAs: 'title',
     fields: {
+      slug: { kind: 'text' },
+      current: { kind: 'bool' },
       school: { kind: 'text' },
       period: { kind: 'text' },
       result: { kind: 'text' },
@@ -228,7 +231,7 @@ const DEFAULTS: Partial<Record<keyof Portfolio, Record<string, unknown>>> = {
   timeline: { upcoming: false },
   projects: { featured: false },
   experience: { current: false },
-  education: { compact: false },
+  education: { compact: false, current: false },
   recognition: { kind: 'award' },
 }
 
@@ -376,7 +379,11 @@ function checkReferences(portfolio: Portfolio, lineOf: (key: string) => number) 
       throw new ContentError(`"${event.title}" points to unknown project "${event.project}".`, lineOf('timeline'))
     }
   }
+  const degrees = new Set(portfolio.education.map((e) => e.slug).filter(Boolean))
   for (const course of portfolio.coursework) {
+    if (!degrees.has(course.degree)) {
+      throw new ContentError(`"${course.title}" points to unknown degree "${course.degree}" (give the Education entry that slug).`, lineOf('coursework'))
+    }
     if (course.project && !projects.has(course.project)) {
       throw new ContentError(`"${course.title}" points to unknown project "${course.project}".`, lineOf('coursework'))
     }

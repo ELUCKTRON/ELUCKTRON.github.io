@@ -527,12 +527,14 @@ move them out.
 # Coursework
 
 <!--
-  Master's courses. A course with "### Topics" or "### What I built" gets a full entry;
-  a course without them is listed by name until there is something to show.
+  Courses with details, shown on the Education page under their degree.
+  - degree: slug of the Education entry (msc-ausir, bsc-computer-science, ...)
   - status: in progress | done
+  A course with "### Topics" or "### What I built" opens to show them; others show their name.
 -->
 
 ## 3D Computer Vision
+- degree: msc-ausir
 - term: Autumn 2026
 - school: ELTE Faculty of Informatics
 - status: in progress
@@ -551,27 +553,32 @@ move them out.
   a raw point cloud with RANSAC and writes a colour-coded PLY file.
 
 ## Deep Network Development
+- degree: msc-ausir
 - term: Autumn 2026
 - school: ELTE Faculty of Informatics
 - status: in progress
 - todo: add what I build in this course
 
 ## Principles of Artificial Intelligence
+- degree: msc-ausir
 - term: Autumn 2026
 - school: ELTE Faculty of Informatics
 - status: in progress
 
 ## Introduction to Vehicles and Sensors
+- degree: msc-ausir
 - term: Autumn 2026
 - school: ELTE Faculty of Informatics
 - status: in progress
 
 ## I&E Basics
+- degree: msc-ausir
 - term: Autumn 2026
 - school: ELTE Faculty of Informatics
 - status: in progress
 
 ## Business Development Lab I
+- degree: msc-ausir
 - term: Autumn 2026
 - school: ELTE Faculty of Informatics
 - status: in progress
@@ -614,11 +621,11 @@ move them out.
 # Education
 
 ## MSc Autonomous Systems and Intelligent Robots
+- slug: msc-ausir
+- current: true
 - school: EIT Digital Master School
 - period: Sep 2026 to Jun 2028
 - result: Full tuition scholarship
-- coursework: 3D Computer Vision, Principles of Artificial Intelligence, Deep Network
-  Development, Introduction to Vehicles and Sensors, I&E Basics, Business Development Lab I
 
 ### Details
 - Double degree, 120 ECTS: ELTE Faculty of Informatics, Budapest (entry year) and KTH Royal
@@ -628,6 +635,7 @@ move them out.
 - Includes an innovation and entrepreneurship track and a four-month industry internship.
 
 ## BSc Computer Science
+- slug: bsc-computer-science
 - school: Eötvös Loránd University (ELTE)
 - period: Sep 2023 to Jul 2026
 - result: 4.73/5.00, classification excellent
@@ -642,6 +650,7 @@ move them out.
 - Taught in English.
 
 ## Associate degree, Electrical Technology (Power)
+- slug: associate-electrical-technology
 - school: Sadra University, Tehran
 - period: 2011 to 2014
 - compact: true

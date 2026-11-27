@@ -39,6 +39,8 @@ export const PageSchema = z.object({
 
 export const CourseSchema = z.object({
   title: text,
+  /** Slug of the Education entry this course belongs to. */
+  degree: slug,
   term: text,
   school: text,
   status: z.enum(['in progress', 'done']),
@@ -146,6 +148,10 @@ export const ExperienceSchema = z.object({
 
 export const EducationSchema = z.object({
   title: text,
+  /** Courses point to their degree with this; made from the title when left out. */
+  slug: slug.optional(),
+  /** Still studying: its courses are drawn as in progress. */
+  current: z.boolean(),
   school: text,
   period: text,
   result: text.optional(),
