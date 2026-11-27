@@ -54,3 +54,5 @@ Recorded 27 Nov 2026 at project kickoff.
 | 33 | Experience as a git graph (roles = branches, start/end in data) | Metro map, Gantt lanes | Owner's pick; shows overlapping roles and fits a developer | - |
 | 34 | Education as bookshelves (degree = shelf, course = book) | Circuit-board tree, neural network, constellation | Owner's pick; different from the genome and the git graph | - |
 | 35 | `.tmp` reminders for missing assets, git-ignored | Only a README list | Owner wanted to see exactly which files to add and how to name them | - |
+| 36 | Page titles hidden (screen readers and tab title only); short text centred | Visible h1 per page | Owner: the menu already shows the page | - |
+| 37 | Education cases in fixed wood colours (frame, back, boards, brass plate) | Theme-coloured shelves | Owner wanted real-looking bookcases; wood should look like wood in both themes | - |
