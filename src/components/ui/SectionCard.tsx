@@ -24,10 +24,7 @@ export default function SectionCard({
     <section
       aria-labelledby={titleId}
       aria-label={title && !titleId ? title : undefined}
-      className={cn(
-        'rounded-2xl border border-border bg-card p-5 shadow-[0_24px_48px_-28px_rgb(0_0_0/0.7)] sm:p-8',
-        className,
-      )}
+      className={cn('glass rounded-2xl p-5 sm:p-8', className)}
     >
       {title &&
         (label ? (

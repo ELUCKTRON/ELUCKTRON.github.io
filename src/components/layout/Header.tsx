@@ -65,9 +65,7 @@ export default function Header() {
 
         <div className="flex items-center gap-2">
           <nav aria-label="Main" className="hidden md:block">
-            <ul className="flex items-center gap-1 rounded-full border border-border bg-card/70 p-1 shadow-sm">
-              {links}
-            </ul>
+            <ul className="flex items-center gap-1 glass rounded-full p-1">{links}</ul>
           </nav>
           <ThemeToggle />
           <Button
