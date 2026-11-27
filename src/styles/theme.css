@@ -165,3 +165,13 @@
     @apply bg-primary text-primary-foreground;
   }
 }
+
+/* A signal travelling along a network connection (pathLength = 100). */
+@keyframes signal {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

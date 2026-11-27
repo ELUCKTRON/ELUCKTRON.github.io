@@ -4,6 +4,8 @@ export type {
   Experience,
   Hackathon,
   Link,
+  NetworkLayer,
+  NetworkNode,
   Portfolio,
   Profile,
   Project,

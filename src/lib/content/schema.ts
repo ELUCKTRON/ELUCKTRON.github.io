@@ -71,6 +71,21 @@ export const ProfileSchema = z.object({
   contact: paragraphs.min(1),
 })
 
+export const NETWORK_LAYERS = ['input', 'hidden', 'output'] as const
+
+/** A node of the "how I got here" network on the landing page. */
+export const NetworkNodeSchema = z.object({
+  title: text,
+  /** Short label drawn next to the node. */
+  short: text,
+  layer: z.enum(NETWORK_LAYERS),
+  period: text.optional(),
+  detail: text,
+  /** Titles of nodes in the next layer this one feeds into. */
+  feeds: list,
+  links: z.array(LinkSchema),
+})
+
 export const TIMELINE_KINDS = ['study', 'course', 'work', 'hackathon', 'life'] as const
 
 export const TimelineEventSchema = z.object({
@@ -172,6 +187,7 @@ export const AwardSchema = z.object({
 export const PortfolioSchema = z.object({
   pages: z.array(PageSchema).min(1),
   profile: ProfileSchema,
+  network: z.array(NetworkNodeSchema),
   timeline: z.array(TimelineEventSchema),
   hackathons: z.array(HackathonSchema),
   projects: z.array(ProjectSchema),
@@ -185,6 +201,8 @@ export type PageKey = (typeof PAGE_KEYS)[number]
 export type Link = z.infer<typeof LinkSchema>
 export type Status = z.infer<typeof StatusSchema>
 export type Page = z.infer<typeof PageSchema>
+export type NetworkNode = z.infer<typeof NetworkNodeSchema>
+export type NetworkLayer = (typeof NETWORK_LAYERS)[number]
 export type Profile = z.infer<typeof ProfileSchema>
 export type TimelineKind = (typeof TIMELINE_KINDS)[number]
 export type TimelineEvent = z.infer<typeof TimelineEventSchema>

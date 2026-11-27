@@ -83,6 +83,83 @@ I'm looking for part-time work in Budapest, up to 30 hours a week, in person or 
 applied AI, computer vision, automation, autonomous systems, simulation or lab work. Email is
 the fastest way to reach me.
 
+# Network
+
+<!--
+  The "how I got here" network on the landing page: input -> hidden -> output.
+  - layer: input | hidden | output
+  - short: the label drawn next to the node (keep it short)
+  - feeds: comma list of node titles in the next layer
+  - link: optional page to open on click, e.g. Education | /education
+-->
+
+## Amore Café
+- short: Amore Café
+- layer: input
+- period: 2015 to 2020
+- detail: I ran my own café in Tehran for five years, hiring and training a team of more than ten.
+- feeds: Explaining things clearly, Decisions with a real cost
+- link: Experience | /experience
+
+## Blockchain educator
+- short: Educator
+- layer: input
+- period: 2017 to 2023
+- detail: Six years teaching blockchain fundamentals and wallet security to beginners.
+- feeds: Explaining things clearly, Decisions with a real cost
+- link: Experience | /experience
+
+## BSc Computer Science
+- short: BSc CS
+- layer: input
+- period: 2023 to 2026
+- detail: ELTE, 4.73/5.00, taught in English. My thesis, What2Wear, was graded 5/5.
+- feeds: Correct backends
+- link: Education | /education
+
+## MSc Autonomous Systems and Intelligent Robots
+- short: MSc AUSIR
+- layer: input
+- period: 2026 to now
+- detail: EIT Digital Master School: ELTE Budapest, then KTH Stockholm, on a full scholarship.
+- feeds: 3D vision geometry
+- link: Education | /education
+
+## Explaining things clearly
+- short: Explaining
+- layer: hidden
+- detail: Running a café and teaching beginners both taught me to explain things clearly.
+- feeds: Computer vision and edge AI
+
+## Decisions with a real cost
+- short: Real decisions
+- layer: hidden
+- detail: Both also taught me to make decisions that have a real cost.
+- feeds: Computer vision and edge AI
+
+## Correct backends
+- short: Correct backends
+- layer: hidden
+- detail: What I already do well: applications front to back, leaning toward the backend. Data
+  models, APIs, the parts that have to be correct.
+- feeds: Computer vision and edge AI
+- link: Projects | /projects
+
+## 3D vision geometry
+- short: 3D geometry
+- layer: hidden
+- detail: This term: fitting planes and spheres to point clouds with RANSAC, calibrating cameras
+  and working through stereo geometry.
+- feeds: Computer vision and edge AI
+- link: Education | /education
+
+## Computer vision and edge AI
+- short: CV + edge AI
+- layer: output
+- detail: Where I'm heading, most of all where it meets food: checking food quality, cutting food
+  waste, robots in agriculture.
+- link: News | /news
+
 # Timeline
 
 <!--

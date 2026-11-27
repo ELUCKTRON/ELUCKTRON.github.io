@@ -10,6 +10,7 @@ import { assetUrl } from '@/utils/assets'
 import type { PageProps } from '../registry'
 import AboutBlock from './AboutBlock'
 import NameReveal from './NameReveal'
+import NetworkBlock from './NetworkBlock'
 import RecognitionBlock from './RecognitionBlock'
 import WorkWithMe from './WorkWithMe'
 
@@ -75,6 +76,7 @@ export default function HomeContent({ page }: PageProps) {
       </section>
       <div className="mx-auto max-w-6xl px-5 pb-24">
         <AboutBlock />
+        <NetworkBlock />
         <RecognitionBlock />
         <WorkWithMe />
       </div>

@@ -12,6 +12,7 @@ import {
   EducationSchema,
   ExperienceSchema,
   HackathonSchema,
+  NetworkNodeSchema,
   PortfolioSchema,
   ProfileSchema,
   ProjectSchema,
@@ -111,6 +112,19 @@ const SPECS: Record<string, CollectionSpec> = {
       Contact: { key: 'contact', kind: 'prose' },
     },
     schema: ProfileSchema,
+  },
+  Network: {
+    key: 'network',
+    titleAs: 'title',
+    fields: {
+      short: { kind: 'text' },
+      layer: { kind: 'text' },
+      period: { kind: 'text' },
+      detail: { kind: 'text' },
+      feeds: { kind: 'list' },
+      link: { kind: 'link', as: 'links' },
+    },
+    schema: NetworkNodeSchema,
   },
   Timeline: {
     key: 'timeline',
@@ -377,6 +391,18 @@ function checkReferences(portfolio: Portfolio, lineOf: (key: string) => number) 
     }
     if (event.project && !projects.has(event.project)) {
       throw new ContentError(`"${event.title}" points to unknown project "${event.project}".`, lineOf('timeline'))
+    }
+  }
+  // Network: each node feeds only into the next layer, and every name must exist there.
+  const layerOrder = ['input', 'hidden', 'output']
+  const nodes = new Map(portfolio.network.map((node) => [node.title, node]))
+  for (const node of portfolio.network) {
+    for (const target of node.feeds) {
+      const next = nodes.get(target)
+      if (!next) throw new ContentError(`"${node.title}" feeds unknown node "${target}".`, lineOf('network'))
+      if (layerOrder.indexOf(next.layer) !== layerOrder.indexOf(node.layer) + 1) {
+        throw new ContentError(`"${node.title}" (${node.layer}) can only feed the next layer, not "${target}" (${next.layer}).`, lineOf('network'))
+      }
     }
   }
   const degrees = new Set(portfolio.education.map((e) => e.slug).filter(Boolean))

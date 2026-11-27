@@ -25,6 +25,7 @@ function minimal(extraProject = '', timeline = '') {
 Text.
 ### Contact
 Text.
+# Network
 # Timeline
 ${timeline}
 # Hackathons
