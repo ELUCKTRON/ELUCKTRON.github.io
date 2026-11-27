@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import type { Section, SectionKey } from '@/types/portfolio'
 import HeroSection from './hero/HeroSection'
+import NewsSection from './news/NewsSection'
 import PlaceholderSection from './PlaceholderSection'
 
 export interface SectionProps {
@@ -13,6 +14,7 @@ export interface SectionProps {
  */
 const registry: Partial<Record<SectionKey, ComponentType<SectionProps>>> = {
   hero: HeroSection,
+  news: NewsSection,
 }
 
 export function getSectionComponent(key: SectionKey): ComponentType<SectionProps> {
