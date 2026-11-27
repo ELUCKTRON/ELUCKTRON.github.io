@@ -1,4 +1,3 @@
-import { AnimatePresence, motion } from 'motion/react'
 import { useRef, useState } from 'react'
 import type { EducationNode, ShelfBook } from '@/data/educationData'
 import { cn } from '@/lib/utils'
@@ -41,20 +40,16 @@ function spineSize(book: ShelfBook) {
 
 function Shelf({ node }: { node: EducationNode }) {
   const [pointed, setPointed] = useState<{ book: ShelfBook; anchor: DOMRect }>()
-  const [open, setOpen] = useState<string>()
-  /** The book flying back to its slot: drawn above everything until it lands. */
-  const [returning, setReturning] = useState<string>()
+  /** The open book and where its spine stood when it was clicked. */
+  const [open, setOpen] = useState<{ key: string; from: DOMRect }>()
   const spineRefs = useRef(new Map<string, HTMLButtonElement>())
-  const openBook = node.courses.find((book) => bookKey(node, book) === open)
+  /** The empty gap each open book leaves on the shelf: where it flies back to. */
+  const slotRefs = useRef(new Map<string, HTMLSpanElement>())
+  const openBook = node.courses.find((book) => bookKey(node, book) === open?.key)
 
   const closeBook = () => {
-    const key = open
-    setReturning(key)
+    const key = open?.key
     setOpen(undefined)
-    window.setTimeout(
-      () => setReturning((current) => (current === key ? undefined : current)),
-      1500,
-    )
     // Give focus back to the book once it is on the shelf again.
     requestAnimationFrame(() => key && spineRefs.current.get(key)?.focus({ preventScroll: true }))
   }
@@ -110,7 +105,7 @@ function Shelf({ node }: { node: EducationNode }) {
               >
                 {node.courses.map((book) => {
                   const key = bookKey(node, book)
-                  const isOpen = key === open
+                  const isOpen = key === open?.key
                   return (
                     <li
                       key={key}
@@ -119,24 +114,26 @@ function Shelf({ node }: { node: EducationNode }) {
                     >
                       {isOpen ? (
                         // The book is off the shelf: keep its gap.
-                        <span aria-hidden="true" style={spineSize(book)} />
+                        <span
+                          ref={(element) => {
+                            if (element) slotRefs.current.set(key, element)
+                            else slotRefs.current.delete(key)
+                          }}
+                          aria-hidden="true"
+                          style={spineSize(book)}
+                        />
                       ) : (
-                        <motion.button
+                        <button
                           ref={(element) => {
                             if (element) spineRefs.current.set(key, element)
                             else spineRefs.current.delete(key)
                           }}
-                          layoutId={`book-${key}`}
-                          transition={{ type: 'spring', stiffness: 170, damping: 24 }}
-                          onLayoutAnimationComplete={() => {
-                            if (returning === key) setReturning(undefined)
-                          }}
                           type="button"
                           aria-haspopup={book.hasDetails ? 'dialog' : undefined}
-                          onClick={() => {
+                          onClick={(event) => {
                             if (!book.hasDetails) return
                             setPointed(undefined)
-                            setOpen(key)
+                            setOpen({ key, from: event.currentTarget.getBoundingClientRect() })
                           }}
                           onPointerEnter={(event) => point(book, event.currentTarget)}
                           onPointerLeave={() => setPointed(undefined)}
@@ -148,7 +145,6 @@ function Shelf({ node }: { node: EducationNode }) {
                           )}
                           style={{
                             ...spineSize(book),
-                            zIndex: returning === key ? 60 : undefined,
                             background: spineColor(book.title, book.course?.color),
                           }}
                         >
@@ -174,7 +170,7 @@ function Shelf({ node }: { node: EducationNode }) {
                             , {book.done ? 'finished' : 'in progress'}
                             {book.course?.description ? `. ${book.course.description}` : ''}
                           </span>
-                        </motion.button>
+                        </button>
                       )}
                     </li>
                   )
@@ -182,17 +178,16 @@ function Shelf({ node }: { node: EducationNode }) {
               </ul>
             </div>
           </div>
-          <AnimatePresence>
-            {openBook && open && (
-              <BookDialog
-                key={open}
-                node={node}
-                book={openBook}
-                layoutId={`book-${open}`}
-                onClosed={closeBook}
-              />
-            )}
-          </AnimatePresence>
+          {openBook && open && (
+            <BookDialog
+              key={open.key}
+              node={node}
+              book={openBook}
+              from={open.from}
+              getSlot={() => slotRefs.current.get(open.key)?.getBoundingClientRect()}
+              onClosed={closeBook}
+            />
+          )}
         </>
       )}
       {pointed && <BookHoverCard book={pointed.book} anchor={pointed.anchor} />}
