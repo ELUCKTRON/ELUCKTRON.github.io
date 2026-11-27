@@ -14,36 +14,43 @@ export default function ProjectsSection({ page }: PageProps) {
       <ul className="grid gap-x-8 gap-y-14 md:grid-cols-2">
         {featuredProjects.map((project) => (
           <li key={project.slug}>
+            {/* The image fills the card; the text sits on it in a frosted, see-through panel.
+                The card grows with its text, so nothing is ever cut off. */}
             <Link
               to={`/projects/${project.slug}`}
-              className="group block rounded-md focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="group relative flex min-h-[24rem] flex-col justify-end overflow-hidden rounded-md border border-border p-3 transition-colors hover:border-primary/50 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:aspect-[4/3] sm:min-h-0"
             >
               <AssetImage
                 src={project.image}
                 alt={project.imageAlt ?? project.title}
-                className="transition-colors group-hover:border-primary/50"
+                aspect=""
+                className="absolute inset-0 rounded-none border-0 transition-transform duration-500 group-hover:scale-[1.03]"
               />
-              <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted-foreground">
-                <StatusTag status={project.status} />
-                {project.period && <span>{project.period}</span>}
-                {project.subtitle && <span>{project.subtitle}</span>}
+              <div className="relative rounded-md border border-white/10 bg-background/65 p-5 shadow-lg shadow-black/20 backdrop-blur-md">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted-foreground">
+                  <StatusTag status={project.status} />
+                  {project.period && <span>{project.period}</span>}
+                  {project.subtitle && <span>{project.subtitle}</span>}
+                </div>
+                <h3 className="mt-3 text-2xl underline-offset-[6px] group-hover:underline group-hover:decoration-primary/60">
+                  {project.title}
+                </h3>
+                <p className="mt-2 text-pretty text-foreground/80">{project.oneLiner}</p>
+                <ul aria-label="Stack" className="mt-4 flex flex-wrap gap-1.5">
+                  {project.stack.slice(0, STACK_ON_CARD).map((item) => (
+                    <li key={item}>
+                      <Tag className="bg-background/40">{item}</Tag>
+                    </li>
+                  ))}
+                  {project.stack.length > STACK_ON_CARD && (
+                    <li>
+                      <Tag className="bg-background/40">
+                        +{project.stack.length - STACK_ON_CARD}
+                      </Tag>
+                    </li>
+                  )}
+                </ul>
               </div>
-              <h3 className="mt-3 text-2xl underline-offset-[6px] group-hover:underline group-hover:decoration-primary/60">
-                {project.title}
-              </h3>
-              <p className="mt-2 text-pretty text-muted-foreground">{project.oneLiner}</p>
-              <ul aria-label="Stack" className="mt-4 flex flex-wrap gap-1.5">
-                {project.stack.slice(0, STACK_ON_CARD).map((item) => (
-                  <li key={item}>
-                    <Tag>{item}</Tag>
-                  </li>
-                ))}
-                {project.stack.length > STACK_ON_CARD && (
-                  <li>
-                    <Tag>+{project.stack.length - STACK_ON_CARD}</Tag>
-                  </li>
-                )}
-              </ul>
             </Link>
           </li>
         ))}
