@@ -16,9 +16,13 @@ export default function Header() {
   const goTo = useSectionNavigation()
   const active = useActiveSection(navIds, pathname === '/')
   const [open, setOpen] = useState(false)
+  const [menuPath, setMenuPath] = useState(pathname)
 
-  // Close the mobile menu on route change and on Escape.
-  useEffect(() => setOpen(false), [pathname])
+  // Close the mobile menu on route change (adjusted during render) and on Escape.
+  if (menuPath !== pathname) {
+    setMenuPath(pathname)
+    setOpen(false)
+  }
   useEffect(() => {
     if (!open) return
     const onKey = (event: KeyboardEvent) => {

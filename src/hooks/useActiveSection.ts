@@ -6,10 +6,7 @@ export function useActiveSection(ids: string[], enabled = true) {
   const key = ids.join(',')
 
   useEffect(() => {
-    if (!enabled) {
-      setActive(undefined)
-      return
-    }
+    if (!enabled) return
     const elements = key
       .split(',')
       .map((id) => document.getElementById(id))
@@ -27,5 +24,5 @@ export function useActiveSection(ids: string[], enabled = true) {
     return () => observer.disconnect()
   }, [key, enabled])
 
-  return active
+  return enabled ? active : undefined
 }

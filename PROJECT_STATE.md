@@ -3,16 +3,19 @@
 Updated 27 Nov 2026.
 
 ## Current phase
-Phase 1: data layer (`content/userdata.md` + parser).
+Phase 3: home sections, one commit each. Hero done; About is next.
 
 ## Done
 - Kickoff: CLAUDE.md, docs/DECISIONS.md, brief saved to `private/BRIEF.md` (git-ignored).
-- Phase 0: Vite 8 + React 19 + TypeScript 7 (strict), Tailwind 4, shadcn (Base UI, Nova), Geist + Geist Mono, oxlint, Prettier, Vitest, GitHub Actions deploy workflow. `npm run check` passes.
+- Phase 0: Vite 8 + React 19 + TypeScript 7 (strict), Tailwind 4, shadcn (Base UI, Nova), Geist + Geist Mono, oxlint, Prettier, Vitest, GitHub Actions deploy workflow.
+- Phase 1: `content/userdata.md` (all content from the brief), strict parser, Zod validation, copy-rule check in the build, `src/data/*` accessors, 17 tests.
+- Phase 2: navy light/dark theme, ThemeProvider + toggle, sticky header with numbered menu and active section, mobile menu, footer, hash router (home, project, hackathon, 404), section registry with placeholder fallback, error boundary.
+- Phase 3: Hero (landing) with point-cloud motif. Checked at 1280 px and 390 px in both themes.
 
 ## Next
-1. Phase 1: write `content/userdata.md` from the brief, parser, schemas, accessors, tests.
-2. Phase 2: shell (theme, ThemeProvider + toggle, layout, nav, router).
-3. Phase 3: sections, one commit each.
+1. About, Now, Hackathons, Projects, Experience, Education, Skills, Recognition, Contact (one commit each, reviewed in `npm run dev` first).
+2. Phase 4: replace `DetailPlaceholder` with real project and hackathon pages.
+3. Push to deploy once the owner is happy (every push to `main` deploys).
 
 ## Owner actions
 - GitHub repo -> Settings -> Pages -> Source: **GitHub Actions** (needed before the first deploy works).
@@ -27,13 +30,24 @@ Phase 1: data layer (`content/userdata.md` + parser).
 ## Folder tree
 ```
 .github/workflows/deploy.yml
+content/userdata.md         all site content
 docs/DECISIONS.md
-private/                (git-ignored) BRIEF.md
+plugins/portfolioContent.ts Vite plugin -> virtual:portfolio
+private/                    (git-ignored) BRIEF.md
 public/favicon.svg
+tests/content.test.ts
 src/
-  components/ui/        button (shadcn)
-  lib/utils.ts
+  components/layout/        Layout, Header, Footer, ThemeToggle, ContactLinks, ErrorFallback
+  components/sections/      registry, SectionShell, PlaceholderSection, hero/
+  components/ui/            button (shadcn), ActionLink, brandIcons
+  data/                     profileData, sectionsData, projectsData, hackathonsData, ...
+  hooks/                    useSectionNavigation, useActiveSection
+  lib/parser/               parseMarkdown
+  lib/content/              schema (Zod), buildPortfolio, copyRules
+  pages/                    HomePage, ProjectPage, HackathonPage, NotFoundPage, DetailPlaceholder
+  providers/                ThemeProvider, themeContext
+  types/                    portfolio types, virtual module declaration
   styles/theme.css
-  App.tsx  main.tsx
+  router.tsx  App.tsx  main.tsx
 CLAUDE.md  PROJECT_STATE.md  components.json  index.html  vite.config.ts
 ```
