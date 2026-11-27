@@ -1,0 +1,503 @@
+<!--
+  userdata.md: the only file to edit when site content changes.
+
+  Format
+    # Collection        Sections, Profile, Now, Hackathons, Projects, Experience,
+                        Education, Skills, Recognition
+    ## Item title       one entry
+    - key: value        a field. Some keys take a comma list, some can repeat.
+    ### Block          a list ("- " lines) or paragraphs, depending on the block
+    - link: Label | https://...    targets: https://, mailto:, section:<key>, /route
+    - draft: true       hides the entry
+    - todo: ...         a note for me, never shown
+
+  Mistakes stop `npm run dev` and `npm run build` with the line number.
+  Copy rules: no em-dashes, no banned words (see src/lib/content/copyRules.ts).
+-->
+
+# Sections
+
+<!-- Order here is the order on the home page. nav: false keeps it out of the menu. -->
+
+## Home
+- key: hero
+- nav: false
+
+## About
+- key: about
+
+## Now
+- key: now
+
+## Hackathons
+- key: hackathons
+
+## Projects
+- key: projects
+
+## Experience
+- key: experience
+
+## Education
+- key: education
+
+## Skills
+- key: skills
+
+## Recognition
+- key: recognition
+
+## Contact
+- key: contact
+
+# Profile
+
+## Saeed Khanloo
+- fullName: Saeed Fathallah KhanlooBrise
+- location: Budapest, Hungary
+- headline: Moving into computer vision and edge AI.
+- summary: Full-stack developer, backend-leaning. MSc student in Autonomous Systems and
+  Intelligent Robots (EIT Digital: ELTE Budapest and KTH Stockholm).
+- highlight: 1st place, EIT Food Challenge Labs 2026
+- highlight: 2nd place, EIT Water CLICK BLUE 2026
+- availability: Budapest. Open to part-time R&D, computer vision and applied AI work.
+- email: saeedkhanloo@yahoo.com
+- action: Hackathons | section:hackathons
+- action: Projects | section:projects
+- action: GitHub | https://github.com/ELUCKTRON
+- action: Email | mailto:saeedkhanloo@yahoo.com
+- link: GitHub | https://github.com/ELUCKTRON
+- link: LinkedIn | https://www.linkedin.com/in/saeedkhanloo
+- link: Email | mailto:saeedkhanloo@yahoo.com
+
+### About
+I'm moving into computer vision and edge AI, and I'm most interested in where it meets food:
+checking food quality, cutting food waste, robots in agriculture. This term I've been fitting
+planes and spheres to point clouds with RANSAC, calibrating cameras and working through stereo
+geometry. In November I designed an on-device camera pipeline for a fridge, and our team took
+1st place with it at EIT Food Challenge Labs in Budapest.
+
+What I already do well is build applications front to back, leaning toward the backend: data
+models, APIs, the parts that have to be correct. I finished my Computer Science BSc at ELTE in
+July 2026 with a 4.73/5.00 average, and I'm now in the EIT Digital master's in Autonomous
+Systems and Intelligent Robots, on a full scholarship.
+
+I came to software later than most. Before this I ran my own café in Tehran for five years,
+hiring and training a team of more than ten, and I spent six years teaching blockchain
+fundamentals and wallet security to beginners. Both taught me to explain things clearly and to
+make decisions that have a real cost.
+
+### Contact
+I'm looking for part-time work in Budapest, up to 30 hours a week, in person or hybrid: R&D,
+applied AI, computer vision, automation, autonomous systems, simulation or lab work. Email is
+the fastest way to reach me.
+
+# Now
+
+<!-- One "##" per term. status: current | next. Update every semester. -->
+
+## Autumn 2026
+- status: current
+- updated: November 2026
+- item: Semester 1 of the AUSIR master's at ELTE: 3D Computer Vision, Principles of
+  Artificial Intelligence, Deep Network Development (an extra course), Introduction to
+  Vehicles and Sensors, I&E Basics, Business Development Lab I.
+- item: Planning the first hardware prototype of FridgeMate after the EIT Food win.
+- item: Part-time developer at the ELTE Cybersecurity Lab, continuing the work from my
+  internship with Dr. Mohammed Alshawki.
+- item: Demonstrator for the "Applications of Discrete Models" practice course at ELTE
+  Faculty of Informatics.
+
+## Spring 2027
+- status: next
+- item: Deep Reinforcement Learning, Intelligent Mobile Robots, Image and Video Processing.
+
+# Hackathons
+
+## EIT Food Challenge Labs Hungary 2026
+- slug: fridgemate
+- result: 1st place
+- rank: 1
+- project: FridgeMate
+- projectNote: working name
+- status: designed
+- date: November 2026
+- place: Budapest
+- todo: confirm the hackathon day (14 Nov) before adding it to the schedule
+- schedule: Online opening: 11 November 2026
+- schedule: Hackathon day: November 2026, Budapest
+- organisers: EIT Food, PANNON Pro Innovation Services, Klímainnovációs Közösség (Climate
+  Innovation Community)
+- partners: Campden BRI Hungary
+- team: Saeed Khanloo, Konstantin Sereda, Simone Mattioli
+- oneLiner: A clip-on camera that logs what goes in and out of any fridge and suggests meals
+  that use the food expiring soonest.
+- imageSlot: Diagram of the two-stage on-device pipeline
+
+### Problem
+Households forget food at the back of ordinary fridges and throw it away. Smart fridges that
+track food cost around £3,000 or more. When we checked the market on the day, we found no
+retrofit fridge camera on sale that tracked items going in and out.
+
+### My part
+- Picked the hardware: an ESP32-S3 with a camera and a rechargeable battery.
+- Put the camera on top of the fridge looking down at the door opening, so it fits any fridge.
+- Designed a two-stage on-device pipeline. While the door is open, cheap motion tracking
+  decides whether an item goes in or out and keeps one or two sharp frames. After the door
+  closes, a small int8 classifier labels them. I went this way because YOLO11n takes 6 to 26
+  seconds per frame on the ESP32-S3, far too slow to run live.
+- Planned the model path: train in PyTorch, export to ONNX, quantise to int8 with ESP-PPQ,
+  deploy with ESP-DL. Upgrade path: an ESP32-P4 with a hardware accelerator.
+- Kept AI out of the backend at runtime: a database and API, lookup tables for shelf life and
+  nutrition, and rule-based recipes ranked by expiry. The model is retrained offline and pushed
+  over the air.
+- Privacy: no video leaves the device. Only the item, in or out, and the time.
+- Set the app design rules (light mode, green with red accents, items added automatically with
+  no scanning or typing) and rejected two visual versions that didn't meet them.
+
+### Team work
+- Problem research and a competitor benchmark.
+- The business model: Business Model Canvas, unit economics, Porter's Five Forces, STEEPLE,
+  SWOT, sustainability and a roadmap.
+- Patent and freedom-to-operate notes.
+- A 5-slide pitch deck, app screen designs and a clickable web demo with a QR code.
+- The pitch.
+
+### Estimates
+- Device: about €49.
+- Subscription: €5 a month.
+- Hardware cost: about $35.
+- Break-even: about 2,800 paying subscribers.
+
+### Honest limits
+- No device has been built and recognition accuracy isn't proven.
+- Battery life, how opening the door wakes a camera mounted on top, hands covering items, and
+  items in the door bins are all unsolved.
+- The pilot and the willingness-to-pay test haven't happened yet.
+
+### AI assistance
+Much of the research, the documents and the clickable demo were made with Claude's help. The
+demo simulates the camera. My own work was the device and pipeline design above.
+
+## EIT Water CLICK BLUE 2026
+- slug: blupest
+- result: 2nd place
+- rank: 2
+- project: BluPest
+- status: concept
+- date: November 2026
+- place: Budapest and Vienna
+- schedule: Workshop: 9 to 10 November 2026, ELTE Budapest
+- schedule: Final pitch: 24 November 2026, TU Wien, Vienna
+- organisers: EIT Water
+- team: Saeed Khanloo, Simone Mattioli, Andreas Herzinger
+- oneLiner: A community-run green floating space on existing Danube pontoons in Budapest, for
+  sport, rest and learning, with planted modules that also catch floating litter.
+- todo: add the canvas image if it becomes public
+
+### Problem
+Few people use or look after the Budapest Danube banks, so litter builds up and washes back
+into the river.
+
+### My part
+- Made the A3 CLICK BLUE Canvas and the business plan document.
+- Took the riverbank photo used on the canvas.
+- Raised the point that there are very few "blue jobs" on the river, from my own observation.
+- Recorded a video presenting the idea to Budapest residents and collecting their reactions.
+
+### Team work
+- Photovoice images.
+- The canvas (SHOWeD and DPSIR).
+- A non-profit business plan with a three-step rollout and cost estimates.
+- The slogan "Our river. Our life."
+- A 3-minute pitch in Vienna.
+
+### Concept elements
+- Floating wetlands.
+- A floating boom and catch basin.
+- Recycled-plastic hexagon modules.
+- HDPE floating modules.
+
+### Honest limits
+- Concept only.
+- Nothing was checked with the water authority or suppliers.
+- Costs are estimates without quotes.
+- The noise level at the site wasn't measured.
+
+### AI assistance
+The canvas and business plan were made with Claude's help.
+
+# Projects
+
+<!-- featured: true -> large card with a detail page. Others go in "More projects". -->
+
+## What2Wear
+- slug: what2wear
+- subtitle: AI outfit recommendation app
+- status: built
+- featured: true
+- period: Dec 2025 to Mar 2026
+- context: BSc thesis, graded 5/5. Supervisor: Dr. Győző Horváth.
+- oneLiner: Suggests outfits from your own wardrobe based on the weather and what you're doing
+  that day.
+- stack: React, TypeScript, FastAPI, Python, PostgreSQL, SQLAlchemy, Docker Compose, MinIO,
+  OpenAI API, Open-Meteo API, JWT (python-jose), Argon2, rembg
+- repoNote: The repository is private while I develop it into a product.
+- imageSlot: Screenshots and an architecture diagram
+
+### What I built
+- Two AI features. Classification: upload a photo, the model reads the clothing attributes, the
+  image is background-removed with rembg and compressed before storage in MinIO. Suggestion:
+  give an occasion and the weather, the model proposes outfits from items you actually own.
+- The model proposes, the code validates. Every AI call uses structured JSON with strict schema
+  validation before anything reaches the user.
+- Token budgeting. The wardrobe is stored as structured data, not images, so before each call I filter it
+  down to items that fit the weather and occasion and send that small JSON payload instead of
+  the whole wardrobe.
+- PostgreSQL advisory locks to stop multiple server workers from racing on startup
+  initialisation. It now runs once cleanly instead of colliding.
+- Indexes chosen by reading the queries the app actually runs and checking plans with EXPLAIN
+  ANALYZE, not by guessing.
+- JWT sessions with Argon2 password hashing.
+- One `docker compose up` brings up client, server, PostgreSQL and MinIO.
+- 107-page written documentation.
+
+### Honest note
+Not everything is perfect: the dev secrets still live in the compose file. Production would
+move them out.
+
+## ELTE Cybersecurity Lab Portal
+- slug: elte-cybersec-portal
+- subtitle: Internship project
+- status: built
+- featured: true
+- period: Mar to May 2026
+- context: ELTE Faculty of Informatics. Supervisor: Dr. Mohammed Alshawki.
+- oneLiner: The lab's public website, built so a visitor can learn from it instead of reading a
+  list of repository names.
+- stack: React, TypeScript, Vite, Material UI, React Router, GitHub Actions, GitHub Pages, SVG
+- link: Live site | https://elte-cybersec.github.io
+- imageSlot: Screenshot of the portal home page
+
+### What I built
+- Nine pages plus a companion GitHub organisation landing page.
+- A structured Markdown parser that turns each repository's README into a course-like
+  walkthrough with its own sidebar and chapter navigation.
+- Fully data-driven: every page reads from one typed TypeScript file, so the lab adds people,
+  publications or projects without a developer. A component registry binds data entries to
+  their React visuals, with a fallback so a missing key never breaks a page.
+- Interactive pieces drawn as SVG in React so they scale and follow light and dark themes: a
+  clickable research honeycomb, an orbit-style project graph, a role grid, a classical cipher
+  playground and a small cybersecurity game.
+- CI/CD with GitHub Actions. Pages can't rewrite unknown paths, so I used hash routing to keep
+  deep links working without a server.
+- Full documentation in LaTeX: user walkthrough, architecture decisions, the parser, and the
+  gaps left for whoever continues it.
+
+## Arena Battle Sim
+- slug: arena-battle-sim
+- subtitle: Java concurrency
+- status: built
+- featured: true
+- period: Nov 2024
+- context: Solo project.
+- oneLiner: A real-time arena simulation where every character runs on its own schedule.
+- stack: Java, Swing, ScheduledThreadPoolExecutor, Flow API
+- todo: add the GitHub repo link if public
+
+### What I built
+- Every character runs on its own schedule through a ScheduledThreadPoolExecutor.
+- Shared arena state stays correct through synchronisation and volatile flags.
+- Battle events are published to the Swing UI over Java's Flow API (reactive streams), with
+  updates marshalled onto the event dispatch thread.
+
+## Process Simulation with IPC
+- slug: process-simulation-ipc
+- subtitle: C on Linux
+- status: built
+- featured: true
+- context: Solo project.
+- oneLiner: A CLI program where two processes coordinate over pipes with a request and
+  acknowledge handshake.
+- stack: C, POSIX (fork, pipes, signals)
+- todo: add the GitHub repo link if public
+
+### What I built
+- Two processes created by fork(), coordinating over a pair of pipes with a request and
+  acknowledge handshake.
+- Startup is synchronised with SIGTERM and pause(), and children are reaped with wait().
+- State is file-based and memory is managed by hand.
+
+## Point cloud segmentation
+- slug: point-cloud-segmentation
+- status: built
+- period: 2026
+- oneLiner: Finds one sphere and every plane in a raw point cloud with RANSAC and writes a
+  colour-coded PLY file.
+- stack: Python, NumPy, OpenCV
+- todo: screenshot of the coloured output and repo link; then consider making it featured
+
+## Learning Management System
+- slug: learning-management-system
+- status: built
+- oneLiner: Teacher and student roles, subjects, tasks, submissions and grading, with auth,
+  validation and seeding.
+- stack: Laravel, SQLite, Tailwind
+
+## Family Budget Tracker
+- slug: family-budget-tracker
+- status: built
+- oneLiner: Categorised income and expenses with live summaries and full create and edit flows.
+- stack: React, TypeScript, Laravel REST API
+
+## Labyrinth
+- slug: labyrinth
+- status: built
+- oneLiner: A maze-escape game with a randomly moving hazard, limited visibility, high scores
+  over JDBC, Javadoc and unit tests.
+- stack: Java, Swing, JDBC
+
+# Experience
+
+## Part-time Developer
+- org: ELTE Cybersecurity Lab, Budapest
+- period: 2026 to present
+- current: true
+- summary: Continued paid work for the lab after the internship.
+- todo: one concrete line about current work once it can be public
+
+## Demonstrator, Applications of Discrete Models
+- org: ELTE Faculty of Informatics
+- period: Autumn 2026 to present
+- current: true
+- summary: I support students in the practice sessions of a course I took myself.
+
+## Software Development Intern
+- org: ELTE Faculty of Informatics (Cybersecurity Lab)
+- period: Mar 2026 to May 2026
+- summary: Built and deployed the lab portal.
+- project: elte-cybersec-portal
+
+## Blockchain Technology Educator
+- org: Self-employed
+- period: 2017 to 2023
+- summary: Taught blockchain fundamentals, self-custody wallet security and practical risk
+  management, one-to-one and in groups. Wrote beginner material on how wallets, keys and
+  transactions actually work, and the security mistakes that cost people money.
+
+## Founder and Manager
+- org: Amore Café, Tehran
+- period: 2015 to 2020
+- summary: Founded and ran a café for five years. Hired and trained a team of 10+, handled
+  suppliers, inventory and budget myself, grew its Instagram to 13.5K followers. Closed in
+  March 2020 when COVID shut hospitality down.
+
+# Education
+
+## MSc Autonomous Systems and Intelligent Robots
+- school: EIT Digital Master School
+- period: Sep 2026 to Jun 2028
+- result: Full tuition scholarship
+- coursework: 3D Computer Vision, Principles of Artificial Intelligence, Deep Network
+  Development, Introduction to Vehicles and Sensors, I&E Basics, Business Development Lab I
+
+### Details
+- Double degree, 120 ECTS: ELTE Faculty of Informatics, Budapest (entry year) and KTH Royal
+  Institute of Technology, Stockholm (exit year), plus the EIT Label certificate.
+- Specialisations: Machine Learning for Robotics (ELTE) and Intelligent Software for
+  Autonomous Systems (KTH).
+- Includes an innovation and entrepreneurship track and a four-month industry internship.
+
+## BSc Computer Science
+- school: Eötvös Loránd University (ELTE)
+- period: Sep 2023 to Jul 2026
+- result: 4.73/5.00, classification excellent
+- coursework: Databases I and II, Web and Advanced Web Programming, Operating Systems,
+  Concurrent Programming, Advanced Java, Python, Software Technology, Introduction to Machine
+  Learning, Applied Data Science, Artificial Intelligence, Probability and Statistics,
+  Cryptography and Security
+
+### Details
+- Thesis 5/5, final exam 5/5.
+- 180 credits in six semesters, on time. Final semester 5.00.
+- Taught in English.
+
+## Associate degree, Electrical Technology (Power)
+- school: Sadra University, Tehran
+- period: 2011 to 2014
+- compact: true
+
+# Skills
+
+## Computer vision
+- note: MSc coursework
+- tags: least-squares and RANSAC fitting on point clouds, camera models and calibration,
+  homography and image stitching, stereo and epipolar geometry, NumPy, OpenCV
+
+## AI fundamentals
+- note: coursework
+- tags: search (A*, local search, backtracking, constraint satisfaction), minimax and
+  alpha-beta, genetic algorithms, ML basics (regression, MLPs, gradient descent)
+
+## Languages
+- tags: Python, TypeScript, JavaScript, Java, C, SQL
+
+## Backend
+- tags: FastAPI, SQLAlchemy, Laravel, REST API design, JWT auth
+
+## Frontend
+- tags: React, Vite, Material UI, React Router, Tailwind
+
+## Data
+- tags: PostgreSQL, SQLite, MySQL, query planning and indexing
+
+## Infra
+- tags: Docker, Docker Compose, Git, GitHub Actions, GitHub Pages, MinIO
+
+## Systems
+- tags: concurrency and multithreading, processes and IPC, Linux
+
+## AI integration
+- tags: OpenAI API with structured JSON output and schema validation
+
+## Product and pitching
+- tags: business model canvas, market and competitor research, pitching in international teams
+
+## Studying now
+- kind: studying
+- tags: PyTorch, model deployment on microcontrollers (ONNX, int8 quantisation, ESP-DL), deep
+  reinforcement learning, mobile robots, image and video processing
+
+# Recognition
+
+## 1st place, EIT Food Challenge Labs Hungary 2026
+- date: November 2026
+- place: Budapest
+- summary: FridgeMate.
+- hackathon: fridgemate
+
+## 2nd place, EIT Water CLICK BLUE 2026
+- date: November 2026
+- place: Vienna
+- summary: BluPest.
+- hackathon: blupest
+
+## EIT Digital Master School Scholarship
+- date: 2026
+- summary: Full tuition scholarship for the double-degree master's, admitted on academic record
+  and technical review.
+
+## Graduate Research Assistantship offer, Louisiana State University
+- date: 2026
+- summary: Funded offer from LSU's Center for Computation and Technology to build digital twin
+  models with Unreal Engine, LIDAR and photogrammetry. I was unable to relocate to the US at the
+  time and continued my studies in Europe.
+
+## Languages
+- kind: note
+- summary: English (full professional, IELTS Academic 7.5 / C1, BSc taught in English),
+  Persian (native).
+
+## Certificates
+- kind: footnote
+- summary: Java SE and Java EE, Tehran Institute of Technology, 2018.

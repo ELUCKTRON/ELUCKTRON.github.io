@@ -1,0 +1,15 @@
+export type {
+  Award,
+  Education,
+  Experience,
+  Hackathon,
+  Link,
+  NowPeriod,
+  Portfolio,
+  Profile,
+  Project,
+  Section,
+  SectionKey,
+  SkillGroup,
+  Status,
+} from '@/lib/content/schema'

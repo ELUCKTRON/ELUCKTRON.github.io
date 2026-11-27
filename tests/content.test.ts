@@ -1,0 +1,148 @@
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import { buildPortfolio } from '../src/lib/content/buildPortfolio.ts'
+import { checkText, findCopyViolations } from '../src/lib/content/copyRules.ts'
+import { parseMarkdown, splitList } from '../src/lib/parser/parseMarkdown.ts'
+
+const real = readFileSync(new URL('../content/userdata.md', import.meta.url), 'utf8')
+
+/** Smallest valid file, with `extra` appended inside the Projects collection. */
+function minimal(extraProject = '') {
+  return `
+# Sections
+## Home
+- key: hero
+# Profile
+## Name
+- fullName: Full Name
+- location: Here
+- headline: Head.
+- summary: Sum.
+- availability: Now.
+- email: a@b.co
+### About
+Text.
+### Contact
+Text.
+# Now
+# Hackathons
+# Projects
+## One
+- slug: one
+- status: built
+- oneLiner: Does a thing.
+- stack: A, B
+${extraProject}
+# Experience
+# Education
+# Skills
+# Recognition
+`
+}
+
+describe('real content/userdata.md', () => {
+  const { portfolio } = buildPortfolio(real)
+
+  it('parses and validates', () => {
+    expect(portfolio.profile.name).toBe('Saeed Khanloo')
+    expect(portfolio.hackathons).toHaveLength(2)
+    expect(portfolio.projects.filter((p) => p.featured)).toHaveLength(4)
+  })
+
+  it('follows the copy rules', () => {
+    expect(findCopyViolations(portfolio)).toEqual([])
+  })
+
+  it('spells names exactly', () => {
+    expect(portfolio.profile.fullName).toBe('Saeed Fathallah KhanlooBrise')
+    const team = portfolio.hackathons.flatMap((h) => h.team)
+    expect(team).toEqual(
+      expect.arrayContaining(['Konstantin Sereda', 'Simone Mattioli', 'Andreas Herzinger']),
+    )
+  })
+
+  it('keeps hackathon work marked as not built', () => {
+    for (const hackathon of portfolio.hackathons) {
+      expect(hackathon.status).not.toBe('built')
+      expect(hackathon.honestLimits.length).toBeGreaterThan(0)
+      expect(hackathon.aiNote.length).toBeGreaterThan(0)
+    }
+  })
+
+  // Generic checks only: this repo is public, so named private terms live in private/BRIEF.md.
+  it('contains no private links or phone numbers', () => {
+    const json = JSON.stringify(portfolio).toLowerCase()
+    for (const term of ['claude.site', 'claude.ai/', '+36', '+98']) {
+      expect(json).not.toContain(term)
+    }
+  })
+})
+
+describe('parser', () => {
+  it('splits lists on commas outside parentheses', () => {
+    expect(splitList('a, b (c, d), e')).toEqual(['a', 'b (c, d)', 'e'])
+  })
+
+  it('joins indented continuation lines', () => {
+    const [collection] = parseMarkdown('# C\n## I\n- key: one\n  two\n')
+    expect(collection.items[0].fields[0].value).toBe('one two')
+  })
+
+  it('ignores comments', () => {
+    const [collection] = parseMarkdown('<!--\n# Not\n-->\n# C\n## I <!-- x -->\n')
+    expect(collection.name).toBe('C')
+    expect(collection.items[0].title).toBe('I')
+  })
+
+  it('reports the line of a malformed field', () => {
+    expect(() => parseMarkdown('# C\n## I\n- no colon here\n')).toThrow(/line 3/)
+  })
+})
+
+describe('builder', () => {
+  it('accepts the minimal file', () => {
+    expect(buildPortfolio(minimal()).portfolio.projects).toHaveLength(1)
+  })
+
+  it('rejects unknown keys with their line', () => {
+    expect(() => buildPortfolio(minimal('- colour: red'))).toThrow(/Unknown key "colour"/)
+  })
+
+  it('rejects a bad status value', () => {
+    expect(() => buildPortfolio(minimal().replace('status: built', 'status: done'))).toThrow(
+      /"status" in "One"/,
+    )
+  })
+
+  it('hides drafts and strips todo notes', () => {
+    const result = buildPortfolio(minimal('- todo: later\n## Two\n- draft: true\n- slug: two'))
+    expect(result.portfolio.projects.map((p) => p.slug)).toEqual(['one'])
+    expect(result.drafts).toBe(1)
+    expect(result.todos).toBe(1)
+    expect(JSON.stringify(result.portfolio)).not.toContain('later')
+  })
+
+  it('parses links by target type', () => {
+    const { portfolio } = buildPortfolio(
+      minimal('- link: Site | https://x.dev\n- link: Mail | mailto:a@b.co'),
+    )
+    expect(portfolio.projects[0].links.map((l) => l.kind)).toEqual(['external', 'email'])
+  })
+
+  it('rejects links that are not https, mailto, section or route', () => {
+    expect(() => buildPortfolio(minimal('- link: Old | http://x.dev'))).toThrow(/Link target/)
+  })
+})
+
+describe('copy rules', () => {
+  it('flags em-dashes, banned words and "not X, but Y"', () => {
+    expect(checkText('Fast — and light')).toContain('em-dash')
+    expect(checkText('I am passionate about it')[0]).toMatch(/banned word/)
+    expect(checkText('Leveraging data')[0]).toMatch(/banned word/)
+    expect(checkText('It is not a toy, but a tool')).toContain('"not X, but Y" construction')
+  })
+
+  it('allows en-dashes and ordinary words', () => {
+    expect(checkText('Dec 2025 – Mar 2026, Climate Innovation Community')).toEqual([])
+  })
+})

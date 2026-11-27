@@ -1,0 +1,424 @@
+import type { ZodType } from 'zod'
+import {
+  ContentError,
+  parseMarkdown,
+  splitList,
+  type RawCollection,
+  type RawItem,
+} from '../parser/parseMarkdown.ts'
+import {
+  AwardSchema,
+  EducationSchema,
+  ExperienceSchema,
+  HackathonSchema,
+  NowPeriodSchema,
+  PortfolioSchema,
+  ProfileSchema,
+  ProjectSchema,
+  SectionSchema,
+  SkillGroupSchema,
+  type Link,
+  type Portfolio,
+} from './schema.ts'
+
+/**
+ * How each "- key:" value is read.
+ *   text   one value
+ *   list   one value, split on commas outside parentheses
+ *   bool   true | false
+ *   int    whole number
+ *   repeat the key may appear many times; each line is one entry
+ *   link   repeat, each line "Label | target"
+ */
+type FieldKind = 'text' | 'list' | 'bool' | 'int' | 'repeat' | 'link'
+
+interface FieldSpec {
+  kind: FieldKind
+  /** Property name in the typed object, when it differs from the Markdown key. */
+  as?: string
+}
+
+interface BlockSpec {
+  key: string
+  kind: 'list' | 'prose'
+}
+
+interface CollectionSpec {
+  /** Property of Portfolio this collection fills. */
+  key: keyof Portfolio
+  /** Property that receives the "## Item title". */
+  titleAs: string
+  fields: Record<string, FieldSpec>
+  blocks?: Record<string, BlockSpec>
+  /** Exactly one item expected. */
+  single?: boolean
+  schema: ZodType
+}
+
+/** Keys allowed on every item. `draft: true` hides the item; `todo` lines are notes, never rendered. */
+const COMMON: Record<string, FieldSpec> = {
+  draft: { kind: 'bool' },
+  todo: { kind: 'repeat' },
+}
+
+/** Markdown "# Heading" -> spec. */
+const SPECS: Record<string, CollectionSpec> = {
+  Sections: {
+    key: 'sections',
+    titleAs: 'title',
+    fields: { key: { kind: 'text' }, nav: { kind: 'bool' } },
+    schema: SectionSchema,
+  },
+  Profile: {
+    key: 'profile',
+    titleAs: 'name',
+    single: true,
+    fields: {
+      fullName: { kind: 'text' },
+      location: { kind: 'text' },
+      headline: { kind: 'text' },
+      summary: { kind: 'text' },
+      highlight: { kind: 'repeat', as: 'highlights' },
+      availability: { kind: 'text' },
+      email: { kind: 'text' },
+      action: { kind: 'link', as: 'actions' },
+      link: { kind: 'link', as: 'links' },
+    },
+    blocks: {
+      About: { key: 'about', kind: 'prose' },
+      Contact: { key: 'contact', kind: 'prose' },
+    },
+    schema: ProfileSchema,
+  },
+  Now: {
+    key: 'now',
+    titleAs: 'title',
+    fields: {
+      status: { kind: 'text' },
+      updated: { kind: 'text' },
+      item: { kind: 'repeat', as: 'items' },
+    },
+    schema: NowPeriodSchema,
+  },
+  Hackathons: {
+    key: 'hackathons',
+    titleAs: 'title',
+    fields: {
+      slug: { kind: 'text' },
+      result: { kind: 'text' },
+      rank: { kind: 'int' },
+      project: { kind: 'text' },
+      projectNote: { kind: 'text' },
+      status: { kind: 'text' },
+      date: { kind: 'text' },
+      place: { kind: 'text' },
+      schedule: { kind: 'repeat' },
+      organisers: { kind: 'list' },
+      partners: { kind: 'list' },
+      team: { kind: 'list' },
+      oneLiner: { kind: 'text' },
+      imageSlot: { kind: 'text' },
+      link: { kind: 'link', as: 'links' },
+    },
+    blocks: {
+      Problem: { key: 'problem', kind: 'prose' },
+      'My part': { key: 'myPart', kind: 'list' },
+      'Team work': { key: 'teamWork', kind: 'list' },
+      Estimates: { key: 'estimates', kind: 'list' },
+      'Concept elements': { key: 'conceptElements', kind: 'list' },
+      'Honest limits': { key: 'honestLimits', kind: 'list' },
+      'AI assistance': { key: 'aiNote', kind: 'prose' },
+    },
+    schema: HackathonSchema,
+  },
+  Projects: {
+    key: 'projects',
+    titleAs: 'title',
+    fields: {
+      slug: { kind: 'text' },
+      subtitle: { kind: 'text' },
+      status: { kind: 'text' },
+      featured: { kind: 'bool' },
+      period: { kind: 'text' },
+      context: { kind: 'text' },
+      oneLiner: { kind: 'text' },
+      stack: { kind: 'list' },
+      repoNote: { kind: 'text' },
+      imageSlot: { kind: 'text' },
+      link: { kind: 'link', as: 'links' },
+    },
+    blocks: {
+      'What I built': { key: 'built', kind: 'list' },
+      'Honest note': { key: 'honestNote', kind: 'prose' },
+    },
+    schema: ProjectSchema,
+  },
+  Experience: {
+    key: 'experience',
+    titleAs: 'title',
+    fields: {
+      org: { kind: 'text' },
+      period: { kind: 'text' },
+      current: { kind: 'bool' },
+      summary: { kind: 'text' },
+      project: { kind: 'text' },
+    },
+    schema: ExperienceSchema,
+  },
+  Education: {
+    key: 'education',
+    titleAs: 'title',
+    fields: {
+      school: { kind: 'text' },
+      period: { kind: 'text' },
+      result: { kind: 'text' },
+      compact: { kind: 'bool' },
+      coursework: { kind: 'list' },
+    },
+    blocks: { Details: { key: 'details', kind: 'list' } },
+    schema: EducationSchema,
+  },
+  Skills: {
+    key: 'skills',
+    titleAs: 'title',
+    fields: { note: { kind: 'text' }, kind: { kind: 'text' }, tags: { kind: 'list' } },
+    schema: SkillGroupSchema,
+  },
+  Recognition: {
+    key: 'recognition',
+    titleAs: 'title',
+    fields: {
+      kind: { kind: 'text' },
+      date: { kind: 'text' },
+      place: { kind: 'text' },
+      summary: { kind: 'text' },
+      hackathon: { kind: 'text' },
+    },
+    schema: AwardSchema,
+  },
+}
+
+/** Values filled in when a key is left out, so the file stays short. */
+const DEFAULTS: Partial<Record<keyof Portfolio, Record<string, unknown>>> = {
+  sections: { nav: true },
+  projects: { featured: false },
+  experience: { current: false },
+  education: { compact: false },
+  skills: { kind: 'skills' },
+  recognition: { kind: 'award' },
+}
+
+export function parseLink(value: string, line: number): Link {
+  const [label, target, ...rest] = value.split('|').map((part) => part.trim())
+  if (!label || !target || rest.length) {
+    throw new ContentError(`Link must look like "Label | target", got "${value}".`, line)
+  }
+  if (target.startsWith('section:')) return { label, href: target.slice(8), kind: 'section' }
+  if (target.startsWith('mailto:')) return { label, href: target, kind: 'email' }
+  if (/^https:\/\/\S+$/.test(target)) return { label, href: target, kind: 'external' }
+  if (target.startsWith('/')) return { label, href: target, kind: 'route' }
+  throw new ContentError(
+    `Link target must start with https://, mailto:, section: or /, got "${target}".`,
+    line,
+  )
+}
+
+function readValue(kind: FieldKind, value: string, line: number): unknown {
+  switch (kind) {
+    case 'text':
+    case 'repeat':
+      return value
+    case 'list':
+      return splitList(value)
+    case 'bool':
+      if (value !== 'true' && value !== 'false') {
+        throw new ContentError(`Expected true or false, got "${value}".`, line)
+      }
+      return value === 'true'
+    case 'int':
+      if (!/^\d+$/.test(value)) throw new ContentError(`Expected a whole number, got "${value}".`, line)
+      return Number(value)
+    case 'link':
+      return parseLink(value, line)
+  }
+}
+
+interface BuiltItem {
+  value: Record<string, unknown>
+  /** Property name -> source line, for error messages. */
+  lines: Record<string, number>
+  line: number
+  draft: boolean
+}
+
+function buildItem(raw: RawItem, spec: CollectionSpec): BuiltItem {
+  const fields = { ...COMMON, ...spec.fields }
+  const value: Record<string, unknown> = { ...DEFAULTS[spec.key], [spec.titleAs]: raw.title }
+  const lines: Record<string, number> = { [spec.titleAs]: raw.line }
+  let draft = false
+
+  // Repeatable keys always produce an array, even when absent.
+  for (const [key, field] of Object.entries(spec.fields)) {
+    if (field.kind === 'repeat' || field.kind === 'link') value[field.as ?? key] = []
+    if (field.kind === 'list') value[field.as ?? key] = []
+  }
+  for (const block of Object.values(spec.blocks ?? {})) value[block.key] = []
+
+  const seen = new Set<string>()
+  for (const field of raw.fields) {
+    const fieldSpec = fields[field.key]
+    if (!fieldSpec) {
+      const allowed = Object.keys(fields).join(', ')
+      throw new ContentError(`Unknown key "${field.key}" in "${raw.title}". Allowed: ${allowed}.`, field.line)
+    }
+    const repeatable = fieldSpec.kind === 'repeat' || fieldSpec.kind === 'link'
+    if (!repeatable && seen.has(field.key)) {
+      throw new ContentError(`Key "${field.key}" appears twice in "${raw.title}".`, field.line)
+    }
+    seen.add(field.key)
+
+    const parsed = readValue(fieldSpec.kind, field.value, field.line)
+    if (field.key === 'draft') {
+      draft = parsed as boolean
+      continue
+    }
+    if (field.key === 'todo') continue
+
+    const target = fieldSpec.as ?? field.key
+    lines[target] ??= field.line
+    if (repeatable) (value[target] as unknown[]).push(parsed)
+    else value[target] = parsed
+  }
+
+  for (const block of raw.blocks) {
+    const blockSpec = spec.blocks?.[block.heading]
+    if (!blockSpec) {
+      const allowed = Object.keys(spec.blocks ?? {}).join(', ') || 'none'
+      throw new ContentError(
+        `Unknown block "### ${block.heading}" in "${raw.title}". Allowed: ${allowed}.`,
+        block.line,
+      )
+    }
+    if (blockSpec.kind === 'list' && block.paragraphs.length) {
+      throw new ContentError(`"### ${block.heading}" takes "- " list lines only.`, block.line)
+    }
+    if (blockSpec.kind === 'prose' && block.items.length) {
+      throw new ContentError(`"### ${block.heading}" takes plain paragraphs only.`, block.line)
+    }
+    value[blockSpec.key] = blockSpec.kind === 'list' ? block.items : block.paragraphs
+    lines[blockSpec.key] = block.line
+  }
+
+  if (raw.body.length) {
+    throw new ContentError(
+      `"${raw.title}" has plain text outside a "### Block". Put it in a block or a "- key:".`,
+      raw.line,
+    )
+  }
+
+  return { value, lines, line: raw.line, draft }
+}
+
+function validate(item: BuiltItem, spec: CollectionSpec, title: string): unknown {
+  const result = spec.schema.safeParse(item.value)
+  if (result.success) return result.data
+  const issue = result.error.issues[0]
+  const property = String(issue.path[0] ?? '')
+  const line = item.lines[property] ?? item.line
+  const where = property ? `"${property}" in "${title}"` : `"${title}"`
+  throw new ContentError(`${where}: ${issue.message}`, line)
+}
+
+function checkReferences(portfolio: Portfolio, lineOf: (key: string) => number) {
+  const unique = (collection: string, slugs: string[]) => {
+    const seen = new Set<string>()
+    for (const slug of slugs) {
+      if (seen.has(slug)) throw new ContentError(`Duplicate slug "${slug}" in ${collection}.`, lineOf(collection))
+      seen.add(slug)
+    }
+  }
+  unique('projects', portfolio.projects.map((p) => p.slug))
+  unique('hackathons', portfolio.hackathons.map((h) => h.slug))
+  unique('sections', portfolio.sections.map((s) => s.key))
+
+  const projects = new Set(portfolio.projects.map((p) => p.slug))
+  const hackathons = new Set(portfolio.hackathons.map((h) => h.slug))
+  const sections = new Set(portfolio.sections.map((s) => s.key as string))
+
+  for (const job of portfolio.experience) {
+    if (job.project && !projects.has(job.project)) {
+      throw new ContentError(`"${job.title}" points to unknown project "${job.project}".`, lineOf('experience'))
+    }
+  }
+  for (const award of portfolio.recognition) {
+    if (award.hackathon && !hackathons.has(award.hackathon)) {
+      throw new ContentError(
+        `"${award.title}" points to unknown hackathon "${award.hackathon}".`,
+        lineOf('recognition'),
+      )
+    }
+  }
+  const allLinks = [...portfolio.profile.actions, ...portfolio.profile.links]
+  for (const link of allLinks) {
+    if (link.kind === 'section' && !sections.has(link.href)) {
+      throw new ContentError(`Link "${link.label}" points to unknown section "${link.href}".`, lineOf('profile'))
+    }
+  }
+}
+
+export interface BuildResult {
+  portfolio: Portfolio
+  /** Number of `todo:` notes still in the file. */
+  todos: number
+  /** Number of items hidden by `draft: true`. */
+  drafts: number
+}
+
+/** Markdown text -> validated Portfolio. Throws ContentError with a line number on any problem. */
+export function buildPortfolio(source: string): BuildResult {
+  const collections: RawCollection[] = parseMarkdown(source)
+  const output: Record<string, unknown> = {}
+  const collectionLines: Record<string, number> = {}
+  let todos = 0
+  let drafts = 0
+
+  for (const collection of collections) {
+    const spec = SPECS[collection.name]
+    if (!spec) {
+      const allowed = Object.keys(SPECS).join(', ')
+      throw new ContentError(`Unknown collection "# ${collection.name}". Allowed: ${allowed}.`, collection.line)
+    }
+    if (spec.key in output) {
+      throw new ContentError(`Collection "# ${collection.name}" appears twice.`, collection.line)
+    }
+    collectionLines[spec.key] = collection.line
+
+    const items: unknown[] = []
+    for (const raw of collection.items) {
+      todos += raw.fields.filter((field) => field.key === 'todo').length
+      const built = buildItem(raw, spec)
+      if (built.draft) {
+        drafts++
+        continue
+      }
+      items.push(validate(built, spec, raw.title))
+    }
+
+    if (spec.single) {
+      if (items.length !== 1) {
+        throw new ContentError(`"# ${collection.name}" needs exactly one "## item".`, collection.line)
+      }
+      output[spec.key] = items[0]
+    } else {
+      output[spec.key] = items
+    }
+  }
+
+  for (const [name, spec] of Object.entries(SPECS)) {
+    if (!(spec.key in output)) throw new ContentError(`Missing collection "# ${name}".`, 1)
+  }
+
+  const portfolio = PortfolioSchema.parse(output)
+  checkReferences(portfolio, (key) => collectionLines[key] ?? 1)
+  return { portfolio, todos, drafts }
+}
