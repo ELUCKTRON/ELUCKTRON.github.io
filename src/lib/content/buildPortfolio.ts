@@ -204,7 +204,9 @@ const SPECS: Record<string, CollectionSpec> = {
     fields: {
       org: { kind: 'text' },
       period: { kind: 'text' },
-      current: { kind: 'bool' },
+      start: { kind: 'text' },
+      end: { kind: 'text' },
+      kind: { kind: 'text' },
       summary: { kind: 'text' },
       project: { kind: 'text' },
     },
@@ -244,7 +246,7 @@ const DEFAULTS: Partial<Record<keyof Portfolio, Record<string, unknown>>> = {
   pages: { nav: true },
   timeline: { upcoming: false },
   projects: { featured: false },
-  experience: { current: false },
+  experience: { kind: 'work' },
   education: { compact: false, current: false },
   recognition: { kind: 'award' },
 }

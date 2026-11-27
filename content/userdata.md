@@ -38,6 +38,12 @@
 - intro: Everything I have studied so far, newest first.
 
 ## Experience
+
+<!--
+  Shown as a git graph: each role is a branch from start to end; no end = still going.
+  - period: text visitors see; start / end: YYYY or YYYY-MM (they place the branch)
+  - kind: work | study | course | hackathon | life (branch colour, default work)
+-->
 - key: experience
 
 # Profile
@@ -662,25 +668,29 @@ move them out.
 ## Part-time Developer
 - org: ELTE Cybersecurity Lab, Budapest
 - period: 2026 to present
-- current: true
+- start: 2026-06
 - summary: Continued paid work for the lab after the internship.
 - todo: one concrete line about current work once it can be public
 
 ## Demonstrator, Applications of Discrete Models
 - org: ELTE Faculty of Informatics
 - period: Autumn 2026 to present
-- current: true
+- start: 2026-09
 - summary: I support students in the practice sessions of a course I took myself.
 
 ## Software Development Intern
 - org: ELTE Faculty of Informatics (Cybersecurity Lab)
 - period: Mar 2026 to May 2026
+- start: 2026-03
+- end: 2026-05
 - summary: Built and deployed the lab portal, during the sixth and last semester of my BSc.
 - project: elte-cybersec-portal
 
 ## Blockchain Technology Educator
 - org: Self-employed
 - period: 2017 to 2023
+- start: 2017
+- end: 2023
 - summary: Taught blockchain fundamentals, self-custody wallet security and practical risk
   management, one-to-one and in groups. Wrote beginner material on how wallets, keys and
   transactions actually work, and the security mistakes that cost people money.
@@ -688,6 +698,9 @@ move them out.
 ## Founder and Manager
 - org: Amore Café, Tehran
 - period: 2015 to 2020
+- start: 2015
+- end: 2020-03
+- kind: life
 - summary: Founded and ran a café for five years. Hired and trained a team of 10+, handled
   suppliers, inventory and budget myself, grew its Instagram to 13.5K followers. Closed in
   March 2020 when COVID shut hospitality down.

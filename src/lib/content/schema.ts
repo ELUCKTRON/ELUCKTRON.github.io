@@ -86,6 +86,11 @@ export const NetworkNodeSchema = z.object({
   links: z.array(LinkSchema),
 })
 
+/** YYYY, YYYY-MM or YYYY-MM-DD. */
+const dateKey = z
+  .string()
+  .regex(/^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/, 'use YYYY, YYYY-MM or YYYY-MM-DD')
+
 export const TIMELINE_KINDS = ['study', 'course', 'work', 'hackathon', 'life'] as const
 
 export const TimelineEventSchema = z.object({
@@ -93,9 +98,7 @@ export const TimelineEventSchema = z.object({
   /** Address of the event page; made from the title when left out. */
   slug: slug.optional(),
   /** Sort key: YYYY, YYYY-MM or YYYY-MM-DD. Newest is shown first. */
-  date: z
-    .string()
-    .regex(/^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/, 'use YYYY, YYYY-MM or YYYY-MM-DD'),
+  date: dateKey,
   /** What visitors see instead of the formatted date, e.g. "Autumn 2026". */
   dateLabel: text.optional(),
   kind: z.enum(TIMELINE_KINDS),
@@ -155,8 +158,13 @@ export const ProjectSchema = z.object({
 export const ExperienceSchema = z.object({
   title: text,
   org: text,
+  /** Text shown to visitors, e.g. "2017 to 2023". */
   period: text,
-  current: z.boolean(),
+  /** Where the branch starts and merges in the graph; no end = still going. */
+  start: dateKey,
+  end: dateKey.optional(),
+  /** Colour of the branch (same kinds as the News timeline). */
+  kind: z.enum(TIMELINE_KINDS),
   summary: text,
   project: slug.optional(),
 })
