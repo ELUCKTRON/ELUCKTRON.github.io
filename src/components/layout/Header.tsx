@@ -1,6 +1,6 @@
 import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router'
+import { NavLink, useLocation } from 'react-router'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { navPages, pathOf } from '@/data/pagesData'
@@ -55,12 +55,19 @@ export default function Header() {
         Skip to content
       </a>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5">
-        <Link
+        {/* Home link: ringed in gold on the home page, like the selected menu item. */}
+        <NavLink
           to="/"
-          className="rounded-sm font-heading text-lg tracking-tight focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          end
+          className={({ isActive }) =>
+            cn(
+              '-ml-3 rounded-full px-3 py-1.5 font-heading text-lg tracking-tight transition-colors hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none',
+              isActive && 'ring-2 ring-highlight ring-inset hover:bg-transparent',
+            )
+          }
         >
           {profile.name}
-        </Link>
+        </NavLink>
 
         <div className="flex items-center gap-2">
           <nav aria-label="Main" className="hidden md:block">
