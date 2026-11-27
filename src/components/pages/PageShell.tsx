@@ -18,7 +18,7 @@ export default function PageShell({ page, children }: PageShellProps) {
     <div className="mx-auto max-w-6xl px-5 pt-12 pb-24 sm:pt-16">
       <h1 className="sr-only">{page.title}</h1>
       {page.intro && (
-        <p className="mx-auto w-fit max-w-2xl glass rounded-2xl px-6 py-4 text-center text-lg text-pretty text-muted-foreground">
+        <p className="mx-auto w-fit max-w-2xl rounded-2xl border border-border bg-card px-6 py-4 text-center text-lg text-pretty text-muted-foreground shadow-[0_16px_32px_-24px_rgb(0_0_0/0.7)]">
           {page.intro}
         </p>
       )}

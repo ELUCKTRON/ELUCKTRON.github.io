@@ -18,7 +18,7 @@ export default function EventPage() {
   return (
     <article className="mx-auto max-w-4xl px-5 pt-10 pb-24">
       <BackLink fallback="/news" label="Back" />
-      <div className="mt-6 glass rounded-2xl p-6 sm:p-10">
+      <div className="mt-6 rounded-2xl border border-border bg-card p-6 shadow-[0_24px_48px_-28px_rgb(0_0_0/0.7)] sm:p-10">
         <p className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
           <KindMarker kind={event.kind} hollow={event.upcoming} className="size-3.5" />
           <span>{KIND_META[event.kind].label}</span>

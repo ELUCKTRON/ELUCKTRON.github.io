@@ -43,7 +43,7 @@ export default function HackathonPage() {
   return (
     <article className="mx-auto max-w-6xl px-5 pt-10 pb-24">
       <BackLink fallback="/news" label="Back" />
-      <div className="mt-6 glass rounded-2xl p-6 sm:p-10">
+      <div className="mt-6 rounded-2xl border border-border bg-card p-6 shadow-[0_24px_48px_-28px_rgb(0_0_0/0.7)] sm:p-10">
         <header className="max-w-3xl">
           <p className="font-heading text-3xl text-kind-hackathon">
             {hackathon.result}, {hackathon.title}

@@ -18,19 +18,19 @@ export default function HomeContent({ page }: PageProps) {
       <section aria-labelledby="home-title">
         <div className="mx-auto grid max-w-6xl items-stretch gap-6 px-5 pt-10 pb-6 sm:pt-16 lg:grid-cols-[1fr_minmax(0,20rem)]">
           {/* Photo card; the links sit in their own card inside it. */}
-          <div className="mx-auto w-full max-w-xs glass rounded-2xl p-3 lg:order-2 lg:max-w-none motion-safe:animate-in motion-safe:fade-in motion-safe:duration-700 motion-safe:fill-mode-both">
+          <div className="mx-auto w-full max-w-xs rounded-2xl border border-border bg-card p-3 shadow-[0_24px_48px_-28px_rgb(0_0_0/0.7)] lg:order-2 lg:max-w-none motion-safe:animate-in motion-safe:fade-in motion-safe:duration-700 motion-safe:fill-mode-both">
             <AssetImage
               src={profile.photo}
               alt={profile.photoAlt ?? profile.name}
               aspect="aspect-square"
               className="w-full rounded-xl"
             />
-            <div className="mt-3 rounded-xl border border-white/10 bg-white/5 px-2 py-1.5">
+            <div className="mt-3 rounded-xl border border-border bg-background/60 px-2 py-1.5">
               <ContactLinks className="flex-nowrap justify-between gap-0 text-sm text-foreground/85" />
             </div>
           </div>
 
-          <div className="flex flex-col justify-center glass rounded-2xl p-7 sm:p-10 lg:order-1">
+          <div className="flex flex-col justify-center rounded-2xl border border-border bg-card p-7 shadow-[0_24px_48px_-28px_rgb(0_0_0/0.7)] sm:p-10 lg:order-1">
             <h1 id="home-title" className="text-5xl leading-[1.02] sm:text-7xl">
               <NameReveal name={profile.name} />
             </h1>
