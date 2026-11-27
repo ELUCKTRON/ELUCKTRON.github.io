@@ -163,6 +163,8 @@ export const ExperienceSchema = z.object({
   /** Where the branch starts and merges in the graph; no end = still going. */
   start: dateKey,
   end: dateKey.optional(),
+  /** Shown on the merge line instead of the end date, e.g. "2026". */
+  endLabel: text.optional(),
   /** Colour of the branch (same kinds as the News timeline). */
   kind: z.enum(TIMELINE_KINDS),
   summary: text,

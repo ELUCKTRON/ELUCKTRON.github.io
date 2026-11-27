@@ -152,7 +152,9 @@ export default function GitGraph() {
               >
                 <span ref={anchor(`merge-${role.slug}`)} className="inline-block leading-5">
                   Merge branch &apos;{role.slug}&apos; into main{' '}
-                  <span className="text-muted-foreground/70">/ {formatDate(role.end ?? '')}</span>
+                  <span className="text-muted-foreground/70">
+                    / {role.endLabel ?? formatDate(role.end ?? '')}
+                  </span>
                 </span>
               </li>
             )

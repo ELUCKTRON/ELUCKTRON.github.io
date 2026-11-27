@@ -42,6 +42,7 @@
 <!--
   Shown as a git graph: each role is a branch from start to end; no end = still going.
   - period: text visitors see; start / end: YYYY or YYYY-MM (they place the branch)
+  - endLabel: optional text for the merge line instead of the end date
   - kind: work | study | course | hackathon | life (branch colour, default work)
 -->
 - key: experience
@@ -667,10 +668,12 @@ move them out.
 
 ## Part-time Developer
 - org: ELTE Cybersecurity Lab, Budapest
-- period: 2026 to present
+- period: 2026
 - start: 2026-06
-- summary: Continued paid work for the lab after the internship.
-- todo: one concrete line about current work once it can be public
+- end: 2026-09
+- endLabel: 2026
+- summary: Paid work for the lab after the internship, continuing the work I started there.
+- todo: exact start and end months (start/end only place the branch; visitors see 2026)
 
 ## Demonstrator, Applications of Discrete Models
 - org: ELTE Faculty of Informatics

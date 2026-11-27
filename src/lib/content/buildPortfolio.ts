@@ -206,6 +206,7 @@ const SPECS: Record<string, CollectionSpec> = {
       period: { kind: 'text' },
       start: { kind: 'text' },
       end: { kind: 'text' },
+      endLabel: { kind: 'text' },
       kind: { kind: 'text' },
       summary: { kind: 'text' },
       project: { kind: 'text' },
