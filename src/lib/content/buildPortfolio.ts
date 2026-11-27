@@ -75,6 +75,9 @@ const SPECS: Record<string, CollectionSpec> = {
     titleAs: 'title',
     fields: {
       degree: { kind: 'text' },
+      description: { kind: 'text' },
+      loved: { kind: 'text' },
+      color: { kind: 'text' },
       term: { kind: 'text' },
       school: { kind: 'text' },
       status: { kind: 'text' },

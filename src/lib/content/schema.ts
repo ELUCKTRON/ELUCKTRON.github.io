@@ -37,13 +37,43 @@ export const PageSchema = z.object({
   intro: text.optional(),
 })
 
+/** Book colours on the Education shelves. A "#rrggbb" value works too. */
+export const BOOK_COLORS = [
+  'navy',
+  'blue',
+  'sky',
+  'teal',
+  'green',
+  'olive',
+  'amber',
+  'orange',
+  'rust',
+  'red',
+  'rose',
+  'plum',
+  'violet',
+  'slate',
+  'sand',
+] as const
+
+const bookColor = z.union([
+  z.enum(BOOK_COLORS),
+  z.string().regex(/^#[0-9a-fA-F]{6}$/, `use one of ${BOOK_COLORS.join(', ')} or #rrggbb`),
+])
+
 export const CourseSchema = z.object({
   title: text,
   /** Slug of the Education entry this course belongs to. */
   degree: slug,
-  term: text,
-  school: text,
-  status: z.enum(['in progress', 'done']),
+  term: text.optional(),
+  school: text.optional(),
+  /** Left out: finished, unless the degree is current. */
+  status: z.enum(['in progress', 'done']).optional(),
+  description: text.optional(),
+  /** "What I loved" about the course. */
+  loved: text.optional(),
+  /** Book colour; left out, one is picked from the title. */
+  color: bookColor.optional(),
   image: assetPath.optional(),
   imageAlt: text.optional(),
   project: slug.optional(),
@@ -223,3 +253,4 @@ export type Education = z.infer<typeof EducationSchema>
 export type Award = z.infer<typeof AwardSchema>
 export type Portfolio = z.infer<typeof PortfolioSchema>
 export type Course = z.infer<typeof CourseSchema>
+export type BookColor = (typeof BOOK_COLORS)[number]

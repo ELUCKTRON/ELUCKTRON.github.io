@@ -20,9 +20,16 @@ export const BANNED_WORDS = [
   'game-changing',
 ] as const
 
+/** Matched as whole words only: "dynamics" is a real subject in physics and sociology. */
+const EXACT_WORDS = new Set<string>(['dynamic'])
+
 // Stems (final "e" dropped) so "leveraging", "showcased", "delving", "journeys" are caught too.
 const BANNED = new RegExp(
-  `\\b(${BANNED_WORDS.map((word) => word.replace(/e$/, '').replace('-', '[- ]')).join('|')})\\w*`,
+  `\\b(${BANNED_WORDS.map((word) =>
+    EXACT_WORDS.has(word)
+      ? `${word}\\b`
+      : `${word.replace(/e$/, '').replace('-', '[- ]')}\\w*`,
+  ).join('|')})`,
   'i',
 )
 const EM_DASH = /—/

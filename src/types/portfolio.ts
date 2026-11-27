@@ -12,6 +12,7 @@ export type {
   Page,
   PageKey,
   Status,
+  BookColor,
   Course,
   TimelineEvent,
   TimelineKind,

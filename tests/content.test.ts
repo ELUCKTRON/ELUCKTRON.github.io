@@ -182,6 +182,11 @@ describe('copy rules', () => {
     expect(checkText('It is not a toy, but a tool')).toContain('"not X, but Y" construction')
   })
 
+  it('bans "dynamic" as filler but allows "dynamics" as a subject', () => {
+    expect(checkText('A dynamic team')[0]).toMatch(/banned word/)
+    expect(checkText('Kinematics, dynamics and energy')).toEqual([])
+  })
+
   it('allows en-dashes and ordinary words', () => {
     expect(checkText('Dec 2025 – Mar 2026, Climate Innovation Community')).toEqual([])
   })
