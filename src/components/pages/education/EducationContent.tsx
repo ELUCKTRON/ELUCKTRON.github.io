@@ -1,10 +1,10 @@
 import { compactEducation, mainEducation } from '@/data/educationData'
-import type { SectionProps } from '../registry'
-import SectionShell from '../SectionShell'
+import type { PageProps } from '../registry'
+import PageShell from '../PageShell'
 
-export default function EducationSection({ section }: SectionProps) {
+export default function EducationSection({ page }: PageProps) {
   return (
-    <SectionShell section={section}>
+    <PageShell page={page}>
       <div className="space-y-14">
         {mainEducation.map((entry) => (
           <article
@@ -45,6 +45,6 @@ export default function EducationSection({ section }: SectionProps) {
           </p>
         ))}
       </div>
-    </SectionShell>
+    </PageShell>
   )
 }

@@ -2,12 +2,12 @@
   userdata.md: the only file to edit when site content changes.
 
   Format
-    # Collection        Sections, Profile, Timeline, Hackathons, Projects, Coursework,
-                        Experience, Education, Skills, Recognition
+    # Collection        Pages, Profile, Timeline, Hackathons, Projects, Coursework,
+                        Experience, Education, Recognition
     ## Item title       one entry
     - key: value        a field. Some keys take a comma list, some can repeat.
     ### Block          a list ("- " lines) or paragraphs, depending on the block
-    - link: Label | https://...    targets: https://, mailto:, section:<key>, /route
+    - link: Label | https://...    targets: https://, mailto:, /page
     - draft: true       hides the entry
     - todo: ...         a note for me, never shown
 
@@ -15,45 +15,33 @@
   Copy rules: no em-dashes, no banned words (see src/lib/content/copyRules.ts).
 -->
 
-# Sections
+# Pages
 
-<!-- Order here is the order on the home page. nav: false keeps it out of the menu. -->
+<!--
+  The site's pages, in menu order. key: home | news | projects | experience | education | about.
+  nav: false keeps a page out of the menu. intro: optional lead line under the page title.
+-->
 
 ## Home
-- key: hero
+- key: home
 - nav: false
-
-## About
-- key: about
 
 ## News
 - key: news
-
-## Hackathons
-- key: hackathons
+- intro: What I'm doing now and what came before, newest first.
 
 ## Projects
 - key: projects
-
-## Coursework
-- key: coursework
-- intro: My first semester of the EIT Digital master's in Autonomous Systems and Intelligent
-  Robots, at ELTE Budapest. I add each course here once I have built something in it.
 
 ## Experience
 - key: experience
 
 ## Education
 - key: education
+- intro: Everything I have studied so far, newest first.
 
-## Skills
-- key: skills
-
-## Recognition
-- key: recognition
-
-## Contact
-- key: contact
+## About
+- key: about
 
 # Profile
 
@@ -69,8 +57,8 @@
 - highlight: 2nd place, EIT Water CLICK BLUE 2026
 - availability: Budapest. Open to part-time R&D, computer vision and applied AI work.
 - email: saeedkhanloo@yahoo.com
-- action: Hackathons | section:hackathons
-- action: Projects | section:projects
+- action: News | /news
+- action: Projects | /projects
 - action: GitHub | https://github.com/ELUCKTRON
 - action: Email | mailto:saeedkhanloo@yahoo.com
 - link: GitHub | https://github.com/ELUCKTRON
@@ -658,48 +646,6 @@ move them out.
 - school: Sadra University, Tehran
 - period: 2011 to 2014
 - compact: true
-
-# Skills
-
-## Computer vision
-- note: MSc coursework
-- tags: least-squares and RANSAC fitting on point clouds, camera models and calibration,
-  homography and image stitching, stereo and epipolar geometry, NumPy, OpenCV
-
-## AI fundamentals
-- note: coursework
-- tags: search (A*, local search, backtracking, constraint satisfaction), minimax and
-  alpha-beta, genetic algorithms, ML basics (regression, MLPs, gradient descent)
-
-## Languages
-- tags: Python, TypeScript, JavaScript, Java, C, SQL
-
-## Backend
-- tags: FastAPI, SQLAlchemy, Laravel, REST API design, JWT auth
-
-## Frontend
-- tags: React, Vite, Material UI, React Router, Tailwind
-
-## Data
-- tags: PostgreSQL, SQLite, MySQL, query planning and indexing
-
-## Infra
-- tags: Docker, Docker Compose, Git, GitHub Actions, GitHub Pages, MinIO
-
-## Systems
-- tags: concurrency and multithreading, processes and IPC, Linux
-
-## AI integration
-- tags: OpenAI API with structured JSON output and schema validation
-
-## Product and pitching
-- tags: business model canvas, market and competitor research, pitching in international teams
-
-## Studying now
-- kind: studying
-- note: learning these, not claiming them yet
-- tags: PyTorch, model deployment on microcontrollers (ONNX, int8 quantisation, ESP-DL), deep
-  reinforcement learning, mobile robots, image and video processing
 
 # Recognition
 

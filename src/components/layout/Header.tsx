@@ -1,20 +1,20 @@
 import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { useLocation } from 'react-router'
+import { Link, NavLink, useLocation } from 'react-router'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
-import { navSections } from '@/data/sectionsData'
+import { navPages, pathOf } from '@/data/pagesData'
 import { profile } from '@/data/profileData'
-import { useActiveSection } from '@/hooks/useActiveSection'
-import { useSectionNavigation } from '@/hooks/useSectionNavigation'
 import ThemeToggle from './ThemeToggle'
 
-const navIds = navSections.map((section) => section.key)
+const linkClass = ({ isActive }: { isActive: boolean }) =>
+  cn(
+    'block rounded-sm px-2 py-1.5 text-sm text-muted-foreground underline-offset-[6px] transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none',
+    isActive && 'text-foreground underline decoration-primary decoration-1',
+  )
 
 export default function Header() {
   const { pathname } = useLocation()
-  const goTo = useSectionNavigation()
-  const active = useActiveSection(navIds, pathname === '/')
   const [open, setOpen] = useState(false)
   const [menuPath, setMenuPath] = useState(pathname)
 
@@ -32,24 +32,12 @@ export default function Header() {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
-  const select = (id: string) => {
-    setOpen(false)
-    goTo(id)
-  }
-
-  const links = navSections.map((section) => (
-    <li key={section.key}>
-      <button
-        type="button"
-        onClick={() => select(section.key)}
-        aria-current={active === section.key ? 'true' : undefined}
-        className={cn(
-          'w-full rounded-sm px-2 py-1.5 text-left text-sm text-muted-foreground underline-offset-[6px] transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none',
-          active === section.key && 'text-foreground underline decoration-primary decoration-1',
-        )}
-      >
-        {section.title}
-      </button>
+  // Detail pages count as part of their list page (a project page highlights Projects).
+  const links = navPages.map((page) => (
+    <li key={page.key}>
+      <NavLink to={pathOf(page.key)} className={linkClass}>
+        {page.title}
+      </NavLink>
     </li>
   ))
 
@@ -66,23 +54,22 @@ export default function Header() {
         Skip to content
       </a>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5">
-        <button
-          type="button"
-          onClick={() => select('hero')}
+        <Link
+          to="/"
           className="rounded-sm font-heading text-lg tracking-tight focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
         >
           {profile.name}
-        </button>
+        </Link>
 
         <div className="flex items-center gap-2">
-          <nav aria-label="Sections" className="hidden lg:block">
+          <nav aria-label="Main" className="hidden md:block">
             <ul className="flex items-center gap-1">{links}</ul>
           </nav>
           <ThemeToggle />
           <Button
             variant="ghost"
             size="icon"
-            className="lg:hidden"
+            className="md:hidden"
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
             aria-controls="mobile-nav"
@@ -96,8 +83,8 @@ export default function Header() {
       {open && (
         <nav
           id="mobile-nav"
-          aria-label="Sections"
-          className="animate-in border-t border-border fade-in slide-in-from-top-2 lg:hidden"
+          aria-label="Main"
+          className="animate-in border-t border-border fade-in slide-in-from-top-2 md:hidden"
         >
           <ul className="mx-auto grid max-w-6xl gap-0.5 px-3 py-3">{links}</ul>
         </nav>

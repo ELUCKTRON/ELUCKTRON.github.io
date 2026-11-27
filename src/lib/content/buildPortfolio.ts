@@ -15,8 +15,7 @@ import {
   PortfolioSchema,
   ProfileSchema,
   ProjectSchema,
-  SectionSchema,
-  SkillGroupSchema,
+  PageSchema,
   TimelineEventSchema,
   type Link,
   type Portfolio,
@@ -64,11 +63,11 @@ const COMMON: Record<string, FieldSpec> = {
 
 /** Markdown "# Heading" -> spec. */
 const SPECS: Record<string, CollectionSpec> = {
-  Sections: {
-    key: 'sections',
+  Pages: {
+    key: 'pages',
     titleAs: 'title',
     fields: { key: { kind: 'text' }, nav: { kind: 'bool' }, intro: { kind: 'text' } },
-    schema: SectionSchema,
+    schema: PageSchema,
   },
   Coursework: {
     key: 'coursework',
@@ -115,6 +114,7 @@ const SPECS: Record<string, CollectionSpec> = {
     key: 'timeline',
     titleAs: 'title',
     fields: {
+      slug: { kind: 'text' },
       date: { kind: 'text' },
       dateLabel: { kind: 'text' },
       kind: { kind: 'text' },
@@ -207,12 +207,6 @@ const SPECS: Record<string, CollectionSpec> = {
     blocks: { Details: { key: 'details', kind: 'list' } },
     schema: EducationSchema,
   },
-  Skills: {
-    key: 'skills',
-    titleAs: 'title',
-    fields: { note: { kind: 'text' }, kind: { kind: 'text' }, tags: { kind: 'list' } },
-    schema: SkillGroupSchema,
-  },
   Recognition: {
     key: 'recognition',
     titleAs: 'title',
@@ -229,12 +223,11 @@ const SPECS: Record<string, CollectionSpec> = {
 
 /** Values filled in when a key is left out, so the file stays short. */
 const DEFAULTS: Partial<Record<keyof Portfolio, Record<string, unknown>>> = {
-  sections: { nav: true },
+  pages: { nav: true },
   timeline: { upcoming: false },
   projects: { featured: false },
   experience: { current: false },
   education: { compact: false },
-  skills: { kind: 'skills' },
   recognition: { kind: 'award' },
 }
 
@@ -243,12 +236,11 @@ export function parseLink(value: string, line: number): Link {
   if (!label || !target || rest.length) {
     throw new ContentError(`Link must look like "Label | target", got "${value}".`, line)
   }
-  if (target.startsWith('section:')) return { label, href: target.slice(8), kind: 'section' }
   if (target.startsWith('mailto:')) return { label, href: target, kind: 'email' }
   if (/^https:\/\/\S+$/.test(target)) return { label, href: target, kind: 'external' }
   if (target.startsWith('/')) return { label, href: target, kind: 'route' }
   throw new ContentError(
-    `Link target must start with https://, mailto:, section: or /, got "${target}".`,
+    `Link target must start with https://, mailto: or /, got "${target}".`,
     line,
   )
 }
@@ -369,11 +361,11 @@ function checkReferences(portfolio: Portfolio, lineOf: (key: string) => number) 
   }
   unique('projects', portfolio.projects.map((p) => p.slug))
   unique('hackathons', portfolio.hackathons.map((h) => h.slug))
-  unique('sections', portfolio.sections.map((s) => s.key))
+  unique('pages', portfolio.pages.map((p) => p.key))
 
   const projects = new Set(portfolio.projects.map((p) => p.slug))
   const hackathons = new Set(portfolio.hackathons.map((h) => h.slug))
-  const sections = new Set(portfolio.sections.map((s) => s.key as string))
+  const pagePaths = new Set(portfolio.pages.map((p) => (p.key === 'home' ? '/' : `/${p.key}`)))
 
   for (const event of portfolio.timeline) {
     if (event.hackathon && !hackathons.has(event.hackathon)) {
@@ -403,8 +395,8 @@ function checkReferences(portfolio: Portfolio, lineOf: (key: string) => number) 
   }
   const allLinks = [...portfolio.profile.actions, ...portfolio.profile.links]
   for (const link of allLinks) {
-    if (link.kind === 'section' && !sections.has(link.href)) {
-      throw new ContentError(`Link "${link.label}" points to unknown section "${link.href}".`, lineOf('profile'))
+    if (link.kind === 'route' && !pagePaths.has(link.href)) {
+      throw new ContentError(`Link "${link.label}" points to unknown page "${link.href}".`, lineOf('profile'))
     }
   }
 }

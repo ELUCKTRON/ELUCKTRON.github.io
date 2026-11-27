@@ -48,7 +48,7 @@ export default function ProjectPage() {
 
   return (
     <article className="mx-auto max-w-6xl px-5 pt-10 pb-24">
-      <BackLink to="projects" label="All projects" />
+      <BackLink fallback="/projects" label="Back" />
 
       <header className="mt-10 max-w-3xl">
         <p className="flex flex-wrap items-center gap-3 font-mono text-xs text-muted-foreground">

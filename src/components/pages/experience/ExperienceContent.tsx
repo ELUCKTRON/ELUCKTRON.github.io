@@ -1,12 +1,12 @@
 import { Link } from 'react-router'
 import { experience } from '@/data/experienceData'
 import { getProject } from '@/data/projectsData'
-import type { SectionProps } from '../registry'
-import SectionShell from '../SectionShell'
+import type { PageProps } from '../registry'
+import PageShell from '../PageShell'
 
-export default function ExperienceSection({ section }: SectionProps) {
+export default function ExperienceSection({ page }: PageProps) {
   return (
-    <SectionShell section={section}>
+    <PageShell page={page}>
       <ol className="divide-y divide-border border-y border-border">
         {experience.map((job) => {
           const project = job.project ? getProject(job.project) : undefined
@@ -45,6 +45,6 @@ export default function ExperienceSection({ section }: SectionProps) {
           )
         })}
       </ol>
-    </SectionShell>
+    </PageShell>
   )
 }

@@ -2,15 +2,15 @@ import { ArrowLeft } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 import InlineText from '@/components/ui/InlineText'
-import { useSectionNavigation } from '@/hooks/useSectionNavigation'
+import { useBack } from '@/hooks/useBack'
 
-/** "Back to ..." link that returns to the right home section. */
-export function BackLink({ to, label }: { to: string; label: string }) {
-  const goTo = useSectionNavigation()
+/** Back to the previous page (and its scroll position), or to `fallback` when opened directly. */
+export function BackLink({ fallback, label }: { fallback: string; label: string }) {
+  const back = useBack(fallback)
   return (
     <button
       type="button"
-      onClick={() => goTo(to)}
+      onClick={back}
       className="inline-flex items-center gap-1.5 rounded-sm font-mono text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
     >
       <ArrowLeft aria-hidden="true" className="size-3.5" />

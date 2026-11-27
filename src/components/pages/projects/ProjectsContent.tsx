@@ -3,14 +3,14 @@ import AssetImage from '@/components/ui/AssetImage'
 import StatusTag from '@/components/ui/StatusTag'
 import Tag from '@/components/ui/Tag'
 import { featuredProjects, moreProjects } from '@/data/projectsData'
-import type { SectionProps } from '../registry'
-import SectionShell from '../SectionShell'
+import type { PageProps } from '../registry'
+import PageShell from '../PageShell'
 
 const STACK_ON_CARD = 6
 
-export default function ProjectsSection({ section }: SectionProps) {
+export default function ProjectsSection({ page }: PageProps) {
   return (
-    <SectionShell section={section}>
+    <PageShell page={page}>
       <ul className="grid gap-x-8 gap-y-14 md:grid-cols-2">
         {featuredProjects.map((project) => (
           <li key={project.slug}>
@@ -69,6 +69,6 @@ export default function ProjectsSection({ section }: SectionProps) {
           </ul>
         </div>
       )}
-    </SectionShell>
+    </PageShell>
   )
 }

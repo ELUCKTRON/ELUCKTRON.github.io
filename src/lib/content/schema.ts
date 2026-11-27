@@ -1,19 +1,7 @@
 import { z } from 'zod'
 
-/** Keys of the home-page sections. The section registry maps each key to a component. */
-export const SECTION_KEYS = [
-  'hero',
-  'about',
-  'news',
-  'hackathons',
-  'projects',
-  'coursework',
-  'experience',
-  'education',
-  'skills',
-  'recognition',
-  'contact',
-] as const
+/** Keys of the site's pages. The page registry maps each key to a component; "home" is "/". */
+export const PAGE_KEYS = ['home', 'news', 'projects', 'experience', 'education', 'about'] as const
 
 const text = z.string().trim().min(1)
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'use lowercase-words-with-dashes')
@@ -31,16 +19,16 @@ export const assetPath = z
 export const LinkSchema = z.object({
   label: text,
   href: text,
-  kind: z.enum(['external', 'email', 'section', 'route']),
+  kind: z.enum(['external', 'email', 'route']),
 })
 
 export const StatusSchema = z.enum(['built', 'designed', 'concept'])
 
-export const SectionSchema = z.object({
+export const PageSchema = z.object({
   title: text,
-  key: z.enum(SECTION_KEYS),
+  key: z.enum(PAGE_KEYS),
   nav: z.boolean(),
-  /** Optional lead sentence under the section heading. */
+  /** Optional lead sentence under the page heading. */
   intro: text.optional(),
 })
 
@@ -78,6 +66,8 @@ export const TIMELINE_KINDS = ['study', 'course', 'work', 'hackathon', 'life'] a
 
 export const TimelineEventSchema = z.object({
   title: text,
+  /** Address of the event page; made from the title when left out. */
+  slug: slug.optional(),
   /** Sort key: YYYY, YYYY-MM or YYYY-MM-DD. Newest is shown first. */
   date: z
     .string()
@@ -157,13 +147,6 @@ export const EducationSchema = z.object({
   coursework: list,
 })
 
-export const SkillGroupSchema = z.object({
-  title: text,
-  note: text.optional(),
-  kind: z.enum(['skills', 'studying']),
-  tags: list.min(1),
-})
-
 export const AwardSchema = z.object({
   title: text,
   kind: z.enum(['award', 'note', 'footnote']),
@@ -174,7 +157,7 @@ export const AwardSchema = z.object({
 })
 
 export const PortfolioSchema = z.object({
-  sections: z.array(SectionSchema).min(1),
+  pages: z.array(PageSchema).min(1),
   profile: ProfileSchema,
   timeline: z.array(TimelineEventSchema),
   hackathons: z.array(HackathonSchema),
@@ -182,14 +165,13 @@ export const PortfolioSchema = z.object({
   experience: z.array(ExperienceSchema),
   education: z.array(EducationSchema),
   coursework: z.array(CourseSchema),
-  skills: z.array(SkillGroupSchema),
   recognition: z.array(AwardSchema),
 })
 
-export type SectionKey = (typeof SECTION_KEYS)[number]
+export type PageKey = (typeof PAGE_KEYS)[number]
 export type Link = z.infer<typeof LinkSchema>
 export type Status = z.infer<typeof StatusSchema>
-export type Section = z.infer<typeof SectionSchema>
+export type Page = z.infer<typeof PageSchema>
 export type Profile = z.infer<typeof ProfileSchema>
 export type TimelineKind = (typeof TIMELINE_KINDS)[number]
 export type TimelineEvent = z.infer<typeof TimelineEventSchema>
@@ -197,7 +179,6 @@ export type Hackathon = z.infer<typeof HackathonSchema>
 export type Project = z.infer<typeof ProjectSchema>
 export type Experience = z.infer<typeof ExperienceSchema>
 export type Education = z.infer<typeof EducationSchema>
-export type SkillGroup = z.infer<typeof SkillGroupSchema>
 export type Award = z.infer<typeof AwardSchema>
 export type Portfolio = z.infer<typeof PortfolioSchema>
 export type Course = z.infer<typeof CourseSchema>

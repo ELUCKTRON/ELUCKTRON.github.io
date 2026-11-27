@@ -42,7 +42,7 @@ export default function HackathonPage() {
 
   return (
     <article className="mx-auto max-w-6xl px-5 pt-10 pb-24">
-      <BackLink to="hackathons" label="All hackathons" />
+      <BackLink fallback="/news" label="Back" />
 
       <header className="mt-10 max-w-3xl">
         <p className="font-heading text-3xl text-kind-hackathon">

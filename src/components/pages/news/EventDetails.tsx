@@ -39,15 +39,13 @@ export default function EventDetails({
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
-        {event.page && (
-          <Link
-            to={event.page.href}
-            className="mt-6 inline-flex items-center gap-1.5 text-foreground underline decoration-primary/60 underline-offset-[6px] hover:decoration-primary"
-          >
-            {event.page.label}
-            <ArrowRight aria-hidden="true" className="size-4" />
-          </Link>
-        )}
+        <Link
+          to={event.href}
+          className="mt-6 inline-flex items-center gap-1.5 text-foreground underline decoration-primary/60 underline-offset-[6px] hover:decoration-primary"
+        >
+          Open the full event
+          <ArrowRight aria-hidden="true" className="size-4" />
+        </Link>
       </div>
       {event.image && (
         <AssetImage src={event.image} alt={event.imageAlt ?? event.title} className="sm:order-1" />

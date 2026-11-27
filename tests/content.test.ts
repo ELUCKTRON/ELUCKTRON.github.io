@@ -9,9 +9,9 @@ const real = readFileSync(new URL('../content/userdata.md', import.meta.url), 'u
 /** Smallest valid file, with extra lines appended inside the Projects or Timeline collection. */
 function minimal(extraProject = '', timeline = '') {
   return `
-# Sections
+# Pages
 ## Home
-- key: hero
+- key: home
 # Profile
 ## Name
 - fullName: Full Name
@@ -37,7 +37,6 @@ ${extraProject}
 # Coursework
 # Experience
 # Education
-# Skills
 # Recognition
 `
 }

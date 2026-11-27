@@ -1,7 +1,7 @@
 import { timeline } from '@/data/timelineData'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
-import type { SectionProps } from '../registry'
-import SectionShell from '../SectionShell'
+import type { PageProps } from '../registry'
+import PageShell from '../PageShell'
 import GenomeList from './GenomeList'
 import GenomeTimeline from './GenomeTimeline'
 import KindMarker from './KindMarker'
@@ -13,12 +13,12 @@ const initialIndex = Math.max(
   timeline.findIndex((event) => !event.upcoming),
 )
 
-export default function NewsSection({ section }: SectionProps) {
+export default function NewsSection({ page }: PageProps) {
   const wide = useMediaQuery('(min-width: 768px)')
   const kindsInUse = KIND_ORDER.filter((kind) => timeline.some((event) => event.kind === kind))
 
   return (
-    <SectionShell section={section}>
+    <PageShell page={page}>
       <ul aria-label="Event kinds" className="mb-10 flex flex-wrap gap-x-6 gap-y-2">
         {kindsInUse.map((kind) => (
           <li
@@ -35,6 +35,6 @@ export default function NewsSection({ section }: SectionProps) {
       ) : (
         <GenomeList events={timeline} initialIndex={initialIndex} />
       )}
-    </SectionShell>
+    </PageShell>
   )
 }

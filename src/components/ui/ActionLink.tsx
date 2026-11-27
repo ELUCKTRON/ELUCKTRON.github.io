@@ -1,7 +1,6 @@
 import { Link as RouterLink } from 'react-router'
 import { cn } from '@/lib/utils'
 import { buttonVariants } from '@/components/ui/button'
-import { useSectionNavigation } from '@/hooks/useSectionNavigation'
 import type { Link } from '@/types/portfolio'
 
 type Variant = 'default' | 'outline' | 'ghost' | 'link'
@@ -12,9 +11,8 @@ interface ActionLinkProps {
   className?: string
 }
 
-/** Renders a Link from userdata.md: scrolls to a section, routes, mails or opens a new tab. */
+/** Renders a Link from userdata.md: an in-site page, an email or an external site (new tab). */
 export default function ActionLink({ link, variant = 'link', className }: ActionLinkProps) {
-  const goTo = useSectionNavigation()
   // cn() merges conflicting classes (e.g. base border-transparent vs variant border-border).
   const classes = cn(
     buttonVariants({ variant, size: 'lg' }),
@@ -25,12 +23,6 @@ export default function ActionLink({ link, variant = 'link', className }: Action
   )
 
   switch (link.kind) {
-    case 'section':
-      return (
-        <button type="button" className={classes} onClick={() => goTo(link.href)}>
-          {link.label}
-        </button>
-      )
     case 'route':
       return (
         <RouterLink to={link.href} className={classes}>
