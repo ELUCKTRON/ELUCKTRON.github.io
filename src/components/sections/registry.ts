@@ -5,6 +5,7 @@ import CourseworkSection from './coursework/CourseworkSection'
 import HackathonsSection from './hackathons/HackathonsSection'
 import HeroSection from './hero/HeroSection'
 import NewsSection from './news/NewsSection'
+import ProjectsSection from './projects/ProjectsSection'
 import PlaceholderSection from './PlaceholderSection'
 
 export interface SectionProps {
@@ -20,6 +21,7 @@ const registry: Partial<Record<SectionKey, ComponentType<SectionProps>>> = {
   about: AboutSection,
   news: NewsSection,
   hackathons: HackathonsSection,
+  projects: ProjectsSection,
   coursework: CourseworkSection,
 }
 
