@@ -90,9 +90,9 @@
   --kind-hackathon: oklch(0.55 0.18 10);
   --kind-life: oklch(0.52 0.12 150);
 
-  --highlight: oklch(0.86 0.15 92);
+  --highlight: oklch(0.72 0.14 78);
   --band-raised: oklch(0.955 0.008 258);
-  --highlight-foreground: oklch(0.24 0.06 264);
+  --highlight-foreground: oklch(0.2 0.05 264);
 
   --chart-1: var(--kind-study);
   --chart-2: var(--kind-course);
@@ -137,9 +137,9 @@
   --kind-hackathon: oklch(0.72 0.17 8);
   --kind-life: oklch(0.78 0.13 150);
 
-  --highlight: oklch(0.87 0.16 92);
+  --highlight: oklch(0.76 0.14 80);
   --band-raised: oklch(0.245 0.068 266);
-  --highlight-foreground: oklch(0.2 0.06 264);
+  --highlight-foreground: oklch(0.18 0.05 264);
 
   --sidebar: oklch(0.16 0.026 262);
   --sidebar-foreground: oklch(0.93 0.012 255);
