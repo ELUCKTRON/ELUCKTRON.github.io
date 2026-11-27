@@ -12,7 +12,7 @@ Phase 5: real images, polish and the brief checklist. All pages and detail pages
 - Phase 2: theme, ThemeProvider + toggle, header, footer, hash router, section registry, error boundary.
 - Redesign: dark-first navy, serif headings, decorations removed.
 - Assets: `public/assets/` with placeholder frames and a missing-image report.
-- Pages (menu order): News (vertical genome, hover preview, click to open), Projects, Education (bookshelves), Experience (git graph). Home: hero with photo, CV and links; about text; 'How I got here' neural network; recognition; Work with me.
+- Pages (menu order): News (vertical genome, hover preview, click to open), Projects, Education (bookcases: 83 courses with descriptions, colours), Experience (git graph). Home: hero with photo, CV and links; about text; 'How I got here' neural network; recognition; Work with me.
 - Detail pages: projects, hackathons and News events. Back restores the list position (tested).
 
 ## Next
@@ -26,10 +26,10 @@ Phase 5: real images, polish and the brief checklist. All pages and detail pages
 - Optional: install GitHub CLI so the skill library can be used.
 
 ## Open items
-- Confirm whether the Part-time Developer role at the lab is still current (shown as current, per the brief).
+- Exact start and end months of the Part-time Developer role (shown as 2026; the months only place its branch).
+- Optional: fill in `loved:` for courses you enjoyed, and pick book colours with `color:`.
 - Confirm the 14 Nov 2026 hackathon date (shown as "November 2026").
 - Repo links: Arena Battle Sim, Process Simulation, point-cloud segmentation.
-- One public line about current part-time developer work.
 - Coursework details: Deep Network Development, Principles of AI, Vehicles and Sensors, I&E Basics, Business Development Lab I.
 
 ## Folder tree
