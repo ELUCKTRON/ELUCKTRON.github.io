@@ -49,6 +49,7 @@
 - fullName: Saeed Fathallah KhanlooBrise
 - photo: profile/photo.jpg
 - photoAlt: Portrait of Saeed Khanloo
+- cv: cv/saeed-khanloo-cv.pdf
 - location: Budapest, Hungary
 - headline: Moving into computer vision and edge AI.
 - summary: Full-stack developer, backend-leaning. MSc student in Autonomous Systems and
@@ -59,8 +60,6 @@
 - email: saeedkhanloo@yahoo.com
 - action: News | /news
 - action: Projects | /projects
-- action: GitHub | https://github.com/ELUCKTRON
-- action: Email | mailto:saeedkhanloo@yahoo.com
 - link: GitHub | https://github.com/ELUCKTRON
 - link: LinkedIn | https://www.linkedin.com/in/saeedkhanloo
 - link: Email | mailto:saeedkhanloo@yahoo.com

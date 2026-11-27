@@ -95,6 +95,7 @@ const SPECS: Record<string, CollectionSpec> = {
       fullName: { kind: 'text' },
       photo: { kind: 'text' },
       photoAlt: { kind: 'text' },
+      cv: { kind: 'text' },
       location: { kind: 'text' },
       headline: { kind: 'text' },
       summary: { kind: 'text' },

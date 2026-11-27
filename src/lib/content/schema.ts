@@ -16,6 +16,11 @@ export const assetPath = z
     'use a path inside public/assets/, like "timeline/event.jpg"',
   )
 
+/** PDF path relative to public/assets/, e.g. "cv/saeed-khanloo-cv.pdf". */
+export const documentPath = z
+  .string()
+  .regex(/^(?!\/)(?!.*\.\.)[A-Za-z0-9/_.-]+\.pdf$/i, 'use a PDF path inside public/assets/, like "cv/cv.pdf"')
+
 export const LinkSchema = z.object({
   label: text,
   href: text,
@@ -50,6 +55,8 @@ export const ProfileSchema = z.object({
   fullName: text,
   photo: assetPath.optional(),
   photoAlt: text.optional(),
+  /** CV to download; removed at build time when the file is missing. */
+  cv: documentPath.optional(),
   location: text,
   headline: text,
   summary: text,

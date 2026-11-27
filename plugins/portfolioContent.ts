@@ -57,6 +57,13 @@ export function portfolioContent(file = 'content/userdata.md'): Plugin {
       if (result.todos || result.drafts) {
         this.info(`${result.todos} todo note(s), ${result.drafts} draft item(s) hidden`)
       }
+      // A CV link must never point to a missing file: drop it until the PDF is added.
+      const cv = result.portfolio.profile.cv
+      if (cv && !existsSync(path.join(assetsDir, cv))) {
+        delete result.portfolio.profile.cv
+        this.info(`CV not added yet, download button hidden: public/assets/${cv}`)
+      }
+
       const missing = collectImages(result.portfolio).filter(
         (image) => !existsSync(path.join(assetsDir, image)),
       )
