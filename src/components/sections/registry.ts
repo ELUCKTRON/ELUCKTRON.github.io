@@ -5,7 +5,6 @@ import PlaceholderSection from './PlaceholderSection'
 
 export interface SectionProps {
   section: Section
-  number: string
 }
 
 /**

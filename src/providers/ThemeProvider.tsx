@@ -6,9 +6,10 @@ function getInitialMode(): ThemeMode {
     const saved = localStorage.getItem(THEME_STORAGE_KEY)
     if (saved === 'light' || saved === 'dark') return saved
   } catch {
-    // Storage blocked (private mode): fall back to the system setting.
+    // Storage blocked (private mode): use the default.
   }
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  // Dark is the site default; light is available through the toggle.
+  return 'dark'
 }
 
 export default function ThemeProvider({ children }: { children: ReactNode }) {
@@ -21,7 +22,6 @@ export default function ThemeProvider({ children }: { children: ReactNode }) {
   const toggle = useCallback(() => {
     setMode((previous) => {
       const next = previous === 'light' ? 'dark' : 'light'
-      // Saved only on an explicit choice, so visitors who never toggle keep following the system.
       try {
         localStorage.setItem(THEME_STORAGE_KEY, next)
       } catch {

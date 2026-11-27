@@ -1,13 +1,8 @@
 import { useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { getSectionComponent } from '@/components/sections/registry'
-import { navSections, sections } from '@/data/sectionsData'
+import { sections } from '@/data/sectionsData'
 import { scrollToSection, type ScrollState } from '@/hooks/useSectionNavigation'
-
-function sectionNumber(key: string) {
-  const index = navSections.findIndex((section) => section.key === key)
-  return index === -1 ? '' : String(index + 1).padStart(2, '0')
-}
 
 export default function HomePage() {
   const location = useLocation()
@@ -25,7 +20,7 @@ export default function HomePage() {
     <>
       {sections.map((section) => {
         const Component = getSectionComponent(section.key)
-        return <Component key={section.key} section={section} number={sectionNumber(section.key)} />
+        return <Component key={section.key} section={section} />
       })}
     </>
   )

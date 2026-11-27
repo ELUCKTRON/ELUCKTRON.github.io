@@ -3,13 +3,22 @@
 @import 'shadcn/tailwind.css';
 @import '@fontsource-variable/geist';
 @import '@fontsource-variable/geist-mono';
+@import '@fontsource-variable/source-serif-4/opsz.css';
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-heading: var(--font-sans);
-  --font-sans: 'Geist Variable', sans-serif;
-  --font-mono: 'Geist Mono Variable', monospace;
+  --font-heading: 'Source Serif 4 Variable', Georgia, serif;
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+
+  /* Timeline event kinds: colour + shape keep them apart. */
+  --color-kind-study: var(--kind-study);
+  --color-kind-course: var(--kind-course);
+  --color-kind-work: var(--kind-work);
+  --color-kind-hackathon: var(--kind-hackathon);
+  --color-kind-life: var(--kind-life);
+
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -41,7 +50,6 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
-  --color-grid-line: var(--grid-line);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -51,76 +59,84 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Navy brand. Light: ink on paper. Dark: deep navy with a lighter blue accent. */
+/* Light: ink on paper with a navy accent. */
 :root {
   --background: oklch(0.985 0.004 255);
-  --foreground: oklch(0.22 0.04 262);
+  --foreground: oklch(0.2 0.035 262);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.04 262);
+  --card-foreground: oklch(0.2 0.035 262);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.04 262);
+  --popover-foreground: oklch(0.2 0.035 262);
   --primary: oklch(0.38 0.13 264);
   --primary-foreground: oklch(0.98 0.005 255);
   --secondary: oklch(0.95 0.012 258);
   --secondary-foreground: oklch(0.28 0.06 262);
   --muted: oklch(0.955 0.008 258);
-  --muted-foreground: oklch(0.48 0.03 260);
+  --muted-foreground: oklch(0.47 0.03 260);
   --accent: oklch(0.94 0.025 258);
   --accent-foreground: oklch(0.3 0.09 264);
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.86 0.018 258);
   --input: oklch(0.84 0.02 258);
   --ring: oklch(0.5 0.13 264);
-  --grid-line: oklch(0.38 0.13 264 / 6%);
-  --chart-1: oklch(0.38 0.13 264);
-  --chart-2: oklch(0.55 0.12 255);
-  --chart-3: oklch(0.7 0.09 250);
-  --chart-4: oklch(0.3 0.08 264);
-  --chart-5: oklch(0.82 0.05 250);
-  --radius: 0.5rem;
+
+  --kind-study: oklch(0.45 0.15 264);
+  --kind-course: oklch(0.52 0.1 215);
+  --kind-work: oklch(0.58 0.13 70);
+  --kind-hackathon: oklch(0.55 0.18 10);
+  --kind-life: oklch(0.52 0.12 150);
+
+  --chart-1: var(--kind-study);
+  --chart-2: var(--kind-course);
+  --chart-3: var(--kind-work);
+  --chart-4: var(--kind-hackathon);
+  --chart-5: var(--kind-life);
+  --radius: 0.375rem;
   --sidebar: oklch(0.975 0.006 258);
-  --sidebar-foreground: oklch(0.22 0.04 262);
+  --sidebar-foreground: oklch(0.2 0.035 262);
   --sidebar-primary: oklch(0.38 0.13 264);
   --sidebar-primary-foreground: oklch(0.98 0.005 255);
   --sidebar-accent: oklch(0.94 0.025 258);
   --sidebar-accent-foreground: oklch(0.3 0.09 264);
-  --sidebar-border: oklch(0.9 0.012 258);
+  --sidebar-border: oklch(0.86 0.018 258);
   --sidebar-ring: oklch(0.5 0.13 264);
 }
 
+/* Dark (default): navy-black, cold blue glow. */
 .dark {
-  --background: oklch(0.17 0.03 262);
-  --foreground: oklch(0.95 0.01 255);
-  --card: oklch(0.21 0.035 262);
-  --card-foreground: oklch(0.95 0.01 255);
-  --popover: oklch(0.21 0.035 262);
-  --popover-foreground: oklch(0.95 0.01 255);
-  --primary: oklch(0.74 0.12 255);
-  --primary-foreground: oklch(0.18 0.04 262);
-  --secondary: oklch(0.25 0.04 262);
-  --secondary-foreground: oklch(0.93 0.01 255);
-  --muted: oklch(0.24 0.035 262);
-  --muted-foreground: oklch(0.72 0.03 258);
-  --accent: oklch(0.27 0.05 262);
-  --accent-foreground: oklch(0.93 0.02 255);
+  --background: oklch(0.13 0.022 262);
+  --foreground: oklch(0.93 0.012 255);
+  --card: oklch(0.165 0.026 262);
+  --card-foreground: oklch(0.93 0.012 255);
+  --popover: oklch(0.17 0.028 262);
+  --popover-foreground: oklch(0.93 0.012 255);
+  --primary: oklch(0.72 0.12 258);
+  --primary-foreground: oklch(0.14 0.03 262);
+  --secondary: oklch(0.2 0.03 262);
+  --secondary-foreground: oklch(0.9 0.012 255);
+  --muted: oklch(0.19 0.026 262);
+  --muted-foreground: oklch(0.68 0.022 258);
+  --accent: oklch(0.22 0.04 262);
+  --accent-foreground: oklch(0.92 0.02 255);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.65 0.12 255);
-  --grid-line: oklch(0.74 0.12 255 / 6%);
-  --chart-1: oklch(0.74 0.12 255);
-  --chart-2: oklch(0.6 0.12 258);
-  --chart-3: oklch(0.85 0.06 250);
-  --chart-4: oklch(0.5 0.1 262);
-  --chart-5: oklch(0.4 0.08 262);
-  --sidebar: oklch(0.2 0.035 262);
-  --sidebar-foreground: oklch(0.95 0.01 255);
-  --sidebar-primary: oklch(0.74 0.12 255);
-  --sidebar-primary-foreground: oklch(0.18 0.04 262);
-  --sidebar-accent: oklch(0.27 0.05 262);
-  --sidebar-accent-foreground: oklch(0.93 0.02 255);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.65 0.12 255);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.65 0.12 258);
+
+  --kind-study: oklch(0.72 0.13 258);
+  --kind-course: oklch(0.8 0.11 205);
+  --kind-work: oklch(0.82 0.13 78);
+  --kind-hackathon: oklch(0.72 0.17 8);
+  --kind-life: oklch(0.78 0.13 150);
+
+  --sidebar: oklch(0.16 0.026 262);
+  --sidebar-foreground: oklch(0.93 0.012 255);
+  --sidebar-primary: oklch(0.72 0.12 258);
+  --sidebar-primary-foreground: oklch(0.14 0.03 262);
+  --sidebar-accent: oklch(0.22 0.04 262);
+  --sidebar-accent-foreground: oklch(0.92 0.02 255);
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: oklch(0.65 0.12 258);
 }
 
 @layer base {
@@ -130,7 +146,7 @@
   html {
     @apply font-sans;
     color-scheme: light;
-    /* Sticky header height, so anchored sections are not hidden under it. */
+    /* Sticky header height, so sections are not hidden under it. */
     scroll-padding-top: 5rem;
   }
   html.dark {
@@ -138,6 +154,14 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-optical-sizing: auto;
+    font-weight: 500;
+    letter-spacing: -0.01em;
   }
   ::selection {
     @apply bg-primary text-primary-foreground;

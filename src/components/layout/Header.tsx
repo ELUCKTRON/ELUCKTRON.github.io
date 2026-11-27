@@ -37,57 +37,47 @@ export default function Header() {
     goTo(id)
   }
 
-  const links = navSections.map((section, index) => (
+  const links = navSections.map((section) => (
     <li key={section.key}>
       <button
         type="button"
         onClick={() => select(section.key)}
         aria-current={active === section.key ? 'true' : undefined}
         className={cn(
-          'flex w-full items-baseline gap-1.5 rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none',
-          active === section.key && 'text-foreground',
+          'w-full rounded-sm px-2 py-1.5 text-left text-sm text-muted-foreground underline-offset-[6px] transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none',
+          active === section.key && 'text-foreground underline decoration-primary decoration-1',
         )}
       >
-        <span className="font-mono text-[0.7rem] text-primary/80">
-          {String(index + 1).padStart(2, '0')}
-        </span>
         {section.title}
       </button>
     </li>
   ))
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 bg-background/85 backdrop-blur-md">
       <a
         href="#main"
         onClick={(event) => {
           event.preventDefault()
           document.getElementById('main')?.focus()
         }}
-        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:rounded-sm focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
       >
         Skip to content
       </a>
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5">
         <button
           type="button"
           onClick={() => select('hero')}
-          className="flex items-center gap-2.5 rounded-md font-semibold tracking-tight focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          className="rounded-sm font-heading text-lg tracking-tight focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
         >
-          <span
-            aria-hidden="true"
-            className="grid size-8 place-items-center rounded-md bg-primary font-mono text-xs text-primary-foreground"
-          >
-            SK
-          </span>
-          <span>{profile.name}</span>
+          {profile.name}
         </button>
 
-        <nav aria-label="Sections" className="hidden lg:block">
-          <ul className="flex items-center gap-0.5">{links}</ul>
-        </nav>
-
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-2">
+          <nav aria-label="Sections" className="hidden lg:block">
+            <ul className="flex items-center gap-1">{links}</ul>
+          </nav>
           <ThemeToggle />
           <Button
             variant="ghost"
@@ -107,7 +97,7 @@ export default function Header() {
         <nav
           id="mobile-nav"
           aria-label="Sections"
-          className="animate-in border-t border-border/60 fade-in slide-in-from-top-2 lg:hidden"
+          className="animate-in border-t border-border fade-in slide-in-from-top-2 lg:hidden"
         >
           <ul className="mx-auto grid max-w-6xl gap-0.5 px-3 py-3">{links}</ul>
         </nav>
