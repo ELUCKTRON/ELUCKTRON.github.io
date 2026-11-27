@@ -30,7 +30,7 @@ export default function HomeContent({ page }: PageProps) {
             </div>
           </div>
 
-          <div className="flex flex-col justify-center rounded-2xl border border-border bg-card p-7 shadow-[0_24px_48px_-28px_rgb(0_0_0/0.7)] sm:p-10 lg:order-1">
+          <div className="flex flex-col justify-center py-4 lg:order-1">
             <h1 id="home-title" className="text-5xl leading-[1.02] sm:text-7xl">
               <NameReveal name={profile.name} />
             </h1>
