@@ -144,7 +144,8 @@ const SPECS: Record<string, CollectionSpec> = {
       partners: { kind: 'list' },
       team: { kind: 'list' },
       oneLiner: { kind: 'text' },
-      imageSlot: { kind: 'text' },
+      image: { kind: 'text' },
+      imageAlt: { kind: 'text' },
       link: { kind: 'link', as: 'links' },
     },
     blocks: {
@@ -171,7 +172,8 @@ const SPECS: Record<string, CollectionSpec> = {
       oneLiner: { kind: 'text' },
       stack: { kind: 'list' },
       repoNote: { kind: 'text' },
-      imageSlot: { kind: 'text' },
+      image: { kind: 'text' },
+      imageAlt: { kind: 'text' },
       link: { kind: 'link', as: 'links' },
     },
     blocks: {

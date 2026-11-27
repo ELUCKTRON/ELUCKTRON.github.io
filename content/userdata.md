@@ -303,7 +303,8 @@ Sadra University, Tehran.
 - team: Saeed Khanloo, Konstantin Sereda, Simone Mattioli
 - oneLiner: A clip-on camera that logs what goes in and out of any fridge and suggests meals
   that use the food expiring soonest.
-- imageSlot: Diagram of the two-stage on-device pipeline
+- image: projects/fridgemate/pipeline.jpg
+- imageAlt: Diagram of the two-stage on-device camera pipeline
 
 ### Problem
 Households forget food at the back of ordinary fridges and throw it away. Smart fridges that
@@ -352,6 +353,8 @@ demo simulates the camera. My own work was the device and pipeline design above.
 
 ## EIT Water CLICK BLUE 2026
 - slug: blupest
+- image: projects/blupest/canvas.jpg
+- imageAlt: The BluPest CLICK BLUE canvas
 - result: 2nd place
 - rank: 2
 - project: BluPest
@@ -414,7 +417,8 @@ The canvas and business plan were made with Claude's help.
 - stack: React, TypeScript, FastAPI, Python, PostgreSQL, SQLAlchemy, Docker Compose, MinIO,
   OpenAI API, Open-Meteo API, JWT (python-jose), Argon2, rembg
 - repoNote: The repository is private while I develop it into a product.
-- imageSlot: Screenshots and an architecture diagram
+- image: projects/what2wear/cover.jpg
+- imageAlt: What2Wear screens and architecture diagram
 
 ### What I built
 - Two AI features. Classification: upload a photo, the model reads the clothing attributes, the
@@ -448,7 +452,8 @@ move them out.
   list of repository names.
 - stack: React, TypeScript, Vite, Material UI, React Router, GitHub Actions, GitHub Pages, SVG
 - link: Live site | https://elte-cybersec.github.io
-- imageSlot: Screenshot of the portal home page
+- image: projects/elte-cybersec-portal/cover.jpg
+- imageAlt: The ELTE Cybersecurity Lab portal home page
 
 ### What I built
 - Nine pages plus a companion GitHub organisation landing page.
@@ -467,6 +472,8 @@ move them out.
 
 ## Arena Battle Sim
 - slug: arena-battle-sim
+- image: projects/arena-battle-sim/cover.jpg
+- imageAlt: Arena Battle Sim running in a Swing window
 - subtitle: Java concurrency
 - status: built
 - featured: true
@@ -484,6 +491,8 @@ move them out.
 
 ## Process Simulation with IPC
 - slug: process-simulation-ipc
+- image: projects/process-simulation-ipc/cover.jpg
+- imageAlt: Terminal output of the two processes exchanging messages
 - subtitle: C on Linux
 - status: built
 - featured: true
