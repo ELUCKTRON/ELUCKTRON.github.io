@@ -13,29 +13,34 @@ interface EventHoverCardProps {
   event: TimelineEntry
   /** Screen box of the marker the card belongs to. */
   anchor: DOMRect
+  /** Side to open on when it fits; the other side is used near the window edge. */
+  prefer?: 'left' | 'right'
 }
 
 /**
  * Small preview of an event, floating next to its marker: picture, date, name and description.
  * Decorative for assistive technology: the marker's own label carries the same text.
  */
-export default function EventHoverCard({ event, anchor }: EventHoverCardProps) {
+export default function EventHoverCard({ event, anchor, prefer = 'right' }: EventHoverCardProps) {
   const cardRef = useRef<HTMLDivElement>(null)
   const [position, setPosition] = useState<{ left: number; top: number }>()
 
-  // Beside the gene (right, or left near the window edge), vertically centred on it and kept
-  // inside the window, so the gene and its neighbours' dates stay visible.
+  // Beside the gene on the preferred side (the other side near the window edge), vertically
+  // centred on it and kept inside the window, so the gene and its label stay visible.
   useLayoutEffect(() => {
     const height = cardRef.current?.offsetHeight ?? 0
     const right = anchor.right + GAP
-    const left = right + WIDTH + 12 <= window.innerWidth ? right : anchor.left - GAP - WIDTH
+    const left = anchor.left - GAP - WIDTH
+    const rightFits = right + WIDTH + 12 <= window.innerWidth
+    const leftFits = left >= 12
+    const x = prefer === 'right' ? (rightFits ? right : left) : leftFits ? left : right
     const centre = anchor.top + anchor.height / 2
     const top = Math.min(
       Math.max(centre - height / 2, HEADER + 8),
       window.innerHeight - height - 12,
     )
-    setPosition({ left: Math.max(12, left), top })
-  }, [anchor, event])
+    setPosition({ left: Math.max(12, x), top })
+  }, [anchor, event, prefer])
 
   return createPortal(
     <div

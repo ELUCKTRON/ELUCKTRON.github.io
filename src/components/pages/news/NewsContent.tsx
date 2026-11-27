@@ -3,7 +3,7 @@ import { useMediaQuery } from '@/hooks/useMediaQuery'
 import type { PageProps } from '../registry'
 import PageShell from '../PageShell'
 import GenomeList from './GenomeList'
-import GenomeTimeline from './GenomeTimeline'
+import GenomeVertical from './GenomeVertical'
 import KindMarker from './KindMarker'
 import { KIND_META, KIND_ORDER } from './kinds'
 
@@ -24,7 +24,7 @@ export default function NewsSection({ page }: PageProps) {
           </li>
         ))}
       </ul>
-      {wide ? <GenomeTimeline events={timeline} /> : <GenomeList events={timeline} />}
+      {wide ? <GenomeVertical events={timeline} /> : <GenomeList events={timeline} />}
     </PageShell>
   )
 }
