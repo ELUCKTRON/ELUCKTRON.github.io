@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import AssetImage from '@/components/ui/AssetImage'
+import SectionCard from '@/components/ui/SectionCard'
 import StatusTag from '@/components/ui/StatusTag'
 import { featuredProjects, moreProjects } from '@/data/projectsData'
 import type { PageProps } from '../registry'
@@ -8,26 +8,11 @@ import PageShell from '../PageShell'
 
 const STACK_ON_CARD = 4
 
-/** A titled panel that groups one set of projects. */
-function SectionCard({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section
-      aria-label={title}
-      className="rounded-xl border border-border bg-card/40 p-4 shadow-[0_20px_40px_-24px_rgb(0_0_0/0.6)] sm:p-6"
-    >
-      <h2 className="mb-5 text-center font-mono text-xs tracking-wide text-muted-foreground uppercase">
-        {title}
-      </h2>
-      {children}
-    </section>
-  )
-}
-
 export default function ProjectsContent({ page }: PageProps) {
   return (
     <PageShell page={page}>
-      <div className="space-y-10">
-        <SectionCard title="Featured projects">
+      <div className="space-y-6">
+        <SectionCard title="Featured projects" label>
           <ul className="grid gap-5 md:grid-cols-2">
             {featuredProjects.map((project) => (
               <li key={project.slug}>
@@ -65,7 +50,7 @@ export default function ProjectsContent({ page }: PageProps) {
         </SectionCard>
 
         {moreProjects.length > 0 && (
-          <SectionCard title="More projects">
+          <SectionCard title="More projects" label>
             <ul className="divide-y divide-border">
               {moreProjects.map((project) => (
                 <li

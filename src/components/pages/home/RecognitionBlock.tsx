@@ -1,13 +1,11 @@
+import SectionCard from '@/components/ui/SectionCard'
 import { Link } from 'react-router'
 import { awards, footnotes, notes } from '@/data/recognitionData'
 
 export default function RecognitionBlock() {
   return (
-    <section aria-labelledby="recognition-title" className="mt-24">
-      <h2 id="recognition-title" className="text-center text-3xl">
-        Recognition
-      </h2>
-      <ul className="mt-8 divide-y divide-border border-y border-border">
+    <SectionCard title="Recognition" titleId="recognition-title">
+      <ul className="divide-y divide-border border-y border-border">
         {awards.map((award) => (
           <li
             key={award.title}
@@ -48,6 +46,6 @@ export default function RecognitionBlock() {
           {note.title}: {note.summary}
         </p>
       ))}
-    </section>
+    </SectionCard>
   )
 }

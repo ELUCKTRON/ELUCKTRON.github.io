@@ -130,6 +130,22 @@ the fastest way to reach me.
 - feeds: Explaining things clearly, Decisions with a real cost
 - link: Experience | /experience
 
+## 3D vision geometry
+- short: 3D geometry
+- layer: hidden
+- detail: This term: fitting planes and spheres to point clouds with RANSAC, calibrating cameras
+  and working through stereo geometry.
+- feeds: Computer vision and edge AI
+- link: Education | /education
+
+## Correct backends
+- short: Correct backends
+- layer: hidden
+- detail: What I already do well: applications front to back, leaning toward the backend. Data
+  models, APIs, the parts that have to be correct.
+- feeds: Computer vision and edge AI
+- link: Projects | /projects
+
 ## Explaining things clearly
 - short: Explaining
 - layer: hidden
@@ -141,22 +157,6 @@ the fastest way to reach me.
 - layer: hidden
 - detail: Both also taught me to make decisions that have a real cost.
 - feeds: Computer vision and edge AI
-
-## Correct backends
-- short: Correct backends
-- layer: hidden
-- detail: What I already do well: applications front to back, leaning toward the backend. Data
-  models, APIs, the parts that have to be correct.
-- feeds: Computer vision and edge AI
-- link: Projects | /projects
-
-## 3D vision geometry
-- short: 3D geometry
-- layer: hidden
-- detail: This term: fitting planes and spheres to point clouds with RANSAC, calibrating cameras
-  and working through stereo geometry.
-- feeds: Computer vision and edge AI
-- link: Education | /education
 
 ## Computer vision and edge AI
 - short: CV + edge AI

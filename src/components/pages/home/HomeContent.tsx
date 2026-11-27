@@ -16,19 +16,22 @@ export default function HomeContent({ page }: PageProps) {
   return (
     <>
       <section aria-labelledby="home-title">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-14 pb-8 sm:pt-24 sm:pb-12 lg:grid-cols-[1fr_minmax(0,16.5rem)] lg:gap-16">
-          <div className="lg:order-2 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-700 motion-safe:fill-mode-both">
+        <div className="mx-auto grid max-w-6xl items-stretch gap-6 px-5 pt-10 pb-6 sm:pt-16 lg:grid-cols-[1fr_minmax(0,20rem)]">
+          {/* Photo card; the links sit in their own card inside it. */}
+          <div className="mx-auto w-full max-w-xs rounded-2xl border border-border bg-card p-3 shadow-[0_24px_48px_-28px_rgb(0_0_0/0.7)] lg:order-2 lg:max-w-none motion-safe:animate-in motion-safe:fade-in motion-safe:duration-700 motion-safe:fill-mode-both">
             <AssetImage
               src={profile.photo}
               alt={profile.photoAlt ?? profile.name}
               aspect="aspect-square"
-              className="w-32 sm:w-40 lg:w-full"
+              className="w-full rounded-xl"
             />
-            <ContactLinks className="mt-3 flex-nowrap justify-between gap-0 text-[0.8rem] text-muted-foreground" />
+            <div className="mt-3 rounded-xl border border-border bg-background/60 px-2 py-1.5">
+              <ContactLinks className="flex-nowrap justify-between gap-0 text-sm text-foreground/85" />
+            </div>
           </div>
 
-          <div className="lg:order-1">
-            <h1 id="home-title" className="text-5xl leading-[1.02] sm:text-7xl lg:text-8xl">
+          <div className="flex flex-col justify-center rounded-2xl border border-border bg-card p-7 shadow-[0_24px_48px_-28px_rgb(0_0_0/0.7)] sm:p-10 lg:order-1">
+            <h1 id="home-title" className="text-5xl leading-[1.02] sm:text-7xl">
               <NameReveal name={profile.name} />
             </h1>
 
@@ -58,7 +61,7 @@ export default function HomeContent({ page }: PageProps) {
           </div>
         </div>
       </section>
-      <div className="mx-auto max-w-6xl px-5 pb-24">
+      <div className="mx-auto max-w-6xl space-y-6 px-5 pb-24">
         <AboutBlock />
         <NetworkBlock />
         <RecognitionBlock />

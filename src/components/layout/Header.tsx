@@ -7,12 +7,12 @@ import { navPages, pathOf } from '@/data/pagesData'
 import { profile } from '@/data/profileData'
 import ThemeToggle from './ThemeToggle'
 
-// A clear pill bar: readable links, the current page filled in the accent colour.
+// A clear pill bar: readable links, the current page filled in yellow.
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
     'block rounded-full px-4 py-2 text-[0.95rem] font-medium text-foreground/80 transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none',
     isActive &&
-      'bg-primary text-primary-foreground shadow-sm hover:bg-primary hover:text-primary-foreground',
+      'bg-highlight text-highlight-foreground shadow-sm hover:bg-highlight hover:text-highlight-foreground',
   )
 
 export default function Header() {

@@ -18,37 +18,38 @@ export default function EventPage() {
   return (
     <article className="mx-auto max-w-4xl px-5 pt-10 pb-24">
       <BackLink fallback="/news" label="Back" />
+      <div className="mt-6 rounded-2xl border border-border bg-card p-6 shadow-[0_24px_48px_-28px_rgb(0_0_0/0.7)] sm:p-10">
+        <p className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
+          <KindMarker kind={event.kind} hollow={event.upcoming} className="size-3.5" />
+          <span>{KIND_META[event.kind].label}</span>
+          <span aria-hidden="true">/</span>
+          <span>{event.upcoming ? `Upcoming, ${event.label}` : event.label}</span>
+        </p>
+        <h1 className="mt-4 text-4xl leading-tight text-balance sm:text-5xl">{event.title}</h1>
 
-      <p className="mt-10 flex items-center gap-2 font-mono text-xs text-muted-foreground">
-        <KindMarker kind={event.kind} hollow={event.upcoming} className="size-3.5" />
-        <span>{KIND_META[event.kind].label}</span>
-        <span aria-hidden="true">/</span>
-        <span>{event.upcoming ? `Upcoming, ${event.label}` : event.label}</span>
-      </p>
-      <h1 className="mt-4 text-4xl leading-tight text-balance sm:text-5xl">{event.title}</h1>
+        {event.image && (
+          <AssetImage
+            src={event.image}
+            alt={event.imageAlt ?? event.title}
+            aspect="aspect-[2/1]"
+            className="mt-10"
+          />
+        )}
 
-      {event.image && (
-        <AssetImage
-          src={event.image}
-          alt={event.imageAlt ?? event.title}
-          aspect="aspect-[2/1]"
-          className="mt-10"
-        />
-      )}
+        <div className="mt-10 max-w-2xl">
+          <Paragraphs items={event.description} />
+        </div>
 
-      <div className="mt-10 max-w-2xl">
-        <Paragraphs items={event.description} />
+        {event.relatedProject && (
+          <Link
+            to={`/projects/${event.relatedProject.slug}`}
+            className="mt-10 inline-flex items-center gap-1.5 underline decoration-primary/60 underline-offset-[6px] hover:decoration-primary"
+          >
+            Open the {event.relatedProject.title} project page
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </Link>
+        )}
       </div>
-
-      {event.relatedProject && (
-        <Link
-          to={`/projects/${event.relatedProject.slug}`}
-          className="mt-10 inline-flex items-center gap-1.5 underline decoration-primary/60 underline-offset-[6px] hover:decoration-primary"
-        >
-          Open the {event.relatedProject.title} project page
-          <ArrowRight aria-hidden="true" className="size-4" />
-        </Link>
-      )}
     </article>
   )
 }

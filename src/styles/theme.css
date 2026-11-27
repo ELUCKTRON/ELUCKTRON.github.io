@@ -19,6 +19,10 @@
   --color-kind-hackathon: var(--kind-hackathon);
   --color-kind-life: var(--kind-life);
 
+  /* Selected item (menu): yellow on navy. */
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -86,6 +90,9 @@
   --kind-hackathon: oklch(0.55 0.18 10);
   --kind-life: oklch(0.52 0.12 150);
 
+  --highlight: oklch(0.86 0.15 92);
+  --highlight-foreground: oklch(0.24 0.06 264);
+
   --chart-1: var(--kind-study);
   --chart-2: var(--kind-course);
   --chart-3: var(--kind-work);
@@ -104,23 +111,23 @@
 
 /* Dark (default): navy-black, cold blue glow. */
 .dark {
-  --background: oklch(0.13 0.022 262);
-  --foreground: oklch(0.93 0.012 255);
-  --card: oklch(0.165 0.026 262);
-  --card-foreground: oklch(0.93 0.012 255);
-  --popover: oklch(0.17 0.028 262);
-  --popover-foreground: oklch(0.93 0.012 255);
+  --background: oklch(0.21 0.065 266);
+  --foreground: oklch(0.95 0.012 255);
+  --card: oklch(0.265 0.07 266);
+  --card-foreground: oklch(0.95 0.012 255);
+  --popover: oklch(0.29 0.07 266);
+  --popover-foreground: oklch(0.95 0.012 255);
   --primary: oklch(0.72 0.12 258);
   --primary-foreground: oklch(0.14 0.03 262);
-  --secondary: oklch(0.2 0.03 262);
-  --secondary-foreground: oklch(0.9 0.012 255);
-  --muted: oklch(0.19 0.026 262);
-  --muted-foreground: oklch(0.68 0.022 258);
-  --accent: oklch(0.22 0.04 262);
+  --secondary: oklch(0.3 0.065 266);
+  --secondary-foreground: oklch(0.92 0.012 255);
+  --muted: oklch(0.3 0.06 266);
+  --muted-foreground: oklch(0.8 0.03 258);
+  --accent: oklch(0.33 0.07 266);
   --accent-foreground: oklch(0.92 0.02 255);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 9%);
-  --input: oklch(1 0 0 / 14%);
+  --border: oklch(1 0 0 / 13%);
+  --input: oklch(1 0 0 / 18%);
   --ring: oklch(0.65 0.12 258);
 
   --kind-study: oklch(0.72 0.13 258);
@@ -128,6 +135,9 @@
   --kind-work: oklch(0.82 0.13 78);
   --kind-hackathon: oklch(0.72 0.17 8);
   --kind-life: oklch(0.78 0.13 150);
+
+  --highlight: oklch(0.87 0.16 92);
+  --highlight-foreground: oklch(0.2 0.06 264);
 
   --sidebar: oklch(0.16 0.026 262);
   --sidebar-foreground: oklch(0.93 0.012 255);

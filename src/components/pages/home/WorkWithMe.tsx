@@ -1,16 +1,11 @@
+import SectionCard from '@/components/ui/SectionCard'
 import ContactLinks from '@/components/layout/ContactLinks'
 import { profile } from '@/data/profileData'
 
 export default function WorkWithMe() {
   return (
-    <section
-      aria-labelledby="work-title"
-      className="mt-24 rounded-md border border-border bg-card/40 p-8 text-center sm:p-10"
-    >
-      <h2 id="work-title" className="text-3xl">
-        Work with me
-      </h2>
-      <div className="mx-auto mt-5 max-w-3xl space-y-4 text-lg text-pretty text-muted-foreground">
+    <SectionCard title="Work with me" titleId="work-title" className="text-center">
+      <div className="mx-auto max-w-3xl space-y-4 text-lg text-pretty text-muted-foreground">
         {profile.contact.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
@@ -22,6 +17,6 @@ export default function WorkWithMe() {
         {profile.email}
       </a>
       <ContactLinks className="mt-6 justify-center text-muted-foreground" />
-    </section>
+    </SectionCard>
   )
 }

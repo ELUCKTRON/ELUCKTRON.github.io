@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import type { EducationNode, ShelfBook } from '@/data/educationData'
+import SectionCard from '@/components/ui/SectionCard'
 import { cn } from '@/lib/utils'
 import BookDialog from './BookDialog'
 import BookHoverCard from './BookHoverCard'
@@ -58,7 +59,7 @@ function Shelf({ node }: { node: EducationNode }) {
     setPointed({ book, anchor: element.getBoundingClientRect() })
 
   return (
-    <section aria-labelledby={`shelf-${node.slug}`}>
+    <SectionCard titleId={`shelf-${node.slug}`}>
       <header className="text-center">
         <p className="font-mono text-xs text-muted-foreground">
           {node.period}
@@ -191,14 +192,14 @@ function Shelf({ node }: { node: EducationNode }) {
         </>
       )}
       {pointed && <BookHoverCard book={pointed.book} anchor={pointed.anchor} />}
-    </section>
+    </SectionCard>
   )
 }
 
 /** Education as bookshelves: one bookcase per degree, newest first; each course is a book. */
 export default function Bookshelf({ nodes }: { nodes: EducationNode[] }) {
   return (
-    <div className="space-y-24">
+    <div className="space-y-8">
       {nodes.map((node) => (
         <Shelf key={node.slug} node={node} />
       ))}

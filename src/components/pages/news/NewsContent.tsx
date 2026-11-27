@@ -1,3 +1,4 @@
+import SectionCard from '@/components/ui/SectionCard'
 import { timeline } from '@/data/timelineData'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import type { PageProps } from '../registry'
@@ -13,18 +14,20 @@ export default function NewsSection({ page }: PageProps) {
 
   return (
     <PageShell page={page}>
-      <ul aria-label="Event kinds" className="mb-6 flex flex-wrap justify-center gap-x-6 gap-y-2">
-        {kindsInUse.map((kind) => (
-          <li
-            key={kind}
-            className="flex items-center gap-2 font-mono text-xs text-muted-foreground"
-          >
-            <KindMarker kind={kind} className="size-3.5" />
-            {KIND_META[kind].label}
-          </li>
-        ))}
-      </ul>
-      {wide ? <GenomeVertical events={timeline} /> : <GenomeList events={timeline} />}
+      <SectionCard>
+        <ul aria-label="Event kinds" className="mb-6 flex flex-wrap justify-center gap-x-6 gap-y-2">
+          {kindsInUse.map((kind) => (
+            <li
+              key={kind}
+              className="flex items-center gap-2 font-mono text-xs text-muted-foreground"
+            >
+              <KindMarker kind={kind} className="size-3.5" />
+              {KIND_META[kind].label}
+            </li>
+          ))}
+        </ul>
+        {wide ? <GenomeVertical events={timeline} /> : <GenomeList events={timeline} />}
+      </SectionCard>
     </PageShell>
   )
 }
