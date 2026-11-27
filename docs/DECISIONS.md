@@ -56,3 +56,6 @@ Recorded 27 Nov 2026 at project kickoff.
 | 35 | `.tmp` reminders for missing assets, git-ignored | Only a README list | Owner wanted to see exactly which files to add and how to name them | - |
 | 36 | Page titles hidden (screen readers and tab title only); short text centred | Visible h1 per page | Owner: the menu already shows the page | - |
 | 37 | Education cases in fixed wood colours (frame, back, boards, brass plate) | Theme-coloured shelves | Owner wanted real-looking bookcases; wood should look like wood in both themes | - |
+| 38 | Courses newest first in userdata.md; books shown in file order | Reversing in code | Owner adds new courses at the top | - |
+| 39 | Opening a book: Motion shared-layout flight + CSS 3D cover turn, dialog semantics | Inline panel under the shelf | Owner found the box opening abrupt | - |
+| 40 | Pages other than Home lazy-loaded | One bundle | Motion is only needed on Education; home loads 54 KB less | - |
