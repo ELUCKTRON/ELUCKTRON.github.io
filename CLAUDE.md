@@ -64,7 +64,7 @@ src/
   providers/  hooks/  utils/  styles/
 ```
 - `userdata.md` format: `#` collection, `##` item, `- key: value` fields (comma = list), `###` sub-list or prose block, links as `- link: Label | https://...`, images as `- image: folder/file.jpg`. Unknown keys fail the build. Each collection documents its keys in a comment at its top.
-- News timeline: `# Timeline` events (date, kind study|course|work|hackathon|life, image, description); kind sets colour and marker shape (`src/components/sections/news/kinds.ts`).
+- News timeline: `# Timeline` events (date, kind study|course|work|hackathon|life, image, description); kind sets colour and marker shape (`src/components/pages/news/kinds.ts`).
 - Components only render data from `src/data`. `# Pages` in `userdata.md` sets the menu and the routes; the page registry maps keys to components with a safe fallback.
 - Back buttons use `useBack(fallback)` (history back, so ScrollRestoration restores the list position). No global smooth scrolling: it breaks scroll-to-top on new pages.
 

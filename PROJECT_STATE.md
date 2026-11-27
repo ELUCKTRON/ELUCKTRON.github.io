@@ -3,7 +3,7 @@
 Updated 27 Nov 2026.
 
 ## Current phase
-Phase 5: real images, polish and the brief checklist. All sections and detail pages are built.
+Phase 5: real images, polish and the brief checklist. All pages and detail pages are built.
 
 ## Done
 - Kickoff docs; brief in `private/BRIEF.md` (git-ignored).
