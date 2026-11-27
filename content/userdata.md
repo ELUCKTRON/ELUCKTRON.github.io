@@ -37,6 +37,8 @@
 
 ## Coursework
 - key: coursework
+- intro: My first semester of the EIT Digital master's in Autonomous Systems and Intelligent
+  Robots, at ELTE Budapest. I add each course here once I have built something in it.
 
 ## Experience
 - key: experience
@@ -525,6 +527,58 @@ move them out.
 - oneLiner: A maze-escape game with a randomly moving hazard, limited visibility, high scores
   over JDBC, Javadoc and unit tests.
 - stack: Java, Swing, JDBC
+
+# Coursework
+
+<!--
+  Master's courses. A course with "### Topics" or "### What I built" gets a full entry;
+  a course without them is listed by name until there is something to show.
+  - status: in progress | done
+-->
+
+## 3D Computer Vision
+- term: Autumn 2026
+- school: ELTE Faculty of Informatics
+- status: in progress
+- project: point-cloud-segmentation
+- image: coursework/3d-computer-vision.jpg
+- imageAlt: Point cloud segmented into planes and a sphere, each in its own colour
+
+### Topics
+- Least-squares and RANSAC fitting on point clouds
+- Camera models and calibration
+- Homography and image stitching
+- Stereo and epipolar geometry
+
+### What I built
+- Point cloud segmentation in Python with NumPy and OpenCV: finds one sphere and every plane in
+  a raw point cloud with RANSAC and writes a colour-coded PLY file.
+
+## Deep Network Development
+- term: Autumn 2026
+- school: ELTE Faculty of Informatics
+- status: in progress
+- todo: add what I build in this course
+
+## Principles of Artificial Intelligence
+- term: Autumn 2026
+- school: ELTE Faculty of Informatics
+- status: in progress
+
+## Introduction to Vehicles and Sensors
+- term: Autumn 2026
+- school: ELTE Faculty of Informatics
+- status: in progress
+
+## I&E Basics
+- term: Autumn 2026
+- school: ELTE Faculty of Informatics
+- status: in progress
+
+## Business Development Lab I
+- term: Autumn 2026
+- school: ELTE Faculty of Informatics
+- status: in progress
 
 # Experience
 

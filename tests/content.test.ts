@@ -34,6 +34,7 @@ ${timeline}
 - oneLiner: Does a thing.
 - stack: A, B
 ${extraProject}
+# Coursework
 # Experience
 # Education
 # Skills

@@ -19,7 +19,7 @@ export default function NewsSection({ section }: SectionProps) {
 
   return (
     <SectionShell section={section}>
-      <ul aria-label="Event kinds" className="-mt-6 mb-10 flex flex-wrap gap-x-6 gap-y-2">
+      <ul aria-label="Event kinds" className="mb-10 flex flex-wrap gap-x-6 gap-y-2">
         {kindsInUse.map((kind) => (
           <li
             key={kind}

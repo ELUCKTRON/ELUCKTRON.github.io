@@ -40,6 +40,21 @@ export const SectionSchema = z.object({
   title: text,
   key: z.enum(SECTION_KEYS),
   nav: z.boolean(),
+  /** Optional lead sentence under the section heading. */
+  intro: text.optional(),
+})
+
+export const CourseSchema = z.object({
+  title: text,
+  term: text,
+  school: text,
+  status: z.enum(['in progress', 'done']),
+  image: assetPath.optional(),
+  imageAlt: text.optional(),
+  project: slug.optional(),
+  links: z.array(LinkSchema),
+  topics: list,
+  built: list,
 })
 
 export const ProfileSchema = z.object({
@@ -164,6 +179,7 @@ export const PortfolioSchema = z.object({
   projects: z.array(ProjectSchema),
   experience: z.array(ExperienceSchema),
   education: z.array(EducationSchema),
+  coursework: z.array(CourseSchema),
   skills: z.array(SkillGroupSchema),
   recognition: z.array(AwardSchema),
 })
@@ -182,3 +198,4 @@ export type Education = z.infer<typeof EducationSchema>
 export type SkillGroup = z.infer<typeof SkillGroupSchema>
 export type Award = z.infer<typeof AwardSchema>
 export type Portfolio = z.infer<typeof PortfolioSchema>
+export type Course = z.infer<typeof CourseSchema>

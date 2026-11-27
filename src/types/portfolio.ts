@@ -11,6 +11,7 @@ export type {
   SectionKey,
   SkillGroup,
   Status,
+  Course,
   TimelineEvent,
   TimelineKind,
 } from '@/lib/content/schema'

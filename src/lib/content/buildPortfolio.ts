@@ -8,6 +8,7 @@ import {
 } from '../parser/parseMarkdown.ts'
 import {
   AwardSchema,
+  CourseSchema,
   EducationSchema,
   ExperienceSchema,
   HackathonSchema,
@@ -66,8 +67,26 @@ const SPECS: Record<string, CollectionSpec> = {
   Sections: {
     key: 'sections',
     titleAs: 'title',
-    fields: { key: { kind: 'text' }, nav: { kind: 'bool' } },
+    fields: { key: { kind: 'text' }, nav: { kind: 'bool' }, intro: { kind: 'text' } },
     schema: SectionSchema,
+  },
+  Coursework: {
+    key: 'coursework',
+    titleAs: 'title',
+    fields: {
+      term: { kind: 'text' },
+      school: { kind: 'text' },
+      status: { kind: 'text' },
+      image: { kind: 'text' },
+      imageAlt: { kind: 'text' },
+      project: { kind: 'text' },
+      link: { kind: 'link', as: 'links' },
+    },
+    blocks: {
+      Topics: { key: 'topics', kind: 'list' },
+      'What I built': { key: 'built', kind: 'list' },
+    },
+    schema: CourseSchema,
   },
   Profile: {
     key: 'profile',
@@ -360,6 +379,11 @@ function checkReferences(portfolio: Portfolio, lineOf: (key: string) => number) 
     }
     if (event.project && !projects.has(event.project)) {
       throw new ContentError(`"${event.title}" points to unknown project "${event.project}".`, lineOf('timeline'))
+    }
+  }
+  for (const course of portfolio.coursework) {
+    if (course.project && !projects.has(course.project)) {
+      throw new ContentError(`"${course.title}" points to unknown project "${course.project}".`, lineOf('coursework'))
     }
   }
   for (const job of portfolio.experience) {

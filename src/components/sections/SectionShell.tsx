@@ -14,10 +14,15 @@ export default function SectionShell({ section, className, children }: SectionSh
   return (
     <section id={section.key} aria-labelledby={titleId} className={className}>
       <div className="mx-auto max-w-6xl px-5 py-20 sm:py-28">
-        <h2 id={titleId} tabIndex={-1} className="mb-12 text-3xl outline-none sm:text-4xl">
+        <h2 id={titleId} tabIndex={-1} className="text-3xl outline-none sm:text-4xl">
           {section.title}
         </h2>
-        {children}
+        {section.intro && (
+          <p className="mt-4 max-w-2xl text-lg text-pretty text-muted-foreground">
+            {section.intro}
+          </p>
+        )}
+        <div className="mt-12">{children}</div>
       </div>
     </section>
   )
