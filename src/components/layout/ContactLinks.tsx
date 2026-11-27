@@ -14,7 +14,7 @@ const ICONS: Record<string, IconComponent> = {
 }
 
 const itemClass =
-  'inline-flex items-center gap-1 rounded-md px-1.5 py-1.5 text-highlight underline-offset-4 transition-colors hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none'
+  'inline-flex items-center gap-1 rounded-md px-1.5 py-1.5 text-foreground underline-offset-4 transition-colors hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none'
 
 /**
  * CV, GitHub, LinkedIn, Email. The CV item appears only when the build found the PDF
@@ -26,7 +26,7 @@ export default function ContactLinks({ className }: { className?: string }) {
       {profile.cv && (
         <li>
           <a href={assetUrl(profile.cv)} download className={itemClass}>
-            <FileText aria-hidden="true" className="size-4" />
+            <FileText aria-hidden="true" className="size-4 text-highlight" />
             <span>CV</span>
             <span className="sr-only"> (PDF download)</span>
           </a>
@@ -42,7 +42,7 @@ export default function ContactLinks({ className }: { className?: string }) {
               {...(external && { target: '_blank', rel: 'noreferrer' })}
               className={itemClass}
             >
-              <Icon aria-hidden="true" className="size-4" />
+              <Icon aria-hidden="true" className="size-4 text-highlight" />
               <span>{link.label}</span>
               {external && <span className="sr-only"> (opens in a new tab)</span>}
             </a>
