@@ -19,6 +19,14 @@ const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'use lowercase-words
 const paragraphs = z.array(text)
 const list = z.array(text)
 
+/** Image path relative to public/assets/, e.g. "timeline/eit-food.jpg". */
+export const assetPath = z
+  .string()
+  .regex(
+    /^(?!\/)(?!.*\.\.)[A-Za-z0-9/_.-]+\.(jpe?g|png|webp|avif|svg|gif)$/i,
+    'use a path inside public/assets/, like "timeline/event.jpg"',
+  )
+
 export const LinkSchema = z.object({
   label: text,
   href: text,
@@ -36,6 +44,8 @@ export const SectionSchema = z.object({
 export const ProfileSchema = z.object({
   name: text,
   fullName: text,
+  photo: assetPath.optional(),
+  photoAlt: text.optional(),
   location: text,
   headline: text,
   summary: text,

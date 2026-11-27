@@ -75,6 +75,8 @@ const SPECS: Record<string, CollectionSpec> = {
     single: true,
     fields: {
       fullName: { kind: 'text' },
+      photo: { kind: 'text' },
+      photoAlt: { kind: 'text' },
       location: { kind: 'text' },
       headline: { kind: 'text' },
       summary: { kind: 'text' },

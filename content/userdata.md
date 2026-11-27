@@ -54,6 +54,8 @@
 
 ## Saeed Khanloo
 - fullName: Saeed Fathallah KhanlooBrise
+- photo: profile/photo.jpg
+- photoAlt: Portrait of Saeed Khanloo
 - location: Budapest, Hungary
 - headline: Moving into computer vision and edge AI.
 - summary: Full-stack developer, backend-leaning. MSc student in Autonomous Systems and

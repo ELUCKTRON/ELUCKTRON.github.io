@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import type { Plugin } from 'vite'
 import { buildPortfolio } from '../src/lib/content/buildPortfolio.ts'
@@ -7,17 +7,32 @@ import { findCopyViolations } from '../src/lib/content/copyRules.ts'
 const VIRTUAL_ID = 'virtual:portfolio'
 const RESOLVED_ID = `\0${VIRTUAL_ID}`
 
+/** Every image path in the content (fields named photo or image). */
+function collectImages(value: unknown, found: string[] = []): string[] {
+  if (Array.isArray(value)) value.forEach((entry) => collectImages(entry, found))
+  else if (value && typeof value === 'object') {
+    for (const [key, entry] of Object.entries(value)) {
+      if ((key === 'photo' || key === 'image') && typeof entry === 'string') found.push(entry)
+      else collectImages(entry, found)
+    }
+  }
+  return found
+}
+
 /**
  * Reads content/userdata.md at build time and exposes it as `import portfolio from 'virtual:portfolio'`.
  * Any parse, validation or copy-rule error fails dev and build with the file and line.
+ * Images referenced but not yet in public/assets/ are listed (they render as placeholders).
  */
 export function portfolioContent(file = 'content/userdata.md'): Plugin {
   let absolute = ''
+  let assetsDir = ''
 
   return {
     name: 'portfolio-content',
     configResolved(config) {
       absolute = path.resolve(config.root, file)
+      assetsDir = path.resolve(config.publicDir, 'assets')
     },
     resolveId(id) {
       return id === VIRTUAL_ID ? RESOLVED_ID : undefined
@@ -42,6 +57,14 @@ export function portfolioContent(file = 'content/userdata.md'): Plugin {
       if (result.todos || result.drafts) {
         this.info(`${result.todos} todo note(s), ${result.drafts} draft item(s) hidden`)
       }
+      const missing = collectImages(result.portfolio).filter(
+        (image) => !existsSync(path.join(assetsDir, image)),
+      )
+      if (missing.length) {
+        const list = missing.map((image) => `  public/assets/${image}`).join('\n')
+        this.info(`${missing.length} image(s) not added yet (placeholders shown):\n${list}`)
+      }
+
       return `export default ${JSON.stringify(result.portfolio)}`
     },
   }
