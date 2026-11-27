@@ -146,8 +146,6 @@
   html {
     @apply font-sans;
     color-scheme: light;
-    /* Sticky header height, so sections are not hidden under it. */
-    scroll-padding-top: 5rem;
   }
   html.dark {
     color-scheme: dark;
@@ -168,8 +166,3 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
