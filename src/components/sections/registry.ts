@@ -8,6 +8,7 @@ import HackathonsSection from './hackathons/HackathonsSection'
 import HeroSection from './hero/HeroSection'
 import NewsSection from './news/NewsSection'
 import ProjectsSection from './projects/ProjectsSection'
+import SkillsSection from './skills/SkillsSection'
 import PlaceholderSection from './PlaceholderSection'
 
 export interface SectionProps {
@@ -27,6 +28,7 @@ const registry: Partial<Record<SectionKey, ComponentType<SectionProps>>> = {
   coursework: CourseworkSection,
   experience: ExperienceSection,
   education: EducationSection,
+  skills: SkillsSection,
 }
 
 export function getSectionComponent(key: SectionKey): ComponentType<SectionProps> {

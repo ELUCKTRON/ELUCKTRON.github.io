@@ -697,6 +697,7 @@ move them out.
 
 ## Studying now
 - kind: studying
+- note: learning these, not claiming them yet
 - tags: PyTorch, model deployment on microcontrollers (ONNX, int8 quantisation, ESP-DL), deep
   reinforcement learning, mobile robots, image and video processing
 
