@@ -62,8 +62,6 @@
 - highlight: 2nd place, EIT Water CLICK BLUE 2026
 - availability: Budapest. Open to part-time R&D, computer vision and applied AI work.
 - email: saeedkhanloo@yahoo.com
-- action: News | /news
-- action: Projects | /projects
 - link: GitHub | https://github.com/ELUCKTRON
 - link: LinkedIn | https://www.linkedin.com/in/saeedkhanloo
 - link: Email | mailto:saeedkhanloo@yahoo.com
@@ -100,21 +98,13 @@ the fastest way to reach me.
   - link: optional page to open on click, e.g. Education | /education
 -->
 
-## Amore Café
-- short: Amore Café
+## MSc Autonomous Systems and Intelligent Robots
+- short: MSc AUSIR
 - layer: input
-- period: 2015 to 2020
-- detail: I ran my own café in Tehran for five years, hiring and training a team of more than ten.
-- feeds: Explaining things clearly, Decisions with a real cost
-- link: Experience | /experience
-
-## Blockchain educator
-- short: Educator
-- layer: input
-- period: 2017 to 2023
-- detail: Six years teaching blockchain fundamentals and wallet security to beginners.
-- feeds: Explaining things clearly, Decisions with a real cost
-- link: Experience | /experience
+- period: 2026 to now
+- detail: EIT Digital Master School: ELTE Budapest, then KTH Stockholm, on a full scholarship.
+- feeds: 3D vision geometry
+- link: Education | /education
 
 ## BSc Computer Science
 - short: BSc CS
@@ -124,13 +114,21 @@ the fastest way to reach me.
 - feeds: Correct backends
 - link: Education | /education
 
-## MSc Autonomous Systems and Intelligent Robots
-- short: MSc AUSIR
+## Blockchain educator
+- short: Educator
 - layer: input
-- period: 2026 to now
-- detail: EIT Digital Master School: ELTE Budapest, then KTH Stockholm, on a full scholarship.
-- feeds: 3D vision geometry
-- link: Education | /education
+- period: 2017 to 2023
+- detail: Six years teaching blockchain fundamentals and wallet security to beginners.
+- feeds: Explaining things clearly, Decisions with a real cost
+- link: Experience | /experience
+
+## Amore Café
+- short: Amore Café
+- layer: input
+- period: 2015 to 2020
+- detail: I ran my own café in Tehran for five years, hiring and training a team of more than ten.
+- feeds: Explaining things clearly, Decisions with a real cost
+- link: Experience | /experience
 
 ## Explaining things clearly
 - short: Explaining

@@ -67,9 +67,10 @@ export function portfolioContent(file = 'content/userdata.md'): Plugin {
         }
       }
 
-      // A CV link must never point to a missing file: drop it until the PDF is added.
+      // A published CV link must never point to a missing file: drop it from builds until the PDF
+      // is added. In dev it stays, so the page can show where the button will be.
       const cv = result.portfolio.profile.cv
-      if (cv && !existsSync(path.join(assetsDir, cv))) {
+      if (cv && !serving && !existsSync(path.join(assetsDir, cv))) {
         delete result.portfolio.profile.cv
         if (!serving) this.info(`CV not added yet, download button hidden: public/assets/${cv}`)
       }

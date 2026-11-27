@@ -7,10 +7,12 @@ import { navPages, pathOf } from '@/data/pagesData'
 import { profile } from '@/data/profileData'
 import ThemeToggle from './ThemeToggle'
 
+// A clear pill bar: readable links, the current page filled in the accent colour.
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
-    'block rounded-sm px-2 py-1.5 text-sm text-muted-foreground underline-offset-[6px] transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none',
-    isActive && 'text-foreground underline decoration-primary decoration-1',
+    'block rounded-full px-4 py-2 text-[0.95rem] font-medium text-foreground/80 transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none',
+    isActive &&
+      'bg-primary text-primary-foreground shadow-sm hover:bg-primary hover:text-primary-foreground',
   )
 
 export default function Header() {
@@ -63,7 +65,9 @@ export default function Header() {
 
         <div className="flex items-center gap-2">
           <nav aria-label="Main" className="hidden md:block">
-            <ul className="flex items-center gap-1">{links}</ul>
+            <ul className="flex items-center gap-1 rounded-full border border-border bg-card/70 p-1 shadow-sm">
+              {links}
+            </ul>
           </nav>
           <ThemeToggle />
           <Button
@@ -86,7 +90,7 @@ export default function Header() {
           aria-label="Main"
           className="animate-in border-t border-border fade-in slide-in-from-top-2 md:hidden"
         >
-          <ul className="mx-auto grid max-w-6xl gap-0.5 px-3 py-3">{links}</ul>
+          <ul className="mx-auto grid max-w-6xl gap-1 px-3 py-3">{links}</ul>
         </nav>
       )}
     </header>

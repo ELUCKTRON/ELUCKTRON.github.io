@@ -1,12 +1,8 @@
-import { Download } from 'lucide-react'
 import ContactLinks from '@/components/layout/ContactLinks'
 import ActionLink from '@/components/ui/ActionLink'
 import AssetImage from '@/components/ui/AssetImage'
-import { buttonVariants } from '@/components/ui/button'
 import { profile } from '@/data/profileData'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
-import { cn } from '@/lib/utils'
-import { assetUrl } from '@/utils/assets'
 import type { PageProps } from '../registry'
 import AboutBlock from './AboutBlock'
 import NameReveal from './NameReveal'
@@ -20,29 +16,15 @@ export default function HomeContent({ page }: PageProps) {
   return (
     <>
       <section aria-labelledby="home-title">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-14 pb-8 sm:pt-24 sm:pb-12 lg:grid-cols-[1fr_minmax(0,22rem)] lg:gap-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-14 pb-8 sm:pt-24 sm:pb-12 lg:grid-cols-[1fr_minmax(0,16.5rem)] lg:gap-16">
           <div className="lg:order-2 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-700 motion-safe:fill-mode-both">
             <AssetImage
               src={profile.photo}
               alt={profile.photoAlt ?? profile.name}
-              aspect="aspect-[4/5]"
-              className="w-40 sm:w-52 lg:w-full"
+              aspect="aspect-square"
+              className="w-32 sm:w-40 lg:w-full"
             />
-            {profile.cv && (
-              <a
-                href={assetUrl(profile.cv)}
-                download
-                className={cn(
-                  buttonVariants({ variant: 'outline', size: 'lg' }),
-                  'mt-5 w-full px-4',
-                )}
-              >
-                <Download aria-hidden="true" data-icon="inline-start" />
-                Download CV
-                <span className="sr-only"> (PDF)</span>
-              </a>
-            )}
-            <ContactLinks className="mt-4 -ml-2 text-sm text-muted-foreground" />
+            <ContactLinks className="mt-3 flex-nowrap justify-between gap-0 text-[0.8rem] text-muted-foreground" />
           </div>
 
           <div className="lg:order-1">
@@ -61,15 +43,17 @@ export default function HomeContent({ page }: PageProps) {
                 {profile.highlights.join('. ')}. {profile.availability}
               </p>
 
-              <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-                {profile.actions.map((action, index) => (
-                  <ActionLink
-                    key={action.label}
-                    link={action}
-                    variant={index === 0 ? 'default' : 'link'}
-                  />
-                ))}
-              </div>
+              {profile.actions.length > 0 && (
+                <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+                  {profile.actions.map((action, index) => (
+                    <ActionLink
+                      key={action.label}
+                      link={action}
+                      variant={index === 0 ? 'default' : 'link'}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>
