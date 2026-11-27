@@ -12,11 +12,11 @@ Phase 5: real images, polish and the brief checklist. All pages and detail pages
 - Phase 2: theme, ThemeProvider + toggle, header, footer, hash router, section registry, error boundary.
 - Redesign: dark-first navy, serif headings, decorations removed.
 - Assets: `public/assets/` with placeholder frames and a missing-image report.
-- Pages: Home (photo, CV, links), News (genome; hover preview, click to open), Projects, Experience, Education (circuit-board tree), About (with recognition).
+- Pages (menu order): News (vertical genome, hover preview, click to open), Projects, Education (bookshelves), Experience (git graph). Home: hero with photo, CV and links; about text; 'How I got here' neural network; recognition; Work with me.
 - Detail pages: projects, hackathons and News events. Back restores the list position (tested).
 
 ## Next
-1. Owner adds images and the CV PDF (see `public/assets/README.md`; `npm run dev` lists missing files). Check the CV for personal data first.
+1. Owner adds the 17 files listed in `public/assets/_MISSING-FILES.tmp` (each has a `.tmp` reminder where it goes; `npm run assets` refreshes them). Check the CV for personal data first.
 2. Owner sends Coursework details for the other courses.
 3. Accessibility pass with a screen reader and keyboard only; brief section 9 checklist.
 4. Later: hero video with Motion.
@@ -26,6 +26,7 @@ Phase 5: real images, polish and the brief checklist. All pages and detail pages
 - Optional: install GitHub CLI so the skill library can be used.
 
 ## Open items
+- Confirm whether the Part-time Developer role at the lab is still current (shown as current, per the brief).
 - Confirm the 14 Nov 2026 hackathon date (shown as "November 2026").
 - Repo links: Arena Battle Sim, Process Simulation, point-cloud segmentation.
 - One public line about current part-time developer work.

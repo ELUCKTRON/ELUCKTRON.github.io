@@ -12,7 +12,7 @@ Personal portfolio of Saeed Khanloo, a React app served by GitHub Pages at https
 - **Phase 0:** scaffold, tooling, deploy workflow; empty page live.
 - **Phase 1:** `content/userdata.md`, parser, Zod schemas, types, `src/data/*` accessors, tests.
 - **Phase 2:** shell: theme tokens, ThemeProvider + toggle, layout, nav, footer, router, error boundary.
-- **Phase 3 (done):** pages: Home (photo, CV, links), News (genome timeline), Projects, Experience, Education (circuit-board tree with coursework), About (with recognition).
+- **Phase 3 (done):** pages in menu order News (vertical genome), Projects, Education (bookshelves), Experience (git graph); Home holds hero, about, the 'How I got here' neural network, recognition and Work with me.
 - **Phase 4 (done):** detail pages for projects, hackathons and News events (real work first).
 - **Phase 5:** add real images, accessibility pass, brief checklist, TODOs.
 - **Then:** scroll-scrubbed hero video with Motion.
@@ -66,6 +66,7 @@ src/
 - `userdata.md` format: `#` collection, `##` item, `- key: value` fields (comma = list), `###` sub-list or prose block, links as `- link: Label | https://...`, images as `- image: folder/file.jpg`. Unknown keys fail the build. Each collection documents its keys in a comment at its top.
 - News timeline: `# Timeline` events (date, kind study|course|work|hackathon|life, image, description); kind sets colour and marker shape (`src/components/pages/news/kinds.ts`).
 - Components only render data from `src/data`. `# Pages` in `userdata.md` sets the menu and the routes; the page registry maps keys to components with a safe fallback.
+- `npm run assets` (also `npm run dev`) writes `<file>.tmp` reminders for missing files in `public/assets/`; they are git-ignored and stripped from builds.
 - Back buttons use `useBack(fallback)` (history back, so ScrollRestoration restores the list position). No global smooth scrolling: it breaks scroll-to-top on new pages.
 
 ## Skills

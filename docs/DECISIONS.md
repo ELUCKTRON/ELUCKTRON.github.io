@@ -43,3 +43,14 @@ Recorded 27 Nov 2026 at project kickoff.
 | 27 | News genes: hover/focus preview card beside the gene, click opens the event (hackathon page or event page) | Details panel under the helix | Owner's request; keeps the helix the focus | - |
 | 28 | Education as a circuit-board tree; # Coursework entries point to their degree by slug | Separate Coursework section; a second genome | Owner wanted all studies in one vertical tree, distinct from the genome | - |
 | 29 | CV download under the photo, hidden by the build until the PDF exists | Always-on link | A broken download link looks careless | CV contents change: re-check for personal data |
+
+## Second redesign (27 Nov 2026)
+
+| # | Decision | Rejected | Why | Revisit when |
+|---|---|---|---|---|
+| 30 | Menu: News, Projects, Education, Experience; About page removed, its content on Home | About as a page | Owner: everything about me belongs on the landing page | - |
+| 31 | Home: "How I got here" as an interactive neural network (`# Network`), wording only from the brief | Plain about text only | Owner asked for a neural-network design; it matches the CV/DL direction | - |
+| 32 | News genome vertical on desktop too, events alternating sides | Horizontal scrolling helix | Owner's request; no sideways scrolling | - |
+| 33 | Experience as a git graph (roles = branches, start/end in data) | Metro map, Gantt lanes | Owner's pick; shows overlapping roles and fits a developer | - |
+| 34 | Education as bookshelves (degree = shelf, course = book) | Circuit-board tree, neural network, constellation | Owner's pick; different from the genome and the git graph | - |
+| 35 | `.tmp` reminders for missing assets, git-ignored | Only a README list | Owner wanted to see exactly which files to add and how to name them | - |
