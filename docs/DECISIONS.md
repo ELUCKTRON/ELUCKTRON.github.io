@@ -19,3 +19,16 @@ Recorded 27 Nov 2026 at project kickoff.
 | 13 | Work on `main`, one commit per section; push = deploy | Feature branches + PRs | Solo project, every section reviewed live in dev first | Collaborators join |
 | 14 | Public repo holds only publishable content; brief kept in git-ignored `private/` | Brief in repo | Free user Pages site must be public; brief has "never show" lists | - |
 | 15 | No custom domain; site stays at elucktron.github.io | Custom domain | Not needed | Sharing widely |
+
+## Redesign (27 Nov 2026)
+
+| # | Decision | Rejected | Why | Revisit when |
+|---|---|---|---|---|
+| 16 | Dark-first navy-black theme, light on the toggle | Light/dark following the system (decision 7) | Owner found the first design template-like; references (busybox.io, edolus.com) are dark and sparse | - |
+| 17 | Source Serif 4 headings, Geist body, Geist Mono labels | Geist everywhere | A serif heading moves the site away from the common template look | - |
+| 18 | Home page photo-led (direction B); project pages real-work-first (direction C) | Typeset document only (A) | Owner's choice per page type | - |
+| 19 | Removed numbered menu, grid background, trophy pills, button icons, decorative point cloud | Keeping them | Default moves that read as generated | - |
+| 20 | News section: genome timeline. Canvas helix of code characters, events as coloured rungs; kind = colour + shape; horizontal on desktop (newest left), vertical list on phones | A plain vertical timeline; a preloader with a counter | Owner wanted an interactive genome-style timeline; a fake loading counter only delays visitors | - |
+| 21 | `# Timeline` collection replaces `# Now`; Experience stays as a list | Timeline replacing Experience too | Recruiters look for a plain work history | - |
+| 22 | `# Coursework` collection; courses without details listed by name only | Placeholder cards | Brief: show only real work; no claims about model training | Course details arrive |
+| 23 | Images in `public/assets/`, paths validated, missing files listed by dev/build and shown as an empty frame | Hard-coded imports | Owner adds images later without touching code | - |

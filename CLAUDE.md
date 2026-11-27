@@ -12,9 +12,9 @@ Personal portfolio of Saeed Khanloo, a React app served by GitHub Pages at https
 - **Phase 0:** scaffold, tooling, deploy workflow; empty page live.
 - **Phase 1:** `content/userdata.md`, parser, Zod schemas, types, `src/data/*` accessors, tests.
 - **Phase 2:** shell: theme tokens, ThemeProvider + toggle, layout, nav, footer, router, error boundary.
-- **Phase 3:** home sections, one commit each: Hero, About, Now, Hackathons, Projects, Experience, Education, Skills, Recognition, Contact.
-- **Phase 4:** project and hackathon detail pages.
-- **Phase 5:** accessibility, mobile, brief checklist, TODOs.
+- **Phase 3 (done):** home sections: Hero (photo-led), About, News (genome timeline), Hackathons, Projects, Coursework, Experience, Education, Skills, Recognition, Contact.
+- **Phase 4 (done):** project and hackathon detail pages (real work first).
+- **Phase 5:** add real images, accessibility pass, brief checklist, TODOs.
 - **Then:** scroll-scrubbed hero video with Motion.
 
 ## How I work
@@ -33,9 +33,10 @@ Personal portfolio of Saeed Khanloo, a React app served by GitHub Pages at https
 
 ## Stack
 **Frontend:** React 19, TypeScript strict, Vite, react-router v7 (package `react-router`, hash router).
-**Styling:** Tailwind CSS 4, theme only in `src/styles/theme.css`; navy accent; light and dark via `ThemeProvider` (class on `<html>`, key `elucktron-theme`, inline script in `index.html` prevents flash).
+**Styling:** Tailwind CSS 4, theme only in `src/styles/theme.css`; navy accent; dark by default, light on the toggle via `ThemeProvider` (class on `<html>`, key `elucktron-theme`, inline script in `index.html` prevents flash).
 **UI:** shadcn/ui via CLI (Base UI primitives, Nova preset), tw-animate-css, lucide-react.
-**Fonts:** Geist Variable + Geist Mono Variable via Fontsource.
+**Fonts:** Source Serif 4 (headings), Geist (body), Geist Mono (tags, labels), all via Fontsource.
+**Images:** `public/assets/`, referenced from `userdata.md` by path inside that folder; missing files show a placeholder and are listed by dev/build.
 **Content pipeline:** Vite plugin parses `content/userdata.md` at build time; Zod validates; errors fail dev and build with the line number.
 **Hosting:** GitHub Pages via GitHub Actions. No backend, no secrets, no analytics.
 
@@ -61,7 +62,8 @@ src/
   pages/                  HomePage, ProjectPage, HackathonPage, NotFoundPage
   providers/  hooks/  utils/  styles/
 ```
-- `userdata.md` format: `#` collection, `##` item, `- key: value` fields (comma = list), `###` sub-list or prose block, links as `- link: Label | https://...`. Unknown keys fail the build.
+- `userdata.md` format: `#` collection, `##` item, `- key: value` fields (comma = list), `###` sub-list or prose block, links as `- link: Label | https://...`, images as `- image: folder/file.jpg`. Unknown keys fail the build. Each collection documents its keys in a comment at its top.
+- News timeline: `# Timeline` events (date, kind study|course|work|hackathon|life, image, description); kind sets colour and marker shape (`src/components/sections/news/kinds.ts`).
 - Components only render data from `src/data`. Section order and visibility come from `userdata.md`; the section registry maps keys to components with a safe fallback.
 
 ## Skills
