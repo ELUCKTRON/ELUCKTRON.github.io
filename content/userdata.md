@@ -285,7 +285,7 @@ Continued paid work for the lab after my internship.
 - dateLabel: Mar to May 2026
 - kind: work
 - project: elte-cybersec-portal
-- image: timeline/cybersec-portal.jpg
+- image: projects/elte-cybersec-portal/cover.jpg
 - imageAlt: The ELTE Cybersecurity Lab portal home page
 
 ### Description
@@ -549,7 +549,7 @@ move them out.
 - slug: arena-battle-sim
 - languages: Java
 - video: projects/arena-battle-sim/demo.mp4
-- image: projects/arena-battle-sim/cover.jpg
+- image: projects/arena-battle-sim/cover.png
 - imageAlt: Arena Battle Sim running in a Swing window
 - subtitle: Java concurrency
 - status: built
@@ -599,6 +599,8 @@ move them out.
 
 ## Learning Management System
 - slug: learning-management-system
+- image: projects/learning-management-system/cover.jpg
+- imageAlt: Learning Management System: a course page in the Laravel app
 - languages: PHP
 - video: projects/learning-management-system/demo.mp4
 - status: built
@@ -608,6 +610,8 @@ move them out.
 
 ## Family Budget Tracker
 - slug: family-budget-tracker
+- image: projects/family-budget-tracker/cover.jpg
+- imageAlt: Family Budget Tracker: income and expense entries with live totals
 - languages: TypeScript, PHP
 - video: projects/family-budget-tracker/demo.mp4
 - status: built
@@ -616,6 +620,8 @@ move them out.
 
 ## Labyrinth
 - slug: labyrinth
+- image: projects/labyrinth/cover.jpg
+- imageAlt: Labyrinth: the maze game with its moving hazard
 - languages: Java
 - video: projects/labyrinth/demo.mp4
 - status: built
