@@ -224,6 +224,13 @@ describe('project filters', () => {
     expect(filterProjects(all, { ...EMPTY_FILTERS, search: 'wear' })[0].slug).toBe('what2wear')
   })
 
+  it('splits applied work from coursework', () => {
+    const applied = filterProjects(all, { ...EMPTY_FILTERS, quick: 'applied' })
+    expect(applied.map((p) => p.slug).sort()).toEqual(['elte-cybersec-portal', 'what2wear'])
+    const coursework = filterProjects(all, { ...EMPTY_FILTERS, quick: 'coursework' })
+    expect(coursework.length + applied.length).toBe(all.length)
+  })
+
   it('does not repeat a language in the stack tags', () => {
     const { languages, stack } = tagGroups(all)
     const langs = new Set(languages.map((t) => t.tag.toLowerCase()))

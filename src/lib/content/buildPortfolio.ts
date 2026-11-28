@@ -186,6 +186,7 @@ const SPECS: Record<string, CollectionSpec> = {
       subtitle: { kind: 'text' },
       status: { kind: 'text' },
       featured: { kind: 'bool' },
+      coursework: { kind: 'bool' },
       period: { kind: 'text' },
       context: { kind: 'text' },
       oneLiner: { kind: 'text' },
@@ -252,7 +253,7 @@ const SPECS: Record<string, CollectionSpec> = {
 const DEFAULTS: Partial<Record<keyof Portfolio, Record<string, unknown>>> = {
   pages: { nav: true },
   timeline: { upcoming: false },
-  projects: { featured: false },
+  projects: { featured: false, coursework: false },
   experience: { kind: 'work' },
   education: { compact: false, current: false },
   recognition: { kind: 'award' },

@@ -5,6 +5,8 @@ import type { ProjectFilterState, QuickFilter } from '@/utils/projectFilters'
 
 const QUICK: { value: QuickFilter; label: string }[] = [
   { value: 'all', label: 'ALL' },
+  { value: 'applied', label: 'APPLIED' },
+  { value: 'coursework', label: 'COURSEWORK' },
   { value: 'featured', label: 'FEATURED' },
   { value: 'video', label: 'WITH VIDEO' },
 ]

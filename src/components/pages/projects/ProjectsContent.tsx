@@ -5,6 +5,7 @@ import { projects } from '@/data/projectsData'
 import {
   filterProjects,
   tagGroups,
+  QUICK_FILTERS,
   type ProjectFilterState,
   type QuickFilter,
 } from '@/utils/projectFilters'
@@ -18,7 +19,9 @@ const groups = tagGroups(projects)
 function readFilters(params: URLSearchParams): ProjectFilterState {
   const show = params.get('show')
   return {
-    quick: (show === 'featured' || show === 'video' ? show : 'all') as QuickFilter,
+    quick: (QUICK_FILTERS as readonly string[]).includes(show ?? '')
+      ? (show as QuickFilter)
+      : 'all',
     search: params.get('q') ?? '',
     tags: params.getAll('tag'),
   }

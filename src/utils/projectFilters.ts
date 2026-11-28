@@ -1,6 +1,7 @@
 import type { Project } from '../lib/content/schema.ts'
 
-export type QuickFilter = 'all' | 'featured' | 'video'
+export const QUICK_FILTERS = ['all', 'applied', 'coursework', 'featured', 'video'] as const
+export type QuickFilter = (typeof QUICK_FILTERS)[number]
 
 export interface ProjectFilterState {
   quick: QuickFilter
@@ -21,6 +22,8 @@ export function tagsOf(project: Project) {
 export function matches(project: Project, filters: ProjectFilterState) {
   if (filters.quick === 'featured' && !project.featured) return false
   if (filters.quick === 'video' && !project.video) return false
+  if (filters.quick === 'applied' && project.coursework) return false
+  if (filters.quick === 'coursework' && !project.coursework) return false
   const search = normal(filters.search)
   if (search) {
     const name = normal(`${project.title} ${project.subtitle ?? ''}`)
@@ -30,11 +33,14 @@ export function matches(project: Project, filters: ProjectFilterState) {
   return filters.tags.every((tag) => own.has(normal(tag)))
 }
 
-/** Featured first, then the order of userdata.md. */
+/** Applied work first, then featured, then the order of userdata.md. */
 export function filterProjects(projects: Project[], filters: ProjectFilterState) {
   return projects
     .filter((project) => matches(project, filters))
-    .sort((a, b) => Number(b.featured) - Number(a.featured))
+    .sort(
+      (a, b) =>
+        Number(a.coursework) - Number(b.coursework) || Number(b.featured) - Number(a.featured),
+    )
 }
 
 interface TagCount {

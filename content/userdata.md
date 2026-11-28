@@ -469,7 +469,9 @@ The canvas and business plan were made with Claude's help.
 # Projects
 
 <!--
-  featured: true -> marked Featured and listed first. languages: what it is written in.
+  featured: true -> marked Featured and listed first. coursework: true -> a course assignment;
+  left out, it is applied work (thesis, internship). Both are filters on the Projects page.
+  languages: what it is written in.
   languages and stack become the filter tags on the Projects page.
   video: optional, on the detail page: a .mp4/.webm in public/assets/ (under 50 MB) or a
     YouTube link (loads only when played). videoPoster: optional thumbnail, else the image.
@@ -546,6 +548,7 @@ move them out.
 
 ## Arena Battle Sim
 - slug: arena-battle-sim
+- coursework: true
 - languages: Java
 - video: projects/arena-battle-sim/demo.mp4
 - image: projects/arena-battle-sim/cover.png
@@ -569,6 +572,7 @@ move them out.
 
 ## Process Simulation with IPC
 - slug: process-simulation-ipc
+- coursework: true
 - languages: C
 - video: projects/process-simulation-ipc/demo.mp4
 - image: projects/process-simulation-ipc/cover.jpg
@@ -592,6 +596,7 @@ move them out.
 
 ## Learning Management System
 - slug: learning-management-system
+- coursework: true
 - image: projects/learning-management-system/cover.jpg
 - imageAlt: Learning Management System: a course page in the Laravel app
 - languages: PHP
@@ -612,6 +617,7 @@ move them out.
 
 ## Family Budget Tracker
 - slug: family-budget-tracker
+- coursework: true
 - image: projects/family-budget-tracker/cover.jpg
 - imageAlt: Family Budget Tracker: income and expense entries with live totals
 - languages: TypeScript, PHP
@@ -631,6 +637,7 @@ move them out.
 
 ## Labyrinth
 - slug: labyrinth
+- coursework: true
 - image: projects/labyrinth/cover.jpg
 - imageAlt: Labyrinth: the maze game with its moving hazard
 - languages: Java
@@ -652,6 +659,7 @@ move them out.
 
 ## iCarRental
 - slug: icarental
+- coursework: true
 - image: projects/icarental/cover.jpg
 - imageAlt: iCarRental: the car list with filters
 - languages: PHP, JavaScript
@@ -664,6 +672,7 @@ move them out.
 - link: Code on GitHub | https://github.com/ELUCKTRON/web-php-icarental-university
 ## Hunting
 - slug: hunting-game
+- coursework: true
 - languages: Java
 - subtitle: Two-player board game
 - status: built
@@ -674,6 +683,7 @@ move them out.
 - link: Code on GitHub | https://github.com/ELUCKTRON/gui-java-hunting-university
 ## Smart Tic-Tac-Toe
 - slug: smart-tic-tac-toe
+- coursework: true
 - languages: Python
 - subtitle: Game with a rule-based bot
 - status: built
@@ -684,6 +694,7 @@ move them out.
 - link: Code on GitHub | https://github.com/ELUCKTRON/gui-python-smart-tic-tac-toe-university
 ## Capitaly
 - slug: capitaly
+- coursework: true
 - languages: Java
 - subtitle: Board game simulation
 - status: built
@@ -694,6 +705,7 @@ move them out.
 - link: Code on GitHub | https://github.com/ELUCKTRON/cli-java-capitaly-university
 ## Smart Home IoT Simulator
 - slug: smart-home-simulator
+- coursework: true
 - languages: Python
 - subtitle: IoT simulation
 - status: built
@@ -704,6 +716,7 @@ move them out.
 - link: Code on GitHub | https://github.com/ELUCKTRON/gui-python-smart-home-simulator-university
 ## Sorting Benchmark
 - slug: sorting-benchmark
+- coursework: true
 - languages: Java
 - subtitle: Algorithms and Data Structures
 - status: built
@@ -714,6 +727,7 @@ move them out.
 - link: Code on GitHub | https://github.com/ELUCKTRON/gui-java-sorting-university
 ## Hydrological Cycle Simulation
 - slug: hydrological-cycle
+- coursework: true
 - languages: C#
 - subtitle: OOP and design patterns
 - status: built
@@ -724,6 +738,7 @@ move them out.
 - link: Code on GitHub | https://github.com/ELUCKTRON/cli-csharp-hydrological-university
 ## Walking
 - slug: walking-testing
+- coursework: true
 - languages: Java
 - subtitle: Software testing exercise
 - status: built
@@ -734,6 +749,7 @@ move them out.
 - link: Code on GitHub | https://github.com/ELUCKTRON/cli-java-walking-university
 ## Bag
 - slug: bag-multiset
+- coursework: true
 - languages: C#
 - subtitle: Data structure with tests
 - status: built
@@ -744,6 +760,7 @@ move them out.
 - link: Code on GitHub | https://github.com/ELUCKTRON/cli-csharp-bag-university
 ## Settlement Range
 - slug: settlement-range
+- coursework: true
 - languages: C#
 - subtitle: First programming assignment
 - status: built
@@ -754,6 +771,7 @@ move them out.
 - link: Code on GitHub | https://github.com/ELUCKTRON/cli-settlement-range-cs-university
 ## Webshop in C
 - slug: c-webshop
+- coursework: true
 - languages: C
 - subtitle: Command-line shop
 - status: built
@@ -763,6 +781,7 @@ move them out.
 - link: Code on GitHub | https://github.com/ELUCKTRON/cli-webshop-c-university
 ## Course Query Tool
 - slug: course-query-tool
+- coursework: true
 - languages: Shell
 - subtitle: Unix scripting
 - status: built

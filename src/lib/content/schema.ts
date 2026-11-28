@@ -177,6 +177,8 @@ export const ProjectSchema = z.object({
   subtitle: text.optional(),
   status: StatusSchema,
   featured: z.boolean(),
+  /** A course assignment; left out, it is applied work (thesis, internship, real users). */
+  coursework: z.boolean(),
   period: text.optional(),
   context: text.optional(),
   oneLiner: text,
