@@ -1,8 +1,9 @@
+import { Play } from 'lucide-react'
 import { Link } from 'react-router'
 import AssetImage from '@/components/ui/AssetImage'
 import SectionCard from '@/components/ui/SectionCard'
 import StatusTag from '@/components/ui/StatusTag'
-import { featuredProjects, moreProjects } from '@/data/projectsData'
+import { featuredProjects, hasPage, moreProjects } from '@/data/projectsData'
 import type { PageProps } from '../registry'
 import PageShell from '../PageShell'
 
@@ -57,7 +58,20 @@ export default function ProjectsContent({ page }: PageProps) {
                   key={project.slug}
                   className="grid gap-1.5 py-4 first:pt-0 last:pb-0 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)_auto] sm:gap-6"
                 >
-                  <p className="font-medium">{project.title}</p>
+                  {hasPage(project) ? (
+                    <Link
+                      to={`/projects/${project.slug}`}
+                      className="inline-flex items-center gap-1.5 font-medium underline decoration-highlight/60 underline-offset-4 hover:decoration-highlight"
+                    >
+                      {project.video && (
+                        <Play aria-hidden="true" className="size-3.5 fill-current text-highlight" />
+                      )}
+                      {project.title}
+                      {project.video && <span className="sr-only"> (has a video)</span>}
+                    </Link>
+                  ) : (
+                    <p className="font-medium">{project.title}</p>
+                  )}
                   <p className="text-sm text-pretty text-muted-foreground">{project.oneLiner}</p>
                   <p className="font-mono text-xs text-muted-foreground sm:text-right">
                     {project.stack.join(', ')}

@@ -477,6 +477,7 @@ The canvas and business plan were made with Claude's help.
 
 ## What2Wear
 - slug: what2wear
+- video: projects/what2wear/demo.mp4
 - subtitle: AI outfit recommendation app
 - status: built
 - featured: true
@@ -513,6 +514,7 @@ move them out.
 
 ## ELTE Cybersecurity Lab Portal
 - slug: elte-cybersec-portal
+- video: projects/elte-cybersec-portal/demo.mp4
 - subtitle: Internship project
 - status: built
 - featured: true
@@ -542,6 +544,7 @@ move them out.
 
 ## Arena Battle Sim
 - slug: arena-battle-sim
+- video: projects/arena-battle-sim/demo.mp4
 - image: projects/arena-battle-sim/cover.jpg
 - imageAlt: Arena Battle Sim running in a Swing window
 - subtitle: Java concurrency
@@ -561,6 +564,7 @@ move them out.
 
 ## Process Simulation with IPC
 - slug: process-simulation-ipc
+- video: projects/process-simulation-ipc/demo.mp4
 - image: projects/process-simulation-ipc/cover.jpg
 - imageAlt: Terminal output of the two processes exchanging messages
 - subtitle: C on Linux
@@ -589,6 +593,7 @@ move them out.
 
 ## Learning Management System
 - slug: learning-management-system
+- video: projects/learning-management-system/demo.mp4
 - status: built
 - oneLiner: Teacher and student roles, subjects, tasks, submissions and grading, with auth,
   validation and seeding.
@@ -596,12 +601,14 @@ move them out.
 
 ## Family Budget Tracker
 - slug: family-budget-tracker
+- video: projects/family-budget-tracker/demo.mp4
 - status: built
 - oneLiner: Categorised income and expenses with live summaries and full create and edit flows.
 - stack: React, TypeScript, Laravel REST API
 
 ## Labyrinth
 - slug: labyrinth
+- video: projects/labyrinth/demo.mp4
 - status: built
 - oneLiner: A maze-escape game with a randomly moving hazard, limited visibility, high scores
   over JDBC, Javadoc and unit tests.

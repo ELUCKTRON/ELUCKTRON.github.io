@@ -4,7 +4,11 @@ export const projects = portfolio.projects
 export const featuredProjects = projects.filter((project) => project.featured)
 export const moreProjects = projects.filter((project) => !project.featured)
 
-/** Only featured projects have a detail page. */
+/** Featured projects have a detail page, and so does any project with a video to play. */
+export function hasPage(project: (typeof projects)[number]) {
+  return project.featured || Boolean(project.video)
+}
+
 export function getProject(slug: string) {
-  return featuredProjects.find((project) => project.slug === slug)
+  return projects.find((project) => project.slug === slug && hasPage(project))
 }
