@@ -193,6 +193,8 @@ const SPECS: Record<string, CollectionSpec> = {
       repoNote: { kind: 'text' },
       image: { kind: 'text' },
       imageAlt: { kind: 'text' },
+      video: { kind: 'text' },
+      videoPoster: { kind: 'text' },
       link: { kind: 'link', as: 'links' },
     },
     blocks: {

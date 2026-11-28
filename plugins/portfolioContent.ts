@@ -67,6 +67,17 @@ export function portfolioContent(file = 'content/userdata.md'): Plugin {
         }
       }
 
+      // A published video must exist too: drop missing video files from builds.
+      if (!serving) {
+        for (const project of result.portfolio.projects) {
+          const { video } = project
+          if (video && !video.startsWith('https://') && !existsSync(path.join(assetsDir, video))) {
+            delete project.video
+            this.info(`Video not added yet, page shows the image: public/assets/${video}`)
+          }
+        }
+      }
+
       // A published CV link must never point to a missing file: drop it from builds until the PDF
       // is added. In dev it stays, so the page can show where the button will be.
       const cv = result.portfolio.profile.cv

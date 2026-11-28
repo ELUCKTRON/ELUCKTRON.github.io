@@ -167,6 +167,10 @@ export const HackathonSchema = z.object({
   aiNote: paragraphs,
 })
 
+/** Project video: a .mp4/.webm inside public/assets/, or a YouTube watch or youtu.be link. */
+const VIDEO_FILE = /^(?!\/)(?!.*\.\.)[A-Za-z0-9/_.-]+\.(mp4|webm)$/i
+const YOUTUBE = /^https:\/\/(www\.)?(youtube\.com\/watch\?v=|youtu\.be\/)[A-Za-z0-9_-]{6,}/
+
 export const ProjectSchema = z.object({
   title: text,
   slug,
@@ -180,6 +184,15 @@ export const ProjectSchema = z.object({
   repoNote: text.optional(),
   image: assetPath.optional(),
   imageAlt: text.optional(),
+  /** A video file in public/assets/ (.mp4 or .webm) or a YouTube link. */
+  video: z
+    .string()
+    .refine((value) => VIDEO_FILE.test(value) || YOUTUBE.test(value), {
+      message: 'use a .mp4/.webm path inside public/assets/ or a YouTube link',
+    })
+    .optional(),
+  /** Thumbnail before the video plays; the project image when left out. */
+  videoPoster: assetPath.optional(),
   links: z.array(LinkSchema),
   built: list,
   honestNote: paragraphs,

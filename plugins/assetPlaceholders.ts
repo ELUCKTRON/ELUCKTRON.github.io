@@ -15,6 +15,8 @@ const SIZES = {
   portrait: 'Portrait photo, about 1200 x 1500 px (4:5), .jpg or .webp, under 400 KB.',
   wide: 'Landscape, about 1600 x 1000 px (16:10), .jpg or .webp, under 400 KB.',
   banner: 'Wide banner, about 2000 x 1000 px (2:1), .jpg or .webp, under 500 KB.',
+  video:
+    '.mp4 (H.264), up to 1080p, under 50 MB: GitHub refuses files over 100 MB. Longer videos: use an unlisted YouTube link instead.',
   pdf: 'PDF. Check it has no phone number, date of birth, home address or ID numbers: it is public.',
 }
 
@@ -71,6 +73,26 @@ export function expectedAssets(portfolio: Portfolio): ExpectedAsset[] {
       description: project.imageAlt ?? project.title,
       size: SIZES.banner,
     })
+  }
+  for (const project of portfolio.projects) {
+    if (project.video && !project.video.startsWith('https://')) {
+      assets.push({
+        path: project.video,
+        what: `Video: ${project.title}`,
+        shownOn: 'Top of the project page (plays when the visitor clicks)',
+        description: `A short demo of ${project.title}`,
+        size: SIZES.video,
+      })
+    }
+    if (project.videoPoster) {
+      assets.push({
+        path: project.videoPoster,
+        what: `Video thumbnail: ${project.title}`,
+        shownOn: 'Project page, before the video plays',
+        description: `A frame from the ${project.title} video`,
+        size: SIZES.banner,
+      })
+    }
   }
   for (const course of portfolio.coursework) {
     if (!course.image) continue

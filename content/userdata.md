@@ -469,7 +469,11 @@ The canvas and business plan were made with Claude's help.
 
 # Projects
 
-<!-- featured: true -> large card with a detail page. Others go in "More projects". -->
+<!--
+  featured: true -> large card with a detail page. Others go in "More projects".
+  video: optional, on the detail page: a .mp4/.webm in public/assets/ (under 50 MB) or a
+    YouTube link (loads only when played). videoPoster: optional thumbnail, else the image.
+-->
 
 ## What2Wear
 - slug: what2wear

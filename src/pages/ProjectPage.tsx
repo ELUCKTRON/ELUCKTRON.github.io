@@ -11,6 +11,7 @@ import {
 import AssetImage from '@/components/ui/AssetImage'
 import StatusTag from '@/components/ui/StatusTag'
 import Tag from '@/components/ui/Tag'
+import VideoPlayer from '@/components/ui/VideoPlayer'
 import { getProject } from '@/data/projectsData'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { STATUS_DESCRIPTIONS } from '@/utils/status'
@@ -61,12 +62,22 @@ export default function ProjectPage() {
           </p>
         </header>
 
-        <AssetImage
-          src={project.image}
-          alt={project.imageAlt ?? project.title}
-          aspect="aspect-[2/1]"
-          className="mt-12"
-        />
+        {/* A project with a video shows its thumbnail with a play button; otherwise its image. */}
+        {project.video ? (
+          <VideoPlayer
+            src={project.video}
+            poster={project.videoPoster ?? project.image}
+            title={project.title}
+            className="mt-12"
+          />
+        ) : (
+          <AssetImage
+            src={project.image}
+            alt={project.imageAlt ?? project.title}
+            aspect="aspect-[2/1]"
+            className="mt-12"
+          />
+        )}
 
         <div className="mt-4 grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
           <div>
