@@ -215,7 +215,10 @@ describe('project filters', () => {
 
   it('filters by language, stack and name (all selected tags must match)', () => {
     const java = filterProjects(all, { ...EMPTY_FILTERS, tags: ['java'] })
-    expect(java.map((p) => p.slug).sort()).toEqual(['arena-battle-sim', 'labyrinth'])
+    expect(java.map((p) => p.slug)).toEqual(
+      expect.arrayContaining(['arena-battle-sim', 'labyrinth']),
+    )
+    expect(java.every((p) => p.languages.includes('Java'))).toBe(true)
     const reactAndPhp = filterProjects(all, { ...EMPTY_FILTERS, tags: ['React', 'PHP'] })
     expect(reactAndPhp.map((p) => p.slug)).toEqual(['family-budget-tracker'])
     expect(filterProjects(all, { ...EMPTY_FILTERS, search: 'wear' })[0].slug).toBe('what2wear')

@@ -1,4 +1,4 @@
-import { Play } from 'lucide-react'
+import { ArrowUpRight, Play } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { spineColor } from '@/components/pages/education/bookColors'
@@ -37,9 +37,13 @@ function ProjectIcon({ project }: { project: Project }) {
   )
 }
 
-/** One project in the app-store grid. The whole tile opens the project page when it has one. */
+/**
+ * One project in the app-store grid. The whole tile opens the project page when it has one,
+ * otherwise its code on GitHub when that is public.
+ */
 export default function ProjectTile({ project }: { project: Project }) {
   const page = hasPage(project)
+  const repo = page ? undefined : project.links.find((link) => link.kind === 'external')
   const body = (
     <>
       <ProjectIcon project={project} />
@@ -67,12 +71,16 @@ export default function ProjectTile({ project }: { project: Project }) {
           ))}
         </div>
       </div>
-      {page && (
+      {(page || repo) && (
         <span
           aria-hidden="true"
           className="ml-20 inline-flex shrink-0 items-center gap-1 rounded-full sm:ml-0 sm:self-center bg-highlight/15 px-3.5 py-1.5 text-xs font-semibold text-highlight transition-colors group-hover:bg-highlight group-hover:text-highlight-foreground"
         >
-          {project.video ? (
+          {repo ? (
+            <>
+              Code <ArrowUpRight className="size-3" />
+            </>
+          ) : project.video ? (
             <>
               <Play className="size-3 fill-current" /> Watch
             </>
@@ -87,14 +95,20 @@ export default function ProjectTile({ project }: { project: Project }) {
   const tile =
     'flex flex-wrap items-start gap-4 rounded-2xl border border-border bg-card/70 p-4 transition-[transform,box-shadow,border-color] duration-300 sm:flex-nowrap'
 
+  const active =
+    'group hover:border-highlight/50 hover:shadow-xl hover:shadow-black/30 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-safe:hover:-translate-y-1'
+
+  if (repo) {
+    return (
+      <a href={repo.href} target="_blank" rel="noopener noreferrer" className={cn(tile, active)}>
+        {body}
+        <span className="sr-only"> (code on GitHub, opens in a new tab)</span>
+      </a>
+    )
+  }
+
   return page ? (
-    <Link
-      to={`/projects/${project.slug}`}
-      className={cn(
-        tile,
-        'group hover:border-highlight/50 hover:shadow-xl hover:shadow-black/30 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-safe:hover:-translate-y-1',
-      )}
-    >
+    <Link to={`/projects/${project.slug}`} className={cn(tile, active)}>
       {body}
     </Link>
   ) : (
