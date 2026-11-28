@@ -225,9 +225,8 @@ and the two-stage on-device camera pipeline.
 - date: 2026-10
 - dateLabel: Autumn 2026
 - kind: course
-- project: point-cloud-segmentation
 - image: timeline/3d-computer-vision.jpg
-- imageAlt: Point cloud with fitted planes and a sphere in different colours
+- imageAlt: 3D Computer Vision course at ELTE
 
 ### Description
 Fitting planes and spheres to point clouds with RANSAC, calibrating cameras and working through
@@ -591,16 +590,6 @@ move them out.
 - Startup is synchronised with SIGTERM and pause(), and children are reaped with wait().
 - State is file-based and memory is managed by hand.
 
-## Point cloud segmentation
-- slug: point-cloud-segmentation
-- languages: Python
-- status: built
-- period: 2026
-- oneLiner: Finds one sphere and every plane in a raw point cloud with RANSAC and writes a
-  colour-coded PLY file.
-- stack: Python, NumPy, OpenCV
-- todo: screenshot of the coloured output and repo link; then consider making it featured
-
 ## Learning Management System
 - slug: learning-management-system
 - image: projects/learning-management-system/cover.jpg
@@ -802,19 +791,12 @@ move them out.
 - term: Autumn 2026
 - school: ELTE Faculty of Informatics
 - status: in progress
-- project: point-cloud-segmentation
-- image: coursework/3d-computer-vision.jpg
-- imageAlt: Point cloud segmented into planes and a sphere, each in its own colour
 
 ### Topics
 - Least-squares and RANSAC fitting on point clouds
 - Camera models and calibration
 - Homography and image stitching
 - Stereo and epipolar geometry
-
-### What I built
-- Point cloud segmentation in Python with NumPy and OpenCV: finds one sphere and every plane in
-  a raw point cloud with RANSAC and writes a colour-coded PLY file.
 
 ## Deep Network Development
 - degree: msc-ausir
