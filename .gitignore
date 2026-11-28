@@ -11,9 +11,6 @@ private/
 # reminders for missing asset files (npm run assets)
 public/assets/**/*.tmp
 
-# project videos: too big for GitHub as recorded (5 are over its 100 MB limit).
-# Remove this rule once they are compressed to under ~50 MB each.
-public/assets/projects/*/demo.mp4
 
 # logs
 logs
@@ -27,3 +24,6 @@ npm-debug.log*
 .DS_Store
 *.suo
 *.sw?
+
+# original, uncompressed project videos (kept locally only)
+video-originals/
