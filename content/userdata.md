@@ -55,7 +55,7 @@
 - photoAlt: Portrait of Saeed Khanloo
 - cv: cv/saeed-khanloo-cv.pdf
 - location: Budapest, Hungary
-- headline: Moving into computer vision and edge AI.
+- headline: Moving into applied AI, and toward robots that learn how the world works.
 - summary: Full-stack developer, backend-leaning. MSc student in Autonomous Systems and
   Intelligent Robots (EIT Digital: ELTE Budapest and KTH Stockholm).
 - highlight: 1st place, EIT Food Challenge Labs 2026
@@ -67,11 +67,18 @@
 - link: Email | mailto:saeedkhanloo@yahoo.com
 
 ### About
-I'm moving into computer vision and edge AI, and I'm most interested in where it meets food:
-checking food quality, cutting food waste, robots in agriculture. This term I've been fitting
-planes and spheres to point clouds with RANSAC, calibrating cameras and working through stereo
-geometry. In November I designed an on-device camera pipeline for a fridge, and our team took
-1st place with it at EIT Food Challenge Labs in Budapest.
+I'm moving into applied AI: building AI into applications people use every day, at home, at
+work and on the move. The step after that is embodied AI. I want to build robots that learn a
+model of their surroundings from their own experience, imagine what might happen next and how
+likely it is, and pick the safest response before anything happens. The research field is world
+models and model-based reinforcement learning. I haven't built one yet; it's the direction my
+master's is pointed at.
+
+This term I've been fitting planes and spheres to point clouds with RANSAC, calibrating cameras
+and working through stereo geometry, which is where a robot's 3D picture of the world starts.
+Next semester I take Deep Reinforcement Learning and Intelligent Mobile Robots. In November I
+designed an on-device camera pipeline for a fridge, and our team took 1st place with it at EIT
+Food Challenge Labs in Budapest.
 
 What I already do well is build applications front to back, leaning toward the backend: data
 models, APIs, the parts that have to be correct. I finished my Computer Science BSc at ELTE in
@@ -135,7 +142,7 @@ the fastest way to reach me.
 - layer: hidden
 - detail: This term: fitting planes and spheres to point clouds with RANSAC, calibrating cameras
   and working through stereo geometry.
-- feeds: Computer vision and edge AI
+- feeds: Applied AI and world models
 - link: Education | /education
 
 ## Correct backends
@@ -143,26 +150,26 @@ the fastest way to reach me.
 - layer: hidden
 - detail: What I already do well: applications front to back, leaning toward the backend. Data
   models, APIs, the parts that have to be correct.
-- feeds: Computer vision and edge AI
+- feeds: Applied AI and world models
 - link: Projects | /projects
 
 ## Explaining things clearly
 - short: Explaining
 - layer: hidden
 - detail: Running a café and teaching beginners both taught me to explain things clearly.
-- feeds: Computer vision and edge AI
+- feeds: Applied AI and world models
 
 ## Decisions with a real cost
 - short: Real decisions
 - layer: hidden
 - detail: Both also taught me to make decisions that have a real cost.
-- feeds: Computer vision and edge AI
+- feeds: Applied AI and world models
 
-## Computer vision and edge AI
-- short: CV + edge AI
+## Applied AI and world models
+- short: AI + world models
 - layer: output
-- detail: Where I'm heading, most of all where it meets food: checking food quality, cutting food
-  waste, robots in agriculture.
+- detail: Where I'm heading: AI applications for everyday life first, then robots that learn
+  their own model of the world and plan for what might happen next.
 - link: News | /news
 
 # Timeline
