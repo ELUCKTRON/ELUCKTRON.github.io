@@ -189,6 +189,7 @@ const SPECS: Record<string, CollectionSpec> = {
       period: { kind: 'text' },
       context: { kind: 'text' },
       oneLiner: { kind: 'text' },
+      languages: { kind: 'list' },
       stack: { kind: 'list' },
       repoNote: { kind: 'text' },
       image: { kind: 'text' },

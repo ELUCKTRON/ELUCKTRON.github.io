@@ -470,13 +470,15 @@ The canvas and business plan were made with Claude's help.
 # Projects
 
 <!--
-  featured: true -> large card with a detail page. Others go in "More projects".
+  featured: true -> marked Featured and listed first. languages: what it is written in.
+  languages and stack become the filter tags on the Projects page.
   video: optional, on the detail page: a .mp4/.webm in public/assets/ (under 50 MB) or a
     YouTube link (loads only when played). videoPoster: optional thumbnail, else the image.
 -->
 
 ## What2Wear
 - slug: what2wear
+- languages: TypeScript, Python, SQL
 - video: projects/what2wear/demo.mp4
 - subtitle: AI outfit recommendation app
 - status: built
@@ -514,6 +516,7 @@ move them out.
 
 ## ELTE Cybersecurity Lab Portal
 - slug: elte-cybersec-portal
+- languages: TypeScript
 - video: projects/elte-cybersec-portal/demo.mp4
 - subtitle: Internship project
 - status: built
@@ -544,6 +547,7 @@ move them out.
 
 ## Arena Battle Sim
 - slug: arena-battle-sim
+- languages: Java
 - video: projects/arena-battle-sim/demo.mp4
 - image: projects/arena-battle-sim/cover.jpg
 - imageAlt: Arena Battle Sim running in a Swing window
@@ -564,6 +568,7 @@ move them out.
 
 ## Process Simulation with IPC
 - slug: process-simulation-ipc
+- languages: C
 - video: projects/process-simulation-ipc/demo.mp4
 - image: projects/process-simulation-ipc/cover.jpg
 - imageAlt: Terminal output of the two processes exchanging messages
@@ -584,6 +589,7 @@ move them out.
 
 ## Point cloud segmentation
 - slug: point-cloud-segmentation
+- languages: Python
 - status: built
 - period: 2026
 - oneLiner: Finds one sphere and every plane in a raw point cloud with RANSAC and writes a
@@ -593,6 +599,7 @@ move them out.
 
 ## Learning Management System
 - slug: learning-management-system
+- languages: PHP
 - video: projects/learning-management-system/demo.mp4
 - status: built
 - oneLiner: Teacher and student roles, subjects, tasks, submissions and grading, with auth,
@@ -601,6 +608,7 @@ move them out.
 
 ## Family Budget Tracker
 - slug: family-budget-tracker
+- languages: TypeScript, PHP
 - video: projects/family-budget-tracker/demo.mp4
 - status: built
 - oneLiner: Categorised income and expenses with live summaries and full create and edit flows.
@@ -608,6 +616,7 @@ move them out.
 
 ## Labyrinth
 - slug: labyrinth
+- languages: Java
 - video: projects/labyrinth/demo.mp4
 - status: built
 - oneLiner: A maze-escape game with a randomly moving hazard, limited visibility, high scores

@@ -4,6 +4,7 @@ import { buildPortfolio } from '../src/lib/content/buildPortfolio.ts'
 import { checkText, findCopyViolations } from '../src/lib/content/copyRules.ts'
 import { parseMarkdown, splitList } from '../src/lib/parser/parseMarkdown.ts'
 import { slugify } from '../src/utils/slugify.ts'
+import { EMPTY_FILTERS, filterProjects, tagGroups } from '../src/utils/projectFilters.ts'
 
 const real = readFileSync(new URL('../content/userdata.md', import.meta.url), 'utf8')
 
@@ -199,5 +200,30 @@ describe('copy rules', () => {
 
   it('allows en-dashes and ordinary words', () => {
     expect(checkText('Dec 2025 – Mar 2026, Climate Innovation Community')).toEqual([])
+  })
+})
+
+describe('project filters', () => {
+  const { portfolio } = buildPortfolio(real)
+  const all = portfolio.projects
+
+  it('shows every project with no filters, featured first', () => {
+    const shown = filterProjects(all, EMPTY_FILTERS)
+    expect(shown).toHaveLength(all.length)
+    expect(shown[0].featured).toBe(true)
+  })
+
+  it('filters by language, stack and name (all selected tags must match)', () => {
+    const java = filterProjects(all, { ...EMPTY_FILTERS, tags: ['java'] })
+    expect(java.map((p) => p.slug).sort()).toEqual(['arena-battle-sim', 'labyrinth'])
+    const reactAndPhp = filterProjects(all, { ...EMPTY_FILTERS, tags: ['React', 'PHP'] })
+    expect(reactAndPhp.map((p) => p.slug)).toEqual(['family-budget-tracker'])
+    expect(filterProjects(all, { ...EMPTY_FILTERS, search: 'wear' })[0].slug).toBe('what2wear')
+  })
+
+  it('does not repeat a language in the stack tags', () => {
+    const { languages, stack } = tagGroups(all)
+    const langs = new Set(languages.map((t) => t.tag.toLowerCase()))
+    expect(stack.some((t) => langs.has(t.tag.toLowerCase()))).toBe(false)
   })
 })

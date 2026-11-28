@@ -180,6 +180,8 @@ export const ProjectSchema = z.object({
   period: text.optional(),
   context: text.optional(),
   oneLiner: text,
+  /** Programming languages the project is written in (filter tags on the Projects page). */
+  languages: list,
   stack: list.min(1),
   repoNote: text.optional(),
   image: assetPath.optional(),
