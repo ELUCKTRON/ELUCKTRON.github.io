@@ -20,3 +20,10 @@ for example `- image: timeline/eit-food.jpg` means `public/assets/timeline/eit-f
 - Use `.jpg` or `.webp` for photos, around 1600 px on the long side, under 400 KB.
 - Everything in this folder is public. Do not add documents with personal data: check that the
   CV has no phone number, date of birth, home address or ID numbers before adding it.
+
+## Videos
+
+Project videos go at `projects/<project>/demo.mp4` and are listed with `- video:` in
+`content/userdata.md`. Screen recordings are huge: run `npm run videos` to compress them (needs
+ffmpeg). It keeps the original in `video-originals/` (not published) and makes each file small
+enough for GitHub (it refuses files over 100 MB).
