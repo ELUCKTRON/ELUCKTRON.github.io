@@ -22,6 +22,7 @@ const event = (title: string, date: string, major = false): TimelineEvent => ({
   kind: 'study',
   upcoming: false,
   major,
+  courses: [],
   description: ['Text.'],
 })
 

@@ -7,6 +7,7 @@ import {
   PageSchema,
   ProfileSchema,
   ProjectSchema,
+  ReferenceSchema,
   TimelineEventSchema,
   type Portfolio,
 } from './schema.ts'
@@ -125,7 +126,10 @@ export const SPECS: Record<string, CollectionSpec> = {
       hackathon: { kind: 'text' },
       project: { kind: 'text' },
     },
-    blocks: { Description: { key: 'description', kind: 'prose' } },
+    blocks: {
+      Description: { key: 'description', kind: 'prose' },
+      Courses: { key: 'courses', kind: 'list' },
+    },
     schema: TimelineEventSchema,
   },
   Hackathons: {
@@ -236,6 +240,20 @@ export const SPECS: Record<string, CollectionSpec> = {
       hackathon: { kind: 'text' },
     },
     schema: AwardSchema,
+  },
+  References: {
+    key: 'references',
+    titleAs: 'title',
+    fields: {
+      role: { kind: 'text' },
+      org: { kind: 'text' },
+      context: { kind: 'text' },
+      date: { kind: 'text' },
+      quote: { kind: 'text' },
+      link: { kind: 'link', as: 'links' },
+    },
+    blocks: { Excerpt: { key: 'excerpt', kind: 'prose' } },
+    schema: ReferenceSchema,
   },
 }
 

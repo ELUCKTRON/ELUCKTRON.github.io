@@ -12,6 +12,7 @@ export type {
   Project,
   Page,
   PageKey,
+  Reference,
   Status,
   TimelineEvent,
   TimelineKind,

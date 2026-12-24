@@ -7,6 +7,7 @@ export const PAGE_KEYS = [
   'projects',
   'education',
   'experience',
+  'references',
   'globe',
   'cv',
 ] as const
@@ -128,6 +129,8 @@ export const TimelineEventSchema = z.object({
   hackathon: slug.optional(),
   project: slug.optional(),
   description: paragraphs.min(1),
+  /** What a semester held, listed under the text on the event's page. */
+  courses: list,
 })
 
 /** One step of a pipeline diagram; neighbours with the same stage are drawn together. */
@@ -275,6 +278,20 @@ export const AwardSchema = z.object({
   hackathon: slug.optional(),
 })
 
+/** A recommendation letter in excerpts. The signed file, with contact details, stays private. */
+export const ReferenceSchema = z.object({
+  title: text,
+  role: text,
+  org: text,
+  /** How this person knows me. */
+  context: text,
+  date: text.optional(),
+  /** The sentence that leads the card, word for word. */
+  quote: text,
+  excerpt: paragraphs.min(1),
+  links: z.array(LinkSchema),
+})
+
 export const PortfolioSchema = z.object({
   pages: z.array(PageSchema).min(1),
   profile: ProfileSchema,
@@ -284,6 +301,7 @@ export const PortfolioSchema = z.object({
   projects: z.array(ProjectSchema),
   experience: z.array(ExperienceSchema),
   recognition: z.array(AwardSchema),
+  references: z.array(ReferenceSchema),
 })
 
 export type PageKey = (typeof PAGE_KEYS)[number]
@@ -301,4 +319,5 @@ export type Hackathon = z.infer<typeof HackathonSchema>
 export type Project = z.infer<typeof ProjectSchema>
 export type Experience = z.infer<typeof ExperienceSchema>
 export type Award = z.infer<typeof AwardSchema>
+export type Reference = z.infer<typeof ReferenceSchema>
 export type Portfolio = z.infer<typeof PortfolioSchema>

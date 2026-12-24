@@ -126,13 +126,14 @@ function checkLinks(portfolio: Portfolio, lineOf: LineOf) {
       throw new ContentError(`Link "${label}" points to unknown page "${href}".`, line())
     }
   }
-  const { profile, network, hackathons, projects, experience } = portfolio
+  const { profile, network, hackathons, projects, experience, references } = portfolio
   check([...profile.actions, ...profile.links], () => lineOf('profile'))
   for (const [collection, entries] of Object.entries({
     network,
     hackathons,
     projects,
     experience,
+    references,
   })) {
     for (const { title, links } of entries) check(links, () => lineOf(collection, title))
   }

@@ -1,5 +1,6 @@
 import { useParams } from 'react-router'
 import { BackLink, Paragraphs } from '@/components/detail/DetailParts'
+import EventCourses from '@/components/pages/news/EventCourses'
 import EventMeta from '@/components/pages/news/EventMeta'
 import EventPicture from '@/components/pages/news/EventPicture'
 import EventPosts from '@/components/pages/news/EventPosts'
@@ -57,6 +58,7 @@ export default function EventPage() {
 
           <div className="mx-auto mt-10 max-w-[65ch]">
             <Paragraphs items={event.description} />
+            <EventCourses courses={event.courses} />
             <EventPosts event={event} />
             {links.length > 0 && (
               <div className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3">

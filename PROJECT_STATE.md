@@ -21,6 +21,7 @@ Phase 6: missing images, brief checklist. Every page is built and responsive fro
 - Structure (24 Dec 2026): import layers with a test (`tests/layers.test.ts`), `src/lib/models/`, decision 51.
 - Certificates of both hackathons as web images; private seconds cut from four demo videos (`scripts/video-cuts.json`); pages recover from a failed load (`src/utils/lazyPage.tsx`).
 - Lighter files (24 Dec 2026): WebP covers, smaller demo videos, a share card for links (decision 58).
+- References page, new Home and CV order (decisions 59 to 61).
 
 ## Next
 1. After the Deep Network Development exams (January 2027): update its status in `education.json`, `cvs.json`, About, News and README, then `npm run cv:pdf`.

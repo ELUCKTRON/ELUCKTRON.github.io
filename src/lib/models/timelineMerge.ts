@@ -62,6 +62,7 @@ export function mergeTimeline(events: TimelineEvent[], posts: LinkedInPost[]): M
       upcoming: false,
       major: false,
       description: [post.summary, ...(post.body ?? [])],
+      courses: [],
       posts: [toEventPost(post)],
       fromPost: true,
     })

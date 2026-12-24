@@ -4,7 +4,7 @@
 
   Format
     # Collection        Pages, Profile, Timeline, Hackathons, Projects,
-                        Network, Experience, Recognition
+                        Network, Experience, Recognition, References
     ## Item title       one entry
     - key: value        a field. Some keys take a comma list, some can repeat.
     ### Block          a list ("- " lines) or paragraphs, depending on the block
@@ -19,7 +19,8 @@
 # Pages
 
 <!--
-  The site's pages, in menu order. key: home | news | projects | education | experience | globe | cv.
+  The site's pages, in menu order. key: home | news | projects | education | experience |
+  references | globe | cv.
   nav: false keeps a page out of the menu. intro: the large line at the top of the page.
   hint: the smaller line under it; on Home, the line under "How I got here".
 -->
@@ -45,6 +46,11 @@
 - key: experience
 - intro: Where I have worked, and what I built there.
 - hint: Newest first, drawn like a Git history: each role is a branch. Open or close any of them.
+
+## References
+- key: references
+- intro: In their words, not mine.
+- hint: Short excerpts from recommendation letters by people who taught or supervised me. The signed letters are available on request.
 
 ## Globe
 - key: globe
@@ -318,7 +324,7 @@ the fastest way to reach me.
   - slug: address of the event page; left out, the title in lowercase-with-dashes
   LinkedIn posts join in from content/linkedin.json: a post with "event": "<slug>" adds its link to
   that event, a post without it becomes an event of its own.
-  ### Description is required.
+  ### Description is required. ### Courses: optional list, shown under it on the event's page.
 -->
 
 ## Next semester
@@ -368,28 +374,36 @@ floating space on Danube pontoons in Budapest. I made the canvas and the busines
 Our team took 1st place with FridgeMate, a clip-on camera for any fridge. I designed the device
 and the two-stage on-device camera pipeline.
 
-## Passed the first courses of my master's
+## First semester of my master's, all 5 so far
 - slug: first-masters-courses
 - project: 3d-reconstruction
 - major: true
 - date: 2026-12
 - dateLabel: Autumn semester 2026
-- kind: course
+- kind: study
 - image: timeline/3d-computer-vision.jpg
 - imageAlt: 3D Computer Vision course at ELTE
 
 ### Description
-3D Computer Vision, Introduction to Vehicles and Sensors and Principles of Artificial Intelligence
-are done. Deep Network Development has two exams left, in January 2027.
+Nine courses, from 3D vision and deep networks to sensors, AI and business. 5 out of 5 in everything
+graded so far. The last one, Deep Network Development, has its exams in January 2027.
 
-3D Computer Vision: fitting planes and spheres to point clouds with RANSAC, calibrating cameras and
-working through stereo geometry.
+In 3D Computer Vision I fitted planes and spheres to point clouds with RANSAC, calibrated my phone
+camera and rebuilt real objects from photos.
 
-Deep Network Development: from regression and one neuron, through backpropagation, up to
-Transformers. It is planned for the second year; I took it as an extra course in the first semester.
+Deep Network Development went from regression and one neuron, through backpropagation, up to
+Transformers. It is planned for the second year; I took it as an extra course.
 
-Vehicles and Sensors: what an autonomous system needs, how its sensors work, and the levels and
-rules of self-driving.
+### Courses
+- 3D Computer Vision
+- Deep Network Development
+- Principles of Artificial Intelligence
+- Introduction to Vehicles and Sensors
+- Business Development Lab I
+- I&E Basics
+- Didactics of Informatics
+- Preparation course for master studies
+- Start wAItless: using AI in higher education
 
 ## Demonstrator, Applications of Discrete Models
 - date: 2026-09-15
@@ -1195,3 +1209,78 @@ character in the arena acted on its own.
 ## Certificates
 - kind: footnote
 - summary: Java SE and Java EE, Tehran Institute of Technology, 2018.
+
+# References
+
+<!--
+  Recommendation letters, in excerpts: the References page. The first one is the wide card.
+  - role, org: who wrote it; context: how they know me; date: of the letter, optional
+  - quote: the sentence that leads the card. ### Excerpt: more of the letter.
+  Word for word from the letter; "..." marks a sentence that starts or ends earlier in the original.
+  Never here: grades, email addresses, phone numbers, signatures. The files are in private/recommendations/.
+-->
+
+## Dr. Mohammed B. Alshawki
+- role: Associate Professor
+- org: Department of Computer Algebra, ELTE
+- context: Supervised my internship at the Cybersecurity Lab
+- date: 9 Nov 2026
+- quote: He was able to understand the project requirements quickly during our frequent meetings, suggest good solutions, and deliver high-quality work.
+- link: The portal I built there | /projects/elte-cybersec-portal
+
+### Excerpt
+He did an excellent job in both frontend and backend design and development, showing strong
+technical knowledge, creativity, and attention to detail.
+
+His positive attitude, commitment, and ability to work both independently and with others made him a
+valuable member of our team.
+
+I highly recommend him without hesitation.
+
+## Dr. Győző Horváth
+- role: Associate Professor, Head of Department
+- org: Department of Media and Educational Technology, ELTE
+- context: Taught me Web Programming and Advanced Web Development
+- date: 6 Jan 2026
+- quote: ... in terms of both technical competence and attitude, Saeed belongs to the top group of students I have taught in recent years.
+- link: My BSc thesis, same supervisor | /projects/what2wear
+
+### Excerpt
+He is a reliable and highly independent student with a strong ability to learn new concepts quickly.
+
+He shows clear attention to software design principles, project organization, and code readability.
+
+## Dr. Tibor Nikovits
+- role: Lecturer
+- org: Department of Information Systems, ELTE
+- context: Taught me Databases I
+- date: 7 Dec 2025
+- quote: His work reflects genuine intellectual curiosity and professional maturity.
+
+### Excerpt
+From the very beginning, Saeed was a well-prepared and engaged participant in the practice sessions.
+
+Over the semester, he made visible progress and eventually became very confident in formulating
+complex queries on his own, consistently demonstrating both technical growth and intellectual maturity.
+
+He is also comfortable with more abstract concepts such as relational algebra, functional
+dependencies, and normalization, and he does not shy away from challenging material.
+
+## Dániel Varga
+- role: Assistant Professor
+- org: Department of Information Systems, ELTE
+- context: Taught me Databases 2
+- quote: I hereby recommend him without reservation for any academic or professional opportunity in his field.
+
+### Excerpt
+His analytical skills and consistent commitment to excellence were evident throughout the course.
+
+## Zoltán Filipp
+- role: Teacher of Mathematics
+- org: Department of Numerical Analysis, ELTE
+- context: Taught me Analysis 1 and 2
+- date: 25 Dec 2025
+- quote: ... he always kept asking questions about applications and higher level continuations of our topics.
+
+### Excerpt
+I liked his enthusiastic approach of solving problems and active participation at class work.

@@ -26,7 +26,7 @@ Personal portfolio of Saeed Khanloo, a React app served by GitHub Pages at https
 
 ## Content
 - CVs: all three are data-driven one-page sheets in `content/cvs.json`, which refers to facts in `userdata.md`, `education.json` and `linkedin.json`. `npm run cv:pdf` prints them to `public/assets/cv/`; a test fails when a PDF is out of date, so run it after changing any of those facts or the sheet.
-- `content/` is the single source of site content; components never hold copy. `userdata.md`: pages, profile, news, projects, experience. JSON beside it: `education.json` (shelves, courses, overrides), `courses.json` (copy of `S:/University/courses.json`, refresh with `npm run sync:courses`, never edit), `cvs.json`, `globe.json`, `linkedin.json`.
+- `content/` is the single source of site content; components never hold copy. `userdata.md`: pages, profile, news, projects, experience, references (letter excerpts; the files stay in `private/recommendations/`). JSON beside it: `education.json` (shelves, courses, overrides), `courses.json` (copy of `S:/University/courses.json`, refresh with `npm run sync:courses`, never edit), `cvs.json`, `globe.json`, `linkedin.json`.
 - Raw LinkedIn extract: `private/linkedin-raw.md` (git-ignored). Copy only public, checked items into `linkedin.json`.
 - Source of truth for wording and what may be shown: `private/BRIEF.md` (git-ignored). If it is missing, ask before writing copy.
 - Copy is first person, short, factual. No em-dashes; no banned words (the list lives in `src/lib/content/copyRules.ts` and a test enforces it).
@@ -61,7 +61,7 @@ tests/                    one file per area; layers.test.ts guards the import ru
 src/
   router.tsx              menu pages from `# Pages`, plus the detail pages
   pages/                  one item per address (/projects/:slug, ...): ProjectPage, HackathonPage, EventPage, NotFoundPage
-  components/pages/       the menu pages, one folder each: home news projects education experience globe cv
+  components/pages/       the menu pages, one folder each: home news projects education experience references globe cv
                           registry.ts (page key -> component), PageShell (common frame)
   components/layout/      header, menus, footer, contact links
   components/detail/      blocks of detail pages: certificates/ cloud/ (3D viewer) pipeline/ (diagram)

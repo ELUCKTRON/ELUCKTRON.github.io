@@ -20,7 +20,7 @@ export default function NavItem({ page, current, className, children }: NavItemP
         to={pathOf(page.key)}
         aria-current={current}
         className={cn(
-          'block rounded-full px-3.5 py-2 text-center text-sm font-medium text-foreground/80 transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none',
+          'block rounded-full px-2.5 py-2 text-center text-sm font-medium text-foreground/80 transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none',
           current && 'text-foreground',
           className,
         )}

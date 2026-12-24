@@ -17,7 +17,7 @@ interface NavListProps {
 
 const NavList = memo(function NavList({ active, exact }: NavListProps) {
   return (
-    <nav aria-label="Main" className="relative hidden @min-[60rem]/bar:block">
+    <nav aria-label="Main" className="relative hidden @min-[62rem]/bar:block">
       <SlidingIndicator
         index={navPages.findIndex((page) => page.key === active)}
         count={navPages.length}

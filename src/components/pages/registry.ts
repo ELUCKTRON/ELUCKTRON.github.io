@@ -19,6 +19,7 @@ const registry: Partial<Record<PageKey, ComponentType<PageProps>>> = {
   projects: lazyPage(() => import('./projects/ProjectsContent')),
   education: lazyPage(() => import('./education/EducationContent')),
   experience: lazyPage(() => import('./experience/ExperienceContent')),
+  references: lazyPage(() => import('./references/ReferencesContent')),
   globe: lazyPage(() => import('./globe/GlobeContent')),
   cv: lazyPage(() => import('./cv/CvContent')),
 }

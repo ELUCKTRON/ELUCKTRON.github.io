@@ -13,7 +13,7 @@ export default function MobileMenu() {
   const active = activePage(pathname)
 
   return (
-    <div ref={rootRef} className="@min-[60rem]/bar:hidden">
+    <div ref={rootRef} className="@min-[62rem]/bar:hidden">
       <Button
         ref={triggerRef}
         variant="ghost"

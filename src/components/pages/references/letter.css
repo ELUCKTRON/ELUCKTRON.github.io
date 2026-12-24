@@ -1,0 +1,31 @@
+.letter {
+  --fold: 2.25rem;
+  position: relative;
+  clip-path: polygon(0 0, calc(100% - var(--fold)) 0, 100% var(--fold), 100% 100%, 0 100%);
+}
+
+/* The corner of the sheet, folded over. */
+.letter::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: calc(var(--fold) + 1px);
+  height: calc(var(--fold) + 1px);
+  border-bottom-left-radius: 0.6rem;
+  background: linear-gradient(
+    to top right,
+    color-mix(in oklab, var(--highlight) 75%, transparent),
+    color-mix(in oklab, var(--highlight) 30%, transparent) 50%,
+    transparent 50%
+  );
+}
+
+@media print {
+  .letter {
+    clip-path: none;
+  }
+  .letter::after {
+    display: none;
+  }
+}

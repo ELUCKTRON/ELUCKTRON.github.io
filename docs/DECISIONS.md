@@ -82,3 +82,7 @@ Recorded 27 Nov 2026 at project kickoff.
 | 56 | Courses closest to the job search are starred and stand first; the Sadra cabinet starts closed (`starred`, `closed` in `education.json`) | All shelves open, by semester | The first look must show the courses that matter | - |
 | 57 | News keeps honest date order; weight comes from size (`major` in `# Timeline`) | Moving important events to the top | A timeline that is out of order cannot be trusted | - |
 | 58 | Covers and drawings as WebP up to 1600 px, demo videos up to 1600 px wide at CRF 29; the share card is a photo of the hero (`profile/share.jpg`) | Full-size JPEG and 1920 px video | Half the bytes with no visible difference; Projects took 5 s on a slow phone | - |
+| 59 | References page: excerpts from recommendation letters in cards, signed letters on request | Publishing the PDFs with the signature hidden | The files hold signatures, phone numbers, emails and a student code; quotes say the same without them | - |
+| 60 | Home order: hero, How I got here, What I work with, About me, then the work and the awards | Selected work right after the hero | Owner's choice: the person first, then the proof | 24 Dec 2026 |
+| 61 | CV order: Deep learning (the default), SaaS / Full-stack, General | General first | Owner's direction is applied AI | - |
+| 62 | Icon: a camera lens whose iris is a neural network; browser tabs get a simpler drawing with the same gold core and three nodes | One drawing for all sizes | The lens turns to mush at 16 px. Source of the large one: `scripts/icons/lens.svg` | - |
