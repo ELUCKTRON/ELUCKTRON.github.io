@@ -42,14 +42,14 @@ Recorded 27 Nov 2026 at project kickoff.
 | 26 | Removed Hackathons, Skills and Contact sections; Recognition moved to About | Keeping them | Hackathons live in News; contact is on Home and in the footer | - |
 | 27 | News genes: hover/focus preview card beside the gene, click opens the event (hackathon page or event page) | Details panel under the helix | Owner's request; keeps the helix the focus | - |
 | 28 | Education as a circuit-board tree; # Coursework entries point to their degree by slug | Separate Coursework section; a second genome | Owner wanted all studies in one vertical tree, distinct from the genome | - |
-| 29 | CV download under the photo, hidden by the build until the PDF exists | Always-on link | A broken download link looks careless | CV contents change: re-check for personal data |
+| 29 | CV download, hidden by the build until the PDF exists (since row 47 on the CV page) | Always-on link | A broken download link looks careless | CV contents change: re-check for personal data |
 
 ## Second redesign (27 Nov 2026)
 
 | # | Decision | Rejected | Why | Revisit when |
 |---|---|---|---|---|
 | 30 | Menu: News, Projects, Education, Experience; About page removed, its content on Home | About as a page | Owner: everything about me belongs on the landing page | - |
-| 31 | Home: "How I got here" as an interactive neural network (`# Network`), wording only from the brief | Plain about text only | Owner asked for a neural-network design; it matches the CV/DL direction | - |
+| 31 | Home: "How I got here" as an interactive neural network (`# Network`); redrawn in 54 | Plain about text only | Owner asked for a neural-network design; it matches the CV/DL direction | - |
 | 32 | News genome vertical on desktop too, events alternating sides | Horizontal scrolling helix | Owner's request; no sideways scrolling | - |
 | 33 | Experience as a git graph (roles = branches, start/end in data) | Metro map, Gantt lanes | Owner's pick; shows overlapping roles and fits a developer | - |
 | 34 | Education as bookshelves (degree = shelf, course = book) | Circuit-board tree, neural network, constellation | Owner's pick; different from the genome and the git graph | - |
@@ -59,3 +59,25 @@ Recorded 27 Nov 2026 at project kickoff.
 | 38 | Courses newest first in userdata.md; books shown in file order | Reversing in code | Owner adds new courses at the top | - |
 | 39 | Opening a book: Motion shared-layout flight + CSS 3D cover turn, dialog semantics | Inline panel under the shelf | Owner found the box opening abrupt | - |
 | 40 | Pages other than Home lazy-loaded | One bundle | Motion is only needed on Education; home loads 54 KB less | - |
+
+## Glass redesign (24 Dec 2026)
+
+| # | Decision | Rejected | Why | Revisit when |
+|---|---|---|---|---|
+| 41 | One idea for the look: the site is what a robot sees. Depth colours, gold detection frames, glass panels (docs/DESIGN.md) | Generic glassmorphism | Owner wanted something special that says autonomous systems at first sight | - |
+| 42 | Hubot Sans headings, Mona Sans body, Martian Mono data; the zero and the capital I come from Mona Sans | Source Serif 4 and Geist (decision 17) | Owner asked for different fonts; Hubot's only zero is slashed and its I has serifs | - |
+| 43 | Hero: simulated LiDAR scan with real RANSAC in raw WebGL, loaded after first paint | Hero video | It shows the coursework itself and costs 10 KB instead of megabytes | - |
+| 44 | Data in JSON sources next to userdata.md, each with a Zod schema and copy rules | Everything in one Markdown file | courses.json is generated elsewhere and must stay replaceable (`npm run sync:courses`) | - |
+| 45 | Globe written on three.js directly | three-globe | 146 KB instead of 525 KB gzip, and full control of the look | - |
+| 46 | Globe has two modes; connections are numbers only; a country may carry a short story card | Three modes; names | Owner's choice; other people's names are private | - |
+| 47 | All three CV versions are pages built from `content/cvs.json`, printed to one A4 PDF each by `npm run cv:pdf` | PDFs made by hand | One set of facts, one look, and a test catches an outdated PDF | - |
+| 48 | LinkedIn content copied by hand into linkedin.json; the raw extract stays in private/ | Live embed or scraping | No third-party requests, no tracking | New posts |
+| 49 | 3D reconstructions shown as point clouds from my own assignment output; photos without EXIF | Course datasets | Only my own work may be published; phone photos hold GPS positions | - |
+| 50 | Hackathon certificates shown as web images with other people's signatures blurred; the PDFs stay in private/ | The PDF files as downloads | They prove the results, and signatures do not belong on a public site | - |
+| 51 | Code in layers with one import direction (list in CLAUDE.md), guarded by `tests/layers.test.ts`; logic that joins content lives in `src/lib/models/` | Data accessors importing page folders; a lint plugin for boundaries | Every file has one obvious place, and a test needs no new dependency | - |
+| 52 | CV sheets in one column, months in every job date, plain section names | The two-column sheet | Applicant tracking systems read straight across the page and mixed the columns | - |
+| 53 | The globe spins like a real one: flicks add speed, air drag and bearing friction slow it down, a press catches it. The wheel zooms only when the scroll began on the globe and there is zoom left | Ctrl + scroll to zoom; a wheel that always zooms | Fun to play with, and nobody gets stuck while scrolling down the page | - |
+| 54 | "How I got here" in four steps: where I started, what I learned, what a robot needs, one robot whose parts are those needs | Three columns ending in one vague node; a drone or a rover as the end | Every line can be explained, and each need has its own part on the robot | - |
+| 55 | Projects lists the featured ones and those with a video; the small exercises wait behind "Show more". Search and filters cover all | All twenty in one grid | The exercises diluted the good work for hiring managers | - |
+| 56 | Courses closest to the job search are starred and stand first; the Sadra cabinet starts closed (`starred`, `closed` in `education.json`) | All shelves open, by semester | The first look must show the courses that matter | - |
+| 57 | News keeps honest date order; weight comes from size (`major` in `# Timeline`) | Moving important events to the top | A timeline that is out of order cannot be trusted | - |

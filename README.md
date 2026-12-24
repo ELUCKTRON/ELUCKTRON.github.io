@@ -4,7 +4,7 @@
 
 # 🚀 Saeed Khanloo
 
-**Full-stack developer, backend-leaning. Moving into applied AI, and toward robots that learn how the world works.**
+**Full-stack developer, backend-leaning. Moving into applied AI, and toward robots that still work when the demo is over.**
 
 MSc student in Autonomous Systems and Intelligent Robots · EIT Digital (ELTE Budapest, then KTH Stockholm)
 
@@ -25,8 +25,9 @@ MSc student in Autonomous Systems and Intelligent Robots · EIT Digital (ELTE Bu
 
 ## 👨‍💻 **About Me**
 
-I'm moving into applied AI: building AI into applications people use every day, at home, at work
-and on the move. The step after that is embodied AI. I want to build robots that learn a model of
+It started with sensors: in Iran I automated my own home for security, energy use and
+comfort. Now I'm moving into applied AI, for applications people use every day. The step after
+that is embodied AI, systems that work in the real world and not only in a demo. I want to build robots that learn a model of
 their surroundings from their own experience, imagine what might happen next and how likely it
 is, and pick the safest response before anything happens. The research field is world models and
 model-based reinforcement learning. I haven't built one yet; it's the direction my master's is
@@ -47,17 +48,15 @@ clearly and to make decisions that have a real cost.
 | 🎓 **Studying** | MSc Autonomous Systems and Intelligent Robots, EIT Digital (full scholarship) |
 | 🎓 **Before** | BSc Computer Science, ELTE, 4.73/5.00, thesis graded 5/5 |
 | 🔭 **Heading toward** | Applied AI, then world models and planning under uncertainty |
-| 💼 **Open to** | Part-time R&D, applied AI and computer vision work in Budapest (up to 30 h/week) |
+| 💼 **Open to** | Part-time R&D, applied AI and computer vision work in Budapest and Stockholm (up to 30 h/week) |
 
 ---
 
 ## 🔭 **What I'm Doing Now**
 
-- 🧠 **Semester 1 of the AUSIR master's:** 3D Computer Vision, Principles of Artificial
-  Intelligence, Deep Network Development, Introduction to Vehicles and Sensors.
+- 🧠 **Semester 1 of the AUSIR master's:** 3D Computer Vision, Introduction to Vehicles and
+  Sensors and Principles of AI are finished. Deep Network Development has two exams left, in January.
 - 🛠️ **Planning the first FridgeMate prototype** after the EIT Food win. Nothing physical exists yet.
-- 💻 **Part-time developer** at the ELTE Cybersecurity Lab.
-- 🧑‍🏫 **Demonstrator** for Applications of Discrete Models at ELTE.
 - ⏭️ **Spring 2027:** Deep Reinforcement Learning, Intelligent Mobile Robots, Image and Video Processing.
 
 ---
@@ -76,7 +75,7 @@ clearly and to make decisions that have a real cost.
 | Project | What it is | Built with |
 |---|---|---|
 | **What2Wear** | My BSc thesis (5/5). Suggests outfits from your own wardrobe based on the weather and the day. The model proposes, the code validates. | React, TypeScript, FastAPI, PostgreSQL, Docker |
-| **[ELTE Cybersecurity Lab Portal](https://elte-cybersec.github.io)** | The lab's public website, built so a visitor can learn from it. | React, TypeScript |
+| **[ELTE Cybersecurity Lab Portal](https://github.com/elte-cybersec)** | The lab's public website, built so a visitor can learn from it. | React, TypeScript |
 | **[Arena Battle Sim](https://github.com/ELUCKTRON/gui-arena-simulator-univerity)** | A real-time arena simulation where every character runs on its own schedule. | Java, Swing |
 | **[Process Simulation with IPC](https://github.com/ELUCKTRON/cli-c-bunny-king-election-university)** | Two processes coordinating over pipes and signals on Linux. | C, POSIX |
 
@@ -86,11 +85,12 @@ More on the [Projects page](https://elucktron.github.io/#/projects).
 
 ## 🏗️ **About This Site**
 
-The portfolio is a small React app that reads all of its content from one Markdown file. Adding a
-project, a course or a News entry means editing `content/userdata.md` and nothing else.
+The portfolio is a small React app that reads everything it shows from the `content/` folder. Pages,
+projects and News live in `userdata.md`; the courses, CVs, globe and LinkedIn posts are JSON files
+beside it. Adding something means editing content and nothing else.
 
 ```
-content/userdata.md ──▶ Vite plugin (parse) ──▶ Zod (validate) ──▶ typed data ──▶ React pages
+content/ (Markdown, JSON) ──▶ Vite plugin (parse) ──▶ Zod (validate) ──▶ typed data ──▶ React pages
 ```
 
 - **One source of content.** Components never hold copy. A mistake in the file stops the build
@@ -98,7 +98,8 @@ content/userdata.md ──▶ Vite plugin (parse) ──▶ Zod (validate) ─�
 - **Copy rules as tests.** A test checks every string on the site for em-dashes and a list of
   banned words, and makes sure draft entries never render.
 - **Pages:** Home (with a small "how I got here" neural network), News as a vertical genome,
-  Projects, Education as bookshelves, Experience as a git graph, plus detail pages.
+  Projects, Education as bookshelves, Experience as a git graph, a Globe to spin, and the CV in
+  three versions with one-page PDFs, plus detail pages.
 - **Dark by default**, light on the toggle, no flash on load.
 - **No analytics, no tracking, no backend.**
 
@@ -135,15 +136,16 @@ only if all three pass.
 ## 📂 **Project Structure**
 
 ```
-content/userdata.md     all site content
-public/assets/          images, CV, videos
+content/                all site content: userdata.md and JSON files
+public/assets/          images, CV PDFs, videos
+plugins/                Vite plugins that serve content/ to the app
+scripts/                CV printing, course sync, media tools
 src/
-  lib/parser/           Markdown to raw objects, Vite plugin
-  lib/content/          Zod schemas, copy rules
+  lib/                  parser, Zod schemas, copy rules, content logic, WebGL engines
   data/                 typed accessors over the parsed content
-  components/           layout, pages, detail blocks, ui (shadcn)
+  components/           ui, layout, detail blocks, one folder per menu page
   pages/                routes for projects, hackathons and News events
-tests/                  parser, schemas, copy rules
+tests/                  parser, schemas, copy rules, layout logic, import layers
 ```
 
 ---
@@ -152,7 +154,7 @@ tests/                  parser, schemas, copy rules
 
 ### 🤝 **Let's Connect**
 
-**Looking for part-time R&D, applied AI or computer vision help in Budapest?**
+**Looking for part-time R&D, applied AI or computer vision help in Budapest or Stockholm?**
 [Email me](mailto:saeedkhanloo@yahoo.com) · [LinkedIn](https://www.linkedin.com/in/saeedkhanloo) · [elucktron.github.io](https://elucktron.github.io)
 
 <sub>© 2026 Saeed Khanloo. Content and photos are mine; please ask before reusing them.</sub>
