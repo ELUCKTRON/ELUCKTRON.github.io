@@ -961,7 +961,7 @@
         "details": "Newton-Cotes and composite rules"
       }
     ],
-    "url": ""
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Numerical-Methods"
   },
   {
     "name": "Operating Systems",
@@ -1001,7 +1001,7 @@
         "details": "pipes, message queues, shared memory, semaphores and sockets"
       }
     ],
-    "url": ""
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Operating-Systems"
   },
   {
     "name": "Programming Theory",
@@ -1037,7 +1037,7 @@
         "details": "rules, invariant and termination"
       }
     ],
-    "url": ""
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Programming-Theory"
   },
   {
     "name": "Software Technology",
@@ -1073,7 +1073,7 @@
         "details": "Swing without freezing and multiplayer games"
       }
     ],
-    "url": ""
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Software-Technology"
   },
   {
     "name": "Advanced Java",
@@ -1117,7 +1117,7 @@
         "details": "a window that animates the Game of Life"
       }
     ],
-    "url": ""
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Advanced-Java"
   },
   {
     "name": "Applied Data Science",
@@ -1157,7 +1157,7 @@
         "details": "write programs inside an SAP system"
       }
     ],
-    "url": ""
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Applied-Data-Science"
   },
   {
     "name": "Artificial Intelligence",
@@ -1197,7 +1197,7 @@
         "details": "k-means, topic models, PCA and autoencoders"
       }
     ],
-    "url": ""
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Artificial-Intelligence"
   },
   {
     "name": "Concurrent Programming",
@@ -1245,7 +1245,7 @@
         "details": "pipes and sockets between threads and programs"
       }
     ],
-    "url": ""
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Concurrent-Programming"
   },
   {
     "name": "Database Systems 2",
@@ -1285,7 +1285,7 @@
         "details": "serializability, two-phase locking and isolation levels"
       }
     ],
-    "url": ""
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Database-Systems-2"
   },
   {
     "name": "Fundamentals of Theory of Computation 2",
@@ -1321,7 +1321,7 @@
         "details": "count memory instead of time"
       }
     ],
-    "url": ""
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Fundamentals-of-Theory-of-Computation-2"
   },
   {
     "name": "Probability and Statistics",
@@ -1361,7 +1361,7 @@
         "details": "a line through the data"
       }
     ],
-    "url": ""
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Probability-and-Statistics"
   },
   {
     "name": "Telecommunication Networks",
@@ -1401,7 +1401,7 @@
         "details": "TCP, UDP, select, multicast and proxies in Python"
       }
     ],
-    "url": ""
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Telecommunication-Networks"
   },
   {
     "name": "Cryptography",
@@ -1437,6 +1437,6 @@
         "details": "public keys, encryption and signatures"
       }
     ],
-    "url": ""
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Cryptography"
   }
 ]
