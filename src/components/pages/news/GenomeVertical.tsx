@@ -1,184 +1,110 @@
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
-import { useNavigate } from 'react-router'
-import { cn } from '@/lib/utils'
+import { useCallback, useEffect, useMemo, useRef, type KeyboardEvent } from 'react'
 import type { TimelineEntry } from '@/data/timelineData'
-import EventHoverCard from './EventHoverCard'
-import HelixCanvas from './HelixCanvas'
-import KindMarker from './KindMarker'
+import EventPreview, { type PreviewHandle } from './EventPreview'
+import GeneRow, { type Focus } from './GeneRow'
+import { compactEvents, layoutGenome, type Age } from './genomeLayout'
+import HelixCanvas, { type HelixHandle } from './HelixCanvas'
+import { useRowHeights } from './useRowHeights'
+import YearChip from './YearChip'
 
-const ROW = 112
-const PADDING = 56
-const THICKNESS = 150
-/** Half the marker hit area: the marker centre sits exactly on the helix axis. */
-const HALF_MARKER = 22
-
-const positionOf = (index: number) => PADDING + index * ROW
-
-interface Preview {
-  index: number
-  anchor: DOMRect
-}
+const THICKNESS = 160
+/** Height of a row before it is measured: on the high side, so a restored scroll position fits. */
+const GUESS = 160
 
 /**
- * Desktop: a vertical helix down the middle, newest at the top, events alternating left and right.
- * Hover or focus a gene to preview it, click (or Enter) to open it; Up and Down move through time.
+ * Tablet and desktop: a vertical helix on the page's centre axis, newest at the top, events alternating
+ * between its sides. Hover or focus an event to preview it; Up and Down move through time.
  */
-export default function GenomeVertical({ events }: { events: TimelineEntry[] }) {
-  const navigate = useNavigate()
-  const [preview, setPreview] = useState<Preview>()
-  const [focused, setFocused] = useState(0)
-  const buttonRefs = useRef<(HTMLButtonElement | null)[]>([])
-
-  const length = PADDING * 2 + (events.length - 1) * ROW
-
+export default function GenomeVertical({ events }: { events: (TimelineEntry & Age)[] }) {
+  const helixRef = useRef<HelixHandle>(null)
+  const previewRef = useRef<PreviewHandle>(null)
+  const listRef = useRef<HTMLOListElement>(null)
+  const heights = useRowHeights(listRef, events)
+  const { genes, years, length } = useMemo(
+    () => layoutGenome(events, (event) => heights?.[event.slug] ?? GUESS),
+    [events, heights],
+  )
+  const compact = useMemo(() => compactEvents(events), [events])
   const helixEvents = useMemo(
     () =>
-      events.map((event, index) => ({
-        pos: positionOf(index),
+      genes.map(({ event, pos }) => ({
+        id: event.slug,
+        pos,
+        depth: event.depth,
         kind: event.kind,
         upcoming: event.upcoming,
-        active: index === preview?.index,
+        major: event.major,
       })),
-    [events, preview?.index],
+    [genes],
   )
 
-  const markerOf = (index: number) => buttonRefs.current[index]?.querySelector('[data-marker]')
-  const show = (index: number) => {
-    const marker = markerOf(index)
-    if (marker) setPreview({ index, anchor: marker.getBoundingClientRect() })
-  }
-  const hide = () => setPreview(undefined)
+  const enter = useCallback((focus: Focus) => {
+    helixRef.current?.setActive(focus.event.slug)
+    previewRef.current?.show(focus)
+  }, [])
+  const leave = useCallback(() => {
+    helixRef.current?.setActive()
+    previewRef.current?.hide()
+  }, [])
 
-  // The card floats in the window: keep it on its gene while the page scrolls.
-  const previewIndex = preview?.index
-  useEffect(() => {
-    if (previewIndex === undefined) return
-    let frame = 0
-    const follow = () => {
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => {
-        const marker = buttonRefs.current[previewIndex]?.querySelector('[data-marker]')
-        if (marker) setPreview({ index: previewIndex, anchor: marker.getBoundingClientRect() })
-      })
+  // A new filter moves the rows: no preview may stay behind.
+  useEffect(leave, [events, leave])
+
+  const onKeyDown = (event: KeyboardEvent<HTMLOListElement>) => {
+    if (event.key === 'Escape') {
+      leave()
+      return
     }
-    window.addEventListener('scroll', follow, { passive: true })
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', follow)
-    }
-  }, [previewIndex])
-
-  const moveFocus = (index: number) => {
-    const next = Math.max(0, Math.min(events.length - 1, index))
-    setFocused(next)
-    const button = buttonRefs.current[next]
-    button?.focus({ preventScroll: true })
-    button?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
-    show(next)
-  }
-
-  const onKeyDown = (event: KeyboardEvent) => {
-    const keys: Record<string, number> = {
-      ArrowDown: focused + 1,
-      ArrowUp: focused - 1,
+    const links = [...event.currentTarget.querySelectorAll<HTMLElement>('[data-gene]')]
+    const current = links.findIndex((link) => link === event.target)
+    if (current === -1) return
+    const targets: Record<string, number> = {
+      ArrowDown: current + 1,
+      ArrowUp: current - 1,
       Home: 0,
-      End: events.length - 1,
+      End: links.length - 1,
     }
-    if (event.key in keys) {
-      event.preventDefault()
-      moveFocus(keys[event.key])
-    } else if (event.key === 'Escape') {
-      hide()
-    }
+    if (!(event.key in targets)) return
+    event.preventDefault()
+    const next = links[targets[event.key]]
+    next?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+    next?.focus({ preventScroll: true })
   }
 
   return (
-    <div>
-      <p className="mb-10 text-center font-mono text-xs text-muted-foreground">
-        Newest at the top. Hover a gene to preview it, click to open it. Up and Down keys move
-        through time.
-      </p>
-      <div className="relative" style={{ height: length }}>
-        <HelixCanvas
-          orientation="vertical"
-          length={length}
-          thickness={THICKNESS}
-          events={helixEvents}
-          className="absolute top-0 left-1/2 -translate-x-1/2"
-        />
-        <ol aria-label="Events, newest first" onKeyDown={onKeyDown}>
-          {events.map((event, index) => {
-            const onLeft = index % 2 === 1
-            const active = index === preview?.index
-            return (
-              <li
-                key={event.slug}
-                className="absolute inset-x-0"
-                style={{ top: positionOf(index) - ROW / 2, height: ROW }}
-              >
-                <button
-                  ref={(element) => {
-                    buttonRefs.current[index] = element
-                  }}
-                  type="button"
-                  tabIndex={index === focused ? 0 : -1}
-                  onPointerEnter={() => show(index)}
-                  onPointerLeave={hide}
-                  onFocus={() => {
-                    setFocused(index)
-                    show(index)
-                  }}
-                  onBlur={hide}
-                  onClick={() => navigate(event.href)}
-                  className={cn(
-                    'group absolute top-0 flex h-full max-w-[calc(50%+22px)] cursor-pointer items-center gap-4 focus-visible:outline-none',
-                    onLeft ? 'flex-row-reverse text-right' : 'text-left',
-                  )}
-                  style={
-                    onLeft
-                      ? { right: `calc(50% - ${HALF_MARKER}px)` }
-                      : { left: `calc(50% - ${HALF_MARKER}px)` }
-                  }
-                >
-                  <span
-                    data-marker
-                    className={cn(
-                      'grid size-11 shrink-0 place-items-center rounded-full transition-[transform,background-color] duration-200 group-focus-visible:ring-3 group-focus-visible:ring-ring/60',
-                      active ? 'scale-125 bg-background/90' : 'bg-background/70',
-                    )}
-                  >
-                    <KindMarker kind={event.kind} hollow={event.upcoming} />
-                  </span>
-                  <span className="min-w-0 rounded-sm px-1">
-                    <span className="block font-mono text-xs text-muted-foreground">
-                      {event.upcoming ? `Upcoming, ${event.label}` : event.label}
-                    </span>
-                    <span
-                      className={cn(
-                        'mt-1 block max-w-xs font-heading text-lg leading-snug underline-offset-4 transition-colors',
-                        active
-                          ? 'text-foreground underline decoration-primary/60'
-                          : 'text-foreground/85',
-                      )}
-                    >
-                      {event.title}
-                    </span>
-                    <span className="sr-only">. {event.description[0]}</span>
-                  </span>
-                </button>
-              </li>
-            )
-          })}
-        </ol>
-      </div>
-
-      {preview && (
-        <EventHoverCard
-          event={events[preview.index]}
-          anchor={preview.anchor}
-          prefer={preview.index % 2 === 1 ? 'right' : 'left'}
-        />
-      )}
+    <div className="relative" style={{ height: length }}>
+      <HelixCanvas
+        ref={helixRef}
+        // Nothing to draw before the rows have their real places.
+        length={heights ? length : 0}
+        thickness={THICKNESS}
+        events={helixEvents}
+        className="absolute top-0 left-1/2 -translate-x-1/2"
+      />
+      {years.map(({ year, pos }) => (
+        <YearChip key={year} year={year} className="absolute left-1/2 -translate-1/2" top={pos} />
+      ))}
+      <ol
+        ref={listRef}
+        aria-label="Events, newest first"
+        onKeyDown={onKeyDown}
+        className="group/list"
+      >
+        {/* The side is part of the key: a row that changes side fades in instead of jumping over. */}
+        {genes.map(({ event, pos, height, side }) => (
+          <GeneRow
+            key={`${event.slug}-${side}`}
+            event={event}
+            pos={pos}
+            height={height}
+            side={side}
+            compact={compact.has(event.slug)}
+            onEnter={enter}
+            onLeave={leave}
+          />
+        ))}
+      </ol>
+      <EventPreview ref={previewRef} />
     </div>
   )
 }

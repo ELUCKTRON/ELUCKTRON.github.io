@@ -1,45 +1,45 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router'
-import AssetImage from '@/components/ui/AssetImage'
 import type { TimelineEntry } from '@/data/timelineData'
+import GenomeListItem from './GenomeListItem'
+import { compactEvents, yearStarts, type Age } from './genomeLayout'
 import HelixCanvas from './HelixCanvas'
-import KindMarker from './KindMarker'
 
-const COLUMN = 84
+const COLUMN = 72
 
-/** Phones: a vertical helix down the left edge, each event beside it. Tap an event to open it. */
-export default function GenomeList({ events }: { events: TimelineEntry[] }) {
+/** Phones: the helix runs down the left edge with each event beside it. Tap an event to open it. */
+export default function GenomeList({ events }: { events: (TimelineEntry & Age)[] }) {
   const listRef = useRef<HTMLOListElement>(null)
-  const markerRefs = useRef<(HTMLSpanElement | null)[]>([])
   const [layout, setLayout] = useState({ length: 0, positions: [] as number[] })
+  const starts = useMemo(() => yearStarts(events), [events])
+  const compact = useMemo(() => compactEvents(events), [events])
 
-  // The helix follows the list: measure where each marker sits whenever the list changes size.
+  // The helix follows the text: measure the markers whenever the list or its size changes.
   useLayoutEffect(() => {
     const list = listRef.current
     if (!list) return
     const measure = () => {
-      const top = list.getBoundingClientRect().top
-      setLayout({
-        length: list.offsetHeight,
-        positions: markerRefs.current.map((marker) => {
-          const box = marker?.getBoundingClientRect()
-          return box ? box.top - top + box.height / 2 : 0
-        }),
+      const { top, height } = list.getBoundingClientRect()
+      const positions = Array.from(list.querySelectorAll('[data-marker]'), (marker) => {
+        const box = marker.getBoundingClientRect()
+        return box.top - top + box.height / 2
       })
+      setLayout({ length: Math.round(height), positions })
     }
     measure()
     const observer = new ResizeObserver(measure)
     observer.observe(list)
     return () => observer.disconnect()
-  }, [])
+  }, [events])
 
   const helixEvents = useMemo(
     () =>
       events.map((event, index) => ({
+        id: event.slug,
         pos: layout.positions[index] ?? 0,
+        depth: event.depth,
         kind: event.kind,
         upcoming: event.upcoming,
-        active: false,
+        major: event.major,
       })),
     [events, layout.positions],
   )
@@ -47,52 +47,19 @@ export default function GenomeList({ events }: { events: TimelineEntry[] }) {
   return (
     <div className="relative">
       <HelixCanvas
-        orientation="vertical"
         length={layout.length}
         thickness={COLUMN}
         events={helixEvents}
         className="absolute top-0 left-0"
       />
       <ol ref={listRef} aria-label="Events, newest first" className="relative">
-        {events.map((event, index) => (
-          <li
+        {events.map((event) => (
+          <GenomeListItem
             key={event.slug}
-            className="grid gap-x-3 py-3"
-            style={{ gridTemplateColumns: `${COLUMN}px minmax(0, 1fr)` }}
-          >
-            <span className="flex justify-center pt-3">
-              <span
-                ref={(element) => {
-                  markerRefs.current[index] = element
-                }}
-                className="grid size-8 place-items-center rounded-full bg-background/85"
-              >
-                <KindMarker kind={event.kind} hollow={event.upcoming} />
-              </span>
-            </span>
-            <Link
-              to={event.href}
-              className="flex min-w-0 gap-3 rounded-md p-2 transition-colors hover:bg-card focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:bg-card"
-            >
-              <span className="min-w-0 flex-1">
-                <span className="block font-mono text-xs text-muted-foreground">
-                  {event.upcoming ? `Upcoming, ${event.label}` : event.label}
-                </span>
-                <span className="mt-1 block font-heading text-lg leading-snug">{event.title}</span>
-                <span className="mt-1 line-clamp-2 block text-sm text-muted-foreground">
-                  {event.description[0]}
-                </span>
-              </span>
-              {event.image && (
-                <AssetImage
-                  src={event.image}
-                  alt=""
-                  aspect="aspect-square"
-                  className="w-16 shrink-0"
-                />
-              )}
-            </Link>
-          </li>
+            event={event}
+            compact={compact.has(event.slug)}
+            year={starts.get(event.slug)}
+          />
         ))}
       </ol>
     </div>
