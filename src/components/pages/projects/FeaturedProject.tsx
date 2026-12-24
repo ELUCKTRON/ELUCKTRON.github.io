@@ -15,6 +15,8 @@ interface FeaturedProjectProps {
   size: 'wide' | 'half'
   /** Wide cards only: image on the right. */
   mirrored?: boolean
+  /** The first card, on screen from the start. */
+  first?: boolean
 }
 
 function callToAction(project: Project) {
@@ -23,7 +25,7 @@ function callToAction(project: Project) {
 }
 
 /** A large card: the real cover, what it is, and the way in. */
-function FeaturedProject({ project, size, mirrored = false }: FeaturedProjectProps) {
+function FeaturedProject({ project, size, mirrored = false, first = false }: FeaturedProjectProps) {
   const wide = size === 'wide'
   return (
     <li
@@ -43,6 +45,7 @@ function FeaturedProject({ project, size, mirrored = false }: FeaturedProjectPro
             src={project.image}
             alt=""
             ratio={project.imageRatio}
+            priority={first}
             className="rounded-none border-0"
             fallback={
               <ScanCover

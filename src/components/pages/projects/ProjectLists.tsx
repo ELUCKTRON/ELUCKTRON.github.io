@@ -57,6 +57,7 @@ function ProjectLists({ projects, foldable }: ProjectListsProps) {
               project={project}
               size={project.coursework && !project.clouds.length ? 'half' : 'wide'}
               mirrored={index % 2 === 1}
+              first={index === 0}
             />
           ))}
         </ul>

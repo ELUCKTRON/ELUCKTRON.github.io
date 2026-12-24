@@ -14,6 +14,8 @@ interface AssetImageProps {
   ratio?: string
   /** Shown while the file does not exist; fills the frame. Default: a drawn scan. */
   fallback?: ReactNode
+  /** The first large picture of a page: loaded at once instead of when it scrolls near. */
+  priority?: boolean
 }
 
 /**
@@ -27,6 +29,7 @@ export default function AssetImage({
   aspect = 'aspect-[16/10]',
   ratio,
   fallback,
+  priority = false,
 }: AssetImageProps) {
   const [failedSrc, setFailedSrc] = useState<string>()
   const missing = !src || failedSrc === src
@@ -46,7 +49,8 @@ export default function AssetImage({
         <img
           src={assetUrl(src)}
           alt={alt}
-          loading="lazy"
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
           decoding="async"
           onError={() => setFailedSrc(src)}
           className="absolute inset-0 size-full object-cover"

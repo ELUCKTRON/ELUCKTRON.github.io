@@ -28,7 +28,7 @@ const RoleDetails = memo(function RoleDetails({ role }: { role: GraphRole }) {
             <ActionLink
               key={link.href}
               link={link}
-              className="min-w-0 shrink text-sm whitespace-normal pointer-coarse:min-h-11"
+              className="min-h-7 min-w-0 shrink text-sm whitespace-normal pointer-coarse:min-h-11"
             />
           ))}
         </div>
