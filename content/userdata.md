@@ -1,9 +1,10 @@
 <!--
-  userdata.md: the only file to edit when site content changes.
+  userdata.md: pages, profile, news, projects and experience. The rest lives beside it as JSON:
+  education.json (shelves and courses), courses.json (synced), cvs.json, globe.json, linkedin.json.
 
   Format
-    # Collection        Pages, Profile, Timeline, Hackathons, Projects, Coursework,
-                        Experience, Education, Recognition
+    # Collection        Pages, Profile, Timeline, Hackathons, Projects,
+                        Network, Experience, Recognition
     ## Item title       one entry
     - key: value        a field. Some keys take a comma list, some can repeat.
     ### Block          a list ("- " lines) or paragraphs, depending on the block
@@ -18,13 +19,15 @@
 # Pages
 
 <!--
-  The site's pages, in menu order. key: home | news | projects | education | experience.
-  nav: false keeps a page out of the menu. intro: optional lead line under the page title.
+  The site's pages, in menu order. key: home | news | projects | education | experience | globe | cv.
+  nav: false keeps a page out of the menu. intro: the large line at the top of the page.
+  hint: the smaller line under it; on Home, the line under "How I got here".
 -->
 
 ## Home
 - key: home
 - nav: false
+- hint: What I did, what it taught me, and the part of a robot it leads to. Pick anything to see why.
 
 ## News
 - key: news
@@ -32,20 +35,24 @@
 
 ## Projects
 - key: projects
+- intro: Applied work first, then the coursework behind it.
 
 ## Education
 - key: education
-- intro: Everything I have studied so far, newest first.
+- intro: Everything I have studied so far.
 
 ## Experience
-
-<!--
-  Shown as a git graph: each role is a branch from start to end; no end = still going.
-  - period: text visitors see; start / end: YYYY or YYYY-MM (they place the branch)
-  - endLabel: optional text for the merge line instead of the end date
-  - kind: work | study | course | hackathon | life (branch colour, default work)
--->
 - key: experience
+- intro: Where I have worked, and what I built there.
+- hint: Newest first, drawn like a Git history: each role is a branch. Open or close any of them.
+
+## Globe
+- key: globe
+- intro: Where I have been, what I did there, and where I know people.
+
+## CV
+- key: cv
+- intro: One background, a CV for each direction.
 
 # Profile
 
@@ -53,124 +60,249 @@
 - fullName: Saeed Fathallah KhanlooBrise
 - photo: profile/photo.jpg
 - photoAlt: Portrait of Saeed Khanloo
-- cv: cv/saeed-khanloo-cv.pdf
 - location: Budapest, Hungary
-- headline: Moving into applied AI, and toward robots that learn how the world works.
-- summary: Full-stack developer, backend-leaning. MSc student in Autonomous Systems and
-  Intelligent Robots (EIT Digital: ELTE Budapest and KTH Stockholm).
+- headline: Moving into applied AI, and toward robots that still work when the demo is over.
+- summary: Computer science graduate and backend-leaning full-stack developer. Now an MSc student
+  in Autonomous Systems and Intelligent Robots (EIT Digital: ELTE Budapest and KTH Stockholm).
 - highlight: 1st place, EIT Food Challenge Labs 2026
 - highlight: 2nd place, EIT Water CLICK BLUE 2026
-- availability: Budapest. Open to part-time R&D, computer vision and applied AI work.
+- availability: Open to part-time R&D, computer vision and applied AI work in Budapest and Stockholm.
+- privacy: No cookies, no analytics. Your theme choice stays in your browser. The site is hosted on GitHub Pages, which logs IP addresses.
 - email: saeedkhanloo@yahoo.com
+- action: See my projects | /projects
+- selected: 3d-reconstruction, what2wear, elte-cybersec-portal
 - link: GitHub | https://github.com/ELUCKTRON
 - link: LinkedIn | https://www.linkedin.com/in/saeedkhanloo
 - link: Email | mailto:saeedkhanloo@yahoo.com
 
 ### About
-I'm moving into applied AI: building AI into applications people use every day, at home, at
-work and on the move. The step after that is embodied AI. I want to build robots that learn a
-model of their surroundings from their own experience, imagine what might happen next and how
-likely it is, and pick the safest response before anything happens. The research field is world
-models and model-based reinforcement learning. I haven't built one yet; it's the direction my
-master's is pointed at.
+I like machines that take a chore off someone's hands, and can be trusted to do it again tomorrow.
 
-This term I've been fitting planes and spheres to point clouds with RANSAC, calibrating cameras
-and working through stereo geometry, which is where a robot's 3D picture of the world starts.
-Next semester I take Deep Reinforcement Learning and Intelligent Mobile Robots. In November I
-designed an on-device camera pipeline for a fridge, and our team took 1st place with it at EIT
-Food Challenge Labs in Budapest.
+It began with sensors at home. Before university I experimented with IoT and automated my own home,
+for security, energy use and comfort. A robot has far more to notice and
+decide, so that is what I study now.
 
-What I already do well is build applications front to back, leaning toward the backend: data
-models, APIs, the parts that have to be correct. I finished my Computer Science BSc at ELTE in
-July 2026 with a 4.73/5.00 average, and I'm now in the EIT Digital master's in Autonomous
-Systems and Intelligent Robots, on a full scholarship.
+World models are where I'm heading. I want AI that runs on small hardware, learns from its own
+sensors and picks the safest response before something goes wrong. I haven't built a robot yet.
+In my first master's semester I passed 3D vision, vehicles and sensors, and the principles of AI.
+Deep networks has two exams left, in January. Deep Reinforcement Learning and Intelligent Mobile
+Robots are next semester.
 
-I came to software later than most. Before this I ran my own café in Tehran for five years,
-hiring and training a team of more than ten, and I spent six years teaching blockchain
-fundamentals and wallet security to beginners. Both taught me to explain things clearly and to
-make decisions that have a real cost.
+Building applications is what I already do well. I work front to back, leaning toward the backend:
+data models, APIs, the parts that have to be correct. I finished my BSc at ELTE in July 2026 with
+4.73/5.00. My thesis, an app where AI proposes outfits and code checks every answer, was graded 5/5.
+
+I came to software later than most. I ran my own café in Tehran for five years with a team of
+more than ten, and taught blockchain fundamentals and wallet security for six. This autumn I supported
+students in practice sessions at ELTE, where I'd rather ask the question that gets someone there
+than give the answer away.
 
 ### Contact
-I'm looking for part-time work in Budapest, up to 30 hours a week, in person or hybrid: R&D,
-applied AI, computer vision, automation, autonomous systems, simulation or lab work. Email is
+I'm in Budapest now and move to Stockholm for the second year of my master's, so I'm open to
+part-time work in both cities, up to 30 hours a week, in person or hybrid.
+
+R&D, applied AI, computer vision, automation, autonomous systems, simulation or lab work. Email is
 the fastest way to reach me.
 
 # Network
 
 <!--
-  The "how I got here" network on the landing page: input -> hidden -> output.
-  - layer: input | hidden | output
-  - short: the label drawn next to the node (keep it short)
-  - feeds: comma list of node titles in the next layer
-  - link: optional page to open on click, e.g. Education | /education
+  The "How I got here" picture on the landing page, read from left to right.
+  - layer: start | learned | need | goal
+  - glyph: the small drawing next to the name; the list is NETWORK_GLYPHS in src/lib/content/schema.ts.
+    The glyph of a need is also the part of the robot it lights up: eye | brain | compass | hand | wheel
+  - short: the label in the picture (keep it short); note: optional small line under it
+  - feeds: comma list of node titles in the next layer. Every line needs a reason: say it in detail.
+  - link: optional page to open, e.g. Education | /education
+  A line has the colour of the need it leads to. Order the nodes so that lines do not cross.
 -->
 
+## My smart home
+- short: My smart home
+- note: Back in Iran
+- layer: start
+- glyph: home
+- detail: Back in Iran I experimented with IoT and made my own home smart, with sensors
+  for security, energy use and comfort. A home that notices something and reacts works on the same idea as a robot.
+- feeds: Vehicles and sensors
+
 ## MSc Autonomous Systems and Intelligent Robots
-- short: MSc AUSIR
-- layer: input
-- period: 2026 to now
-- detail: EIT Digital Master School: ELTE Budapest, then KTH Stockholm, on a full scholarship.
-- feeds: 3D vision geometry
+- short: MSc Autonomous Systems
+- note: 2026 to now
+- layer: start
+- glyph: cap
+- detail: EIT Digital Master School, ELTE Budapest, then KTH Stockholm. My first semester is about
+  what a robot runs on: sensors, 3D vision, deep networks and search.
+- feeds: Vehicles and sensors, 3D computer vision, Convolutional networks, Attention and Transformers,
+  Search and planning
 - link: Education | /education
 
 ## BSc Computer Science
-- short: BSc CS
-- layer: input
-- period: 2023 to 2026
-- detail: ELTE, 4.73/5.00, taught in English. My thesis, What2Wear, was graded 5/5.
-- feeds: Correct backends
+- short: BSc Computer Science
+- note: 2023 to 2026
+- layer: start
+- glyph: code
+- detail: ELTE, 4.73/5.00. This is where I learned to write software that has to be correct, and where
+  I first met search algorithms. It ended with a thesis app in which code checks the AI.
+- feeds: Search and planning, AI with a check
 - link: Education | /education
-
-## Blockchain educator
-- short: Educator
-- layer: input
-- period: 2017 to 2023
-- detail: Six years teaching blockchain fundamentals and wallet security to beginners.
-- feeds: Explaining things clearly, Decisions with a real cost
-- link: Experience | /experience
 
 ## Amore Café
 - short: Amore Café
-- layer: input
-- period: 2015 to 2020
-- detail: I ran my own café in Tehran for five years, hiring and training a team of more than ten.
-- feeds: Explaining things clearly, Decisions with a real cost
+- note: 2015 to 2020
+- layer: start
+- glyph: cup
+- detail: I ran my own café in Tehran for five years. Hiring and training a team of more than ten
+  taught me to explain a job clearly.
+- feeds: Explaining things clearly
 - link: Experience | /experience
 
-## 3D vision geometry
-- short: 3D geometry
-- layer: hidden
-- detail: This term: fitting planes and spheres to point clouds with RANSAC, calibrating cameras
-  and working through stereo geometry.
-- feeds: Applied AI and world models
+## Teaching beginners
+- short: Teaching
+- note: 2017 to 2023
+- layer: start
+- glyph: speech
+- detail: For six years I taught blockchain fundamentals and wallet security to beginners. In autumn 2026 I
+  supported practice sessions at ELTE, where I asked the question that got a student to the answer.
+- feeds: Explaining things clearly
+- link: Experience | /experience
+
+## Electrical Technology (Power)
+- short: Electrical degree
+- note: 2011 to 2014
+- layer: start
+- glyph: bolt
+- detail: An associate degree at Sadra University in Tehran, with circuits, electrical machines and
+  power electronics, much of it in labs and workshops.
+- feeds: Motors and drives
 - link: Education | /education
 
-## Correct backends
-- short: Correct backends
-- layer: hidden
-- detail: What I already do well: applications front to back, leaning toward the backend. Data
-  models, APIs, the parts that have to be correct.
-- feeds: Applied AI and world models
-- link: Projects | /projects
+## Vehicles and sensors
+- short: Sensors
+- note: MSc course
+- layer: learned
+- glyph: radar
+- detail: How each sensor measures the world, and where to place it when cost, latency and bandwidth
+  all count. I designed a sensor network for a car. A robot reacts only to what its sensors notice.
+- feeds: See
+- link: Education | /education
+
+## 3D computer vision
+- short: 3D vision
+- note: MSc course
+- layer: learned
+- glyph: cloud
+- detail: I calibrated my phone camera and turned its photos into a 3D point cloud. A robot needs the
+  same geometry to know where things are and how far away.
+- feeds: See
+- link: 3D reconstruction | /projects/3d-reconstruction
+
+## Convolutional networks
+- short: Convolution
+- note: MSc course
+- layer: learned
+- glyph: kernel
+- detail: A small filter slides over an image and learns which patterns matter. I studied it in Deep
+  Network Development, in PyTorch. It is how a robot can tell a cup from a hand.
+- feeds: Understand
+- link: Education | /education
+
+## Attention and Transformers
+- short: Transformers
+- note: MSc course
+- layer: learned
+- glyph: attention
+- detail: Attention lets a network weigh every part of its input against the rest. I studied it in Deep
+  Network Development. It is how a robot can connect a sentence with what it sees.
+- feeds: Understand
+- link: Education | /education
+
+## Search and planning
+- short: Search
+- note: BSc and MSc
+- layer: learned
+- glyph: tree
+- detail: Describe a problem as states and steps, then search for the best next one. I met it in my BSc
+  and go deeper in Principles of Artificial Intelligence now. A robot can plan before it moves.
+- feeds: Decide
+- link: Education | /education
+
+## AI with a check
+- short: Checked AI
+- note: My thesis
+- layer: learned
+- glyph: check
+- detail: In my thesis app the model proposes an outfit, and code checks every answer before anyone sees
+  it. A robot needs the same gate between an idea and a movement.
+- feeds: Decide
+- link: What2Wear | /projects/what2wear
 
 ## Explaining things clearly
 - short: Explaining
-- layer: hidden
-- detail: Running a café and teaching beginners both taught me to explain things clearly.
-- feeds: Applied AI and world models
+- note: Café and classroom
+- layer: learned
+- glyph: people
+- detail: Training a team and teaching beginners are the same work: making something complicated clear.
+  A machine that works next to people has to be just as easy to understand.
+- feeds: Help people
 
-## Decisions with a real cost
-- short: Real decisions
-- layer: hidden
-- detail: Both also taught me to make decisions that have a real cost.
-- feeds: Applied AI and world models
+## Motors and drives
+- short: Motors
+- note: Electrical degree
+- layer: learned
+- glyph: motor
+- detail: How electric motors work, how to control their speed, and how to rewind a stator by hand in
+  the workshop. The wheels and joints of a robot turn on the same principles.
+- feeds: Move
+- link: Education | /education
 
-## Applied AI and world models
-- short: AI + world models
-- layer: output
-- detail: Where I'm heading: AI applications for everyday life first, then robots that learn
-  their own model of the world and plan for what might happen next.
-- link: News | /news
+## See
+- short: See
+- layer: need
+- glyph: eye
+- detail: Measure the world first. Sensors say that something is there, 3D vision says where it is and
+  how far away.
+- feeds: Intelligent robots
+
+## Understand
+- short: Understand
+- layer: need
+- glyph: brain
+- detail: Turn pixels and words into meaning, such as what this object is and what a person just asked
+  for. That is the work of deep networks.
+- feeds: Intelligent robots
+
+## Decide
+- short: Decide
+- layer: need
+- glyph: compass
+- detail: Pick the next step, and check that it is safe before acting. Learning this from experience is
+  the subject of Deep Reinforcement Learning, one of my courses next semester.
+- feeds: Intelligent robots
+
+## Help people
+- short: Help people
+- layer: need
+- glyph: hand
+- detail: A robot should take over the dull daily work, so people have time for better things. For that,
+  they have to understand it and trust it.
+- feeds: Intelligent robots
+
+## Move
+- short: Move
+- layer: need
+- glyph: wheel
+- detail: Turn a decision into motion, with motors, wheels and joints. Intelligent Mobile Robots, one
+  of my courses next semester, is about this part.
+- feeds: Intelligent robots
+
+## Intelligent robots
+- short: Intelligent robots
+- layer: goal
+- glyph: robot
+- detail: Robots that are reliable in the real world, learn what is likely to happen next, and pick the
+  safest response before it does. I haven't built one yet.
+- link: What I'm doing now | /news
 
 # Timeline
 
@@ -180,8 +312,12 @@ the fastest way to reach me.
   - dateLabel: optional text shown instead of the date, e.g. Autumn 2026
   - kind: study | course | work | hackathon | life (sets colour and shape)
   - upcoming: true for things that have not started yet
+  - major: true for the few results that matter most: shown larger, first among equal dates
   - image: path inside public/assets/ (optional); imageAlt: describes it
   - hackathon: <slug> or project: <slug> links the event to its page
+  - slug: address of the event page; left out, the title in lowercase-with-dashes
+  LinkedIn posts join in from content/linkedin.json: a post with "event": "<slug>" adds its link to
+  that event, a post without it becomes an event of its own.
   ### Description is required.
 -->
 
@@ -195,7 +331,7 @@ the fastest way to reach me.
 Deep Reinforcement Learning, Intelligent Mobile Robots, and Image and Video Processing.
 
 ## Planning the first FridgeMate prototype
-- date: 2026-11-27
+- date: 2026-12-24
 - dateLabel: Now
 - kind: hackathon
 - hackathon: fridgemate
@@ -204,9 +340,11 @@ Deep Reinforcement Learning, Intelligent Mobile Robots, and Image and Video Proc
 After the EIT Food win I'm planning the first hardware prototype of FridgeMate. Nothing
 physical exists yet.
 
-## EIT Water CLICK BLUE: 2nd place
+## 2nd place, EIT Water CLICK BLUE
+- slug: eit-water-click-blue-2nd-place
+- major: true
 - date: 2026-11-24
-- dateLabel: November 2026
+- dateLabel: 24 Nov 2026
 - kind: hackathon
 - hackathon: blupest
 - image: timeline/eit-water-click-blue.jpg
@@ -216,9 +354,11 @@ physical exists yet.
 Final pitch at TU Wien in Vienna. Our team placed 2nd with BluPest, a community-run green
 floating space on Danube pontoons in Budapest. I made the canvas and the business plan.
 
-## EIT Food Challenge Labs Hungary: 1st place
-- date: 2026-11
-- dateLabel: November 2026
+## 1st place, EIT Food Challenge Labs Hungary
+- slug: eit-food-challenge-labs-hungary-1st-place
+- major: true
+- date: 2026-11-14
+- dateLabel: 14 Nov 2026
 - kind: hackathon
 - hackathon: fridgemate
 - image: timeline/eit-food-challenge-labs.jpg
@@ -228,24 +368,28 @@ floating space on Danube pontoons in Budapest. I made the canvas and the busines
 Our team took 1st place with FridgeMate, a clip-on camera for any fridge. I designed the device
 and the two-stage on-device camera pipeline.
 
-## 3D Computer Vision
-- date: 2026-10
-- dateLabel: Autumn 2026
+## Passed the first courses of my master's
+- slug: first-masters-courses
+- project: 3d-reconstruction
+- major: true
+- date: 2026-12
+- dateLabel: Autumn semester 2026
 - kind: course
 - image: timeline/3d-computer-vision.jpg
 - imageAlt: 3D Computer Vision course at ELTE
 
 ### Description
-Fitting planes and spheres to point clouds with RANSAC, calibrating cameras and working through
-stereo geometry.
+3D Computer Vision, Introduction to Vehicles and Sensors and Principles of Artificial Intelligence
+are done. Deep Network Development has two exams left, in January 2027.
 
-## Deep Network Development
-- date: 2026-10
-- dateLabel: Autumn 2026
-- kind: course
+3D Computer Vision: fitting planes and spheres to point clouds with RANSAC, calibrating cameras and
+working through stereo geometry.
 
-### Description
-Taken as an extra course in my first master's semester.
+Deep Network Development: from regression and one neuron, through backpropagation, up to
+Transformers. It is planned for the second year; I took it as an extra course in the first semester.
+
+Vehicles and Sensors: what an autonomous system needs, how its sensors work, and the levels and
+rules of self-driving.
 
 ## Demonstrator, Applications of Discrete Models
 - date: 2026-09-15
@@ -253,10 +397,11 @@ Taken as an extra course in my first master's semester.
 - kind: work
 
 ### Description
-I support students in the practice sessions of a course I took myself, at ELTE Faculty of
+I supported students in the practice sessions of a course I took myself, at ELTE Faculty of
 Informatics.
 
 ## Started the MSc in Autonomous Systems and Intelligent Robots
+- major: true
 - date: 2026-09
 - kind: study
 - image: timeline/msc-start.jpg
@@ -269,6 +414,7 @@ Intelligence, Deep Network Development, Introduction to Vehicles and Sensors, I&
 Business Development Lab I.
 
 ## Finished the BSc in Computer Science
+- major: true
 - date: 2026-07
 - kind: study
 - project: what2wear
@@ -278,15 +424,8 @@ Business Development Lab I.
 ### Description
 ELTE, 4.73/5.00, classification excellent. My thesis, What2Wear, was graded 5/5.
 
-## Part-time developer, ELTE Cybersecurity Lab
-- date: 2026-06
-- dateLabel: 2026
-- kind: work
-
-### Description
-Continued paid work for the lab after my internship.
-
 ## Software development intern, ELTE Cybersecurity Lab
+- major: true
 - date: 2026-03
 - dateLabel: Mar to May 2026
 - kind: work
@@ -299,12 +438,13 @@ Built and deployed the lab's public portal with Dr. Mohammed Alshawki: nine page
 parser that turns repository READMEs into walkthroughs, and CI/CD to GitHub Pages.
 
 ## What2Wear, my BSc thesis
+- major: true
 - date: 2025-12
 - dateLabel: Dec 2025 to Mar 2026
 - kind: study
 - project: what2wear
-- image: timeline/what2wear.jpg
-- imageAlt: What2Wear outfit suggestion screen
+- image: projects/what2wear/cover.jpg
+- imageAlt: What2Wear, my BSc thesis app
 
 ### Description
 An app that suggests outfits from your own wardrobe based on the weather and the day. The model
@@ -314,6 +454,8 @@ proposes, the code validates: every AI call is checked against a strict schema.
 - date: 2024-11
 - kind: study
 - project: arena-battle-sim
+- image: projects/arena-battle-sim/cover.png
+- imageAlt: Arena Battle Sim, the arena simulation in Java
 
 ### Description
 A real-time arena simulation in Java where every character runs on its own schedule.
@@ -357,6 +499,13 @@ Sadra University, Tehran.
 
 # Hackathons
 
+<!--
+  ### Certificates: images shown on the hackathon page, one per line:
+    title | image | width/height | what it shows
+    Only web copies with other people's signatures blurred go in public/assets/certificates/;
+    the original PDFs stay in private/certificates/.
+-->
+
 ## EIT Food Challenge Labs Hungary 2026
 - slug: fridgemate
 - result: 1st place
@@ -366,38 +515,57 @@ Sadra University, Tehran.
 - status: designed
 - date: November 2026
 - place: Budapest
-- todo: confirm the hackathon day (14 Nov) before adding it to the schedule
 - schedule: Online opening: 11 November 2026
-- schedule: Hackathon day: November 2026, Budapest
+- schedule: Hackathon day: 14 November 2026, Budapest
 - organisers: EIT Food, PANNON Pro Innovation Services, Klímainnovációs Közösség (Climate
   Innovation Community)
 - partners: Campden BRI Hungary
-- team: Saeed Khanloo, Konstantin Sereda, Simone Mattioli
+- team: Saeed Khanloo, Kostya, Simone Mattioli
 - oneLiner: A clip-on camera that logs what goes in and out of any fridge and suggests meals
   that use the food expiring soonest.
-- image: projects/fridgemate/pipeline.jpg
-- imageAlt: Diagram of the two-stage on-device camera pipeline
+- pipelineNote: The planned two-stage pipeline on the ESP32-S3. This is a design: no device has
+  been built yet.
+- estimatesNote: Estimates from the hackathon, not measured.
+
+<!-- Pipeline: drawn as a diagram on the page. One step per line: stage | title | detail. -->
+
+### Pipeline
+- Door open | Track the motion | Cheap motion tracking decides whether the item goes in or out.
+- Door open | Keep sharp frames | One or two sharp frames are kept, the rest are dropped.
+- Door closed | Label the item | A small int8 classifier labels the kept frames on the device.
+- Sent out | Log the event | Only the item, in or out, and the time. No video leaves the device.
+
+### Certificates
+- 1st place | certificates/eit-food-2026-first-place.webp | 1108/1600 | First place certificate, EIT Food Challenge Labs Hackathon 2026 Hungary, awarded to Saeed Fathallah KhanlooBrise for FridgeMate on 14 November 2026
+- Successful completion | certificates/eit-food-2026-completion.webp | 1108/1600 | Certificate of successful completion, EIT Food Challenge Labs Hackathon 2026 Hungary
+- Learning outcomes | certificates/eit-food-2026-learning-outcomes.webp | 1108/1600 | Second page of the completion certificate with the learning outcomes, from food systems and problem solving to technology and data management
 
 ### Problem
 Households forget food at the back of ordinary fridges and throw it away. Smart fridges that
 track food cost around £3,000 or more. When we checked the market on the day, we found no
 retrofit fridge camera on sale that tracked items going in and out.
 
+### Idea
+A small camera clips on top of the fridge and looks down at the door opening. It logs every item
+going in or out, so nothing gets lost at the back, and the app suggests meals that start with
+the food expiring first. It fits the fridge people already own.
+
 ### My part
-- Picked the hardware: an ESP32-S3 with a camera and a rechargeable battery.
-- Put the camera on top of the fridge looking down at the door opening, so it fits any fridge.
-- Designed a two-stage on-device pipeline. While the door is open, cheap motion tracking
-  decides whether an item goes in or out and keeps one or two sharp frames. After the door
-  closes, a small int8 classifier labels them. I went this way because YOLO11n takes 6 to 26
-  seconds per frame on the ESP32-S3, far too slow to run live.
-- Planned the model path: train in PyTorch, export to ONNX, quantise to int8 with ESP-PPQ,
-  deploy with ESP-DL. Upgrade path: an ESP32-P4 with a hardware accelerator.
-- Kept AI out of the backend at runtime: a database and API, lookup tables for shelf life and
+- Hardware: I picked an ESP32-S3 with a camera and a rechargeable battery.
+- Camera position: on top of the fridge, looking down at the door opening, so it fits any
+  fridge.
+- Two-stage pipeline: while the door is open, cheap motion tracking decides whether an item goes
+  in or out and keeps one or two sharp frames. After the door closes, a small int8 classifier
+  labels them. I went this way because YOLO11n takes 6 to 26 seconds per frame on the ESP32-S3,
+  far too slow to run live.
+- Planned model path: train in PyTorch, export to ONNX, quantise to int8 with ESP-PPQ, deploy
+  with ESP-DL. The upgrade path is an ESP32-P4 with a hardware accelerator.
+- Simple backend: no AI at runtime. A database and API, lookup tables for shelf life and
   nutrition, and rule-based recipes ranked by expiry. The model is retrained offline and pushed
   over the air.
 - Privacy: no video leaves the device. Only the item, in or out, and the time.
-- Set the app design rules (light mode, green with red accents, items added automatically with
-  no scanning or typing) and rejected two visual versions that didn't meet them.
+- App rules: light mode, green with red accents, and items added automatically with no scanning
+  or typing. I rejected two visual versions that didn't meet them.
 
 ### Team work
 - Problem research and a competitor benchmark.
@@ -419,6 +587,10 @@ retrofit fridge camera on sale that tracked items going in and out.
   items in the door bins are all unsolved.
 - The pilot and the willingness-to-pay test haven't happened yet.
 
+### What I learned
+This was my first hackathon. I learned to pivot, to trust my teammates and to stay calm through
+a full day under pressure.
+
 ### AI assistance
 Much of the research, the documents and the clickable demo were made with Claude's help. The
 demo simulates the camera. My own work was the device and pipeline design above.
@@ -439,22 +611,42 @@ demo simulates the camera. My own work was the device and pipeline design above.
 - team: Saeed Khanloo, Simone Mattioli, Andreas Herzinger
 - oneLiner: A community-run green floating space on existing Danube pontoons in Budapest, for
   sport, rest and learning, with planted modules that also catch floating litter.
+- pipelineNote: How the planned litter trap would work. This is a concept: nothing has been built.
 - todo: add the canvas image if it becomes public
+
+### Pipeline
+- On the river | Guide the litter | An angled floating boom lets the current push litter toward the pontoon.
+- On the river | Catch it | A basin at the end of the boom collects it. It needs no energy.
+- At the pontoon | Hold small pieces | Floating wetland plants line the edge and hold what is left.
+- On land | Sort and reuse | Volunteers empty the basin. The plastic becomes new floating modules.
+
+### Certificates
+- 2nd prize, pitching session | certificates/eit-water-2026-second-prize.webp | 1600/1039 | Second prize certificate of the CLICK BLUE pitching session, awarded to Saeed Fathallah KhanlooBrise as a member of team BluPest in Vienna on 24 November 2026
+- Participation | certificates/eit-water-2026-participation.webp | 1600/1067 | Certificate of participation in the three-day CLICK BLUE workshop, Vienna, 24 November 2026
 
 ### Problem
 Few people use or look after the Budapest Danube banks, so litter builds up and washes back
-into the river.
+into the river. A dirty bank gives people even less reason to come.
+
+### Idea
+People take care of places they enjoy. BluPest starts with a pontoon that already exists, adds
+greenery, toilets, sport and school workshops, and is run by a community club. More people come,
+and they have a reason to keep the river clean.
 
 ### My part
-- Made the A3 CLICK BLUE Canvas and the business plan document.
-- Took the riverbank photo used on the canvas.
-- Raised the point that there are very few "blue jobs" on the river, from my own observation.
-- Recorded a video presenting the idea to Budapest residents and collecting their reactions.
+- Canvas: I made the A3 CLICK BLUE Canvas that sums up the problem and the plan.
+- Business plan: I made the document behind the pitch, with the rollout, the costs and the way
+  the place is run.
+- Local view: I raised the point that there are very few "blue jobs" on the river, from my own
+  observation.
+- Field work: I took the riverbank photo used on the canvas, and recorded a video presenting the
+  idea to Budapest residents and collecting their reactions.
 
 ### Team work
 - Photovoice images.
 - The canvas (SHOWeD and DPSIR).
-- A non-profit business plan with a three-step rollout and cost estimates.
+- A non-profit business plan with cost estimates and three steps: open one pontoon, grow along
+  the bank to a second one, then add floating modules.
 - The slogan "Our river. Our life."
 - A 3-minute pitch in Vienna.
 
@@ -470,6 +662,11 @@ into the river.
 - Costs are estimates without quotes.
 - The noise level at the site wasn't measured.
 
+### What I learned
+None of us had a background in water management. We talked to people about the Danube, then had
+three minutes in Vienna to make the plan clear. The workshop took us from finding a problem to
+planning its impact, and showed how to test an idea against the future.
+
 ### AI assistance
 The canvas and business plan were made with Claude's help.
 
@@ -482,6 +679,15 @@ The canvas and business plan were made with Claude's help.
   languages and stack become the filter tags on the Projects page.
   video: optional, on the detail page: a .mp4/.webm in public/assets/ (under 50 MB) or a
     YouTube link (loads only when played). videoPoster: optional thumbnail, else the image.
+  imageRatio: shape of the image, only when it is far from 16/10, e.g. 16/9.
+  A project with featured or a video has its own page and is always listed; the others wait
+    behind "Show more".
+  ### Pipeline: the main path as a diagram, up to four steps: stage | title | detail.
+  Lists: when every line starts with a short name ("Privacy: no video..."), the page shows the
+    names as headings.
+  ### Clouds: scenes to turn in 3D, one per line:
+    title | cloud file | photo | what the photo shows | drawing | caption
+    The files come from scripts/convert-cloud.py, which also strips the photo's GPS data.
 -->
 
 ## What2Wear
@@ -499,24 +705,36 @@ The canvas and business plan were made with Claude's help.
   OpenAI API, Open-Meteo API, JWT (python-jose), Argon2, rembg
 - repoNote: The repository is private while I develop it into a product.
 - image: projects/what2wear/cover.jpg
-- imageAlt: What2Wear screens and architecture diagram
+- imageRatio: 16/9
+- imageAlt: What2Wear start screen with sample outfits in the corners
+- pipelineNote: One outfit suggestion, from the wardrobe to the screen.
+
+### Why
+Choosing what to wear is a small problem, but it comes back every day, takes time and causes
+stress. I wanted structured suggestions that leave the person in control.
+
+### Pipeline
+- Before the call | Filter the wardrobe | Only items that fit the weather and the occasion are kept.
+- AI call | Ask the model | It gets a small JSON list, never the whole wardrobe.
+- After the call | Check the answer | The JSON must match a strict schema and use items you own.
+- After the call | Show the outfits | Incomplete or repeated outfits are left out.
 
 ### What I built
-- Two AI features. Classification: upload a photo, the model reads the clothing attributes, the
-  image is background-removed with rembg and compressed before storage in MinIO. Suggestion:
-  give an occasion and the weather, the model proposes outfits from items you actually own.
-- The model proposes, the code validates. Every AI call uses structured JSON with strict schema
-  validation before anything reaches the user.
-- Token budgeting. The wardrobe is stored as structured data, not images, so before each call I filter it
-  down to items that fit the weather and occasion and send that small JSON payload instead of
-  the whole wardrobe.
-- PostgreSQL advisory locks to stop multiple server workers from racing on startup
-  initialisation. It now runs once cleanly instead of colliding.
-- Indexes chosen by reading the queries the app actually runs and checking plans with EXPLAIN
+- Reading clothes: the model reads the attributes from a photo. rembg removes the background, and
+  the image is compressed before storage in MinIO.
+- Suggesting outfits: give an occasion and the weather, and the model proposes outfits from items
+  you actually own.
+- Validation: the model proposes, the code validates. Every AI call uses structured JSON with
+  strict schema validation before anything reaches the user.
+- Token budget: the wardrobe is stored as structured data, not images. Before each call I filter
+  it down to items that fit the weather and occasion and send that small JSON payload.
+- Clean startup: PostgreSQL advisory locks stop multiple server workers from racing on
+  initialisation. It now runs once instead of colliding.
+- Indexes: chosen by reading the queries the app actually runs and checking plans with EXPLAIN
   ANALYZE, not by guessing.
-- JWT sessions with Argon2 password hashing.
-- One `docker compose up` brings up client, server, PostgreSQL and MinIO.
-- 107-page written documentation.
+- Accounts: JWT sessions with Argon2 password hashing.
+- Setup and documentation: one `docker compose up` brings up client, server, PostgreSQL and
+  MinIO. 107 pages explain the rest.
 
 ### Honest note
 Not everything is perfect: the dev secrets still live in the compose file. Production would
@@ -534,24 +752,83 @@ move them out.
 - oneLiner: The lab's public website, built so a visitor can learn from it instead of reading a
   list of repository names.
 - stack: React, TypeScript, Vite, Material UI, React Router, GitHub Actions, GitHub Pages, SVG
-- link: Live site | https://elte-cybersec.github.io
+- link: The lab on GitHub | https://github.com/elte-cybersec
 - image: projects/elte-cybersec-portal/cover.jpg
 - imageAlt: The ELTE Cybersecurity Lab portal home page
+- pipelineNote: How a repository becomes a walkthrough in the portal.
+
+### Pipeline
+- Repository | Write a README | Each repository describes itself in Markdown.
+- Portal | Parse it | A structured parser splits the text into chapters by its headings.
+- Portal | Walk through it | A sidebar and chapter navigation lead the visitor step by step.
 
 ### What I built
-- Nine pages plus a companion GitHub organisation landing page.
-- A structured Markdown parser that turns each repository's README into a course-like
+- Size: nine pages, plus a companion GitHub organisation landing page.
+- README parser: a structured Markdown parser turns each repository's README into a course-like
   walkthrough with its own sidebar and chapter navigation.
-- Fully data-driven: every page reads from one typed TypeScript file, so the lab adds people,
-  publications or projects without a developer. A component registry binds data entries to
-  their React visuals, with a fallback so a missing key never breaks a page.
-- Interactive pieces drawn as SVG in React so they scale and follow light and dark themes: a
-  clickable research honeycomb, an orbit-style project graph, a role grid, a classical cipher
-  playground and a small cybersecurity game.
-- CI/CD with GitHub Actions. Pages can't rewrite unknown paths, so I used hash routing to keep
-  deep links working without a server.
-- Full documentation in LaTeX: user walkthrough, architecture decisions, the parser, and the
-  gaps left for whoever continues it.
+- Data-driven pages: every page reads from typed TypeScript data, so the lab adds a person, a
+  publication or a project by editing one file, without a developer.
+- Safe fallback: a component registry binds data entries to their React visuals. A missing key
+  never breaks a page.
+- Interactive pieces: a clickable research honeycomb, an orbit-style project graph, a role grid,
+  a classical cipher playground and a small cybersecurity game. All are SVG in React, so they
+  scale and follow light and dark themes.
+- Deployment: CI/CD with GitHub Actions. GitHub Pages can't rewrite unknown paths, so I used hash
+  routing to keep deep links working without a server.
+
+### What I learned
+I learned to see the gap between what I thought was best and what was asked for.
+
+After the internship had ended I wrote four chapters of documentation in LaTeX: a user
+walkthrough, the architecture decisions, the parser, and the gaps left for whoever continues it.
+The next developer should know what was built, and why it was built that way.
+
+## 3D Reconstruction from Phone Photos
+- slug: 3d-reconstruction
+- coursework: true
+- languages: Python
+- subtitle: 3D computer vision coursework
+- status: built
+- featured: true
+- period: Dec 2026
+- context: Second assignment of the 3D Computer Vision course in my master's at ELTE. The first
+  one fitted planes and a sphere to point clouds.
+- oneLiner: Turns a handful of overlapping phone photos into one coloured point cloud.
+- stack: NumPy, OpenCV, SIFT, RANSAC, Jupyter
+- image: projects/3d-reconstruction/scene-1-cloud.jpg
+- imageAlt: Point cloud of a small keyboard and an instant camera, coloured by depth
+
+### Clouds
+- Keyboard and camera | projects/3d-reconstruction/scene-1.cloud |
+  projects/3d-reconstruction/scene-1-photo.jpg | A small keyboard and an instant camera on a shelf |
+  projects/3d-reconstruction/scene-1-cloud.jpg | 25,322 points from 5 pairs of photos. I took 10
+  photos, but the later pairs failed the error and scale checks, so the cloud stops there.
+- Headset and gamepad | projects/3d-reconstruction/scene-2.cloud |
+  projects/3d-reconstruction/scene-2-photo.jpg | A camouflage headset and a black gamepad on a shelf |
+  projects/3d-reconstruction/scene-2-cloud.jpg | 21,676 points from 7 photos. All 6 pairs passed the
+  checks.
+
+### How it works
+- Calibration: 25 photos of a chessboard give the focal length, the centre and the lens distortion
+  of my phone camera.
+- Matching: SIFT finds points in every photo. A match between two neighbouring photos counts only
+  when it is clearly better than the second best (ratio test).
+- Two views: RANSAC finds the fundamental matrix, which leads to the essential matrix. Of its four
+  possible camera poses, the one with the points in front of both cameras is right.
+- Triangulation: each point is the middle of the shortest line between its two viewing rays. Points
+  with a large reprojection error or almost parallel rays are dropped.
+- Joining: every pair gives a small cloud with its own scale. Points that two clouds share align
+  them (RANSAC again), and the clouds are chained into one.
+- My own code: triangulation, the checks and the chaining are plain NumPy. OpenCV does the
+  calibration, the features, the matrix fitting and the alignment. An earlier version also has the
+  eight-point method, its RANSAC loop and the alignment in NumPy.
+
+### Honest note
+In the first scene, one later pair had a mean error of 56 pixels and another came out 22 times too
+large. The program stops there instead of adding wrong points.
+
+Black plastic and the white shelf stay almost empty, because SIFT finds little to match on them.
+Small errors also add up along the chain: there is no final optimisation over all photos.
 
 ## Arena Battle Sim
 - slug: arena-battle-sim
@@ -564,18 +841,29 @@ move them out.
 - status: built
 - featured: true
 - period: Nov 2024
-- context: Solo project.
+- context: Solo coursework, continued in my free time.
 - oneLiner: A real-time arena simulation where every character runs on its own schedule.
 - stack: Java, Swing, ScheduledThreadPoolExecutor, Flow API
 - link: Code on GitHub | https://github.com/ELUCKTRON/gui-arena-simulator-univerity
+- pipelineNote: One attack, from a worker thread to the screen.
+
+### Why
+It began as a simple university project. I kept building on it in my free time, until every
+character in the arena acted on its own.
+
+### Pipeline
+- Worker threads | Wake up | Every character has its own schedule.
+- Worker threads | Attack | The character locks the arena and picks a random enemy that is still there.
+- Event stream | Publish | The battle event goes out over Java's Flow API.
+- Swing UI | Redraw | The battle log and the health bars show the result.
 
 ### What I built
-- Every character runs on its own schedule through a ScheduledThreadPoolExecutor.
-- Shared arena state stays correct through synchronisation and volatile flags.
-- Orcs, dragons and a main hero fight in factions, or everyone against everyone in
-  free-for-all mode; all combat values are tuned in one config file.
-- Battle events are published to the Swing UI over Java's Flow API (reactive streams), with
-  updates marshalled onto the event dispatch thread.
+- Scheduling: every character runs on its own schedule through a ScheduledThreadPoolExecutor.
+- Shared state: the arena stays correct through synchronisation and volatile flags.
+- Factions: orcs, dragons and a main hero fight in factions, or everyone against everyone in
+  free-for-all mode. All combat values are tuned in one config file.
+- Live view: battle events are published to the Swing UI over Java's Flow API (reactive streams),
+  with updates marshalled onto the event dispatch thread.
 
 ## Process Simulation with IPC
 - slug: process-simulation-ipc
@@ -589,38 +877,48 @@ move them out.
 - status: built
 - featured: true
 - context: Solo project, Operating Systems course at ELTE. The story: an Easter Bunny King
-  contest, where each contestant is a child process.
+  contest, judged by the chief bunny in the parent process.
 - oneLiner: A CLI program where two processes coordinate over pipes with a request and
   acknowledge handshake.
 - stack: C, POSIX (fork, pipes, signals)
 - link: Code on GitHub | https://github.com/ELUCKTRON/cli-c-bunny-king-election-university
+- pipelineNote: One round of the contest between the two processes.
+
+### Pipeline
+- Start | Fork and wait | fork() creates the child. The parent waits in pause().
+- Start | Signal | The child sends SIGTERM, so both sides are ready.
+- Each contestant | Send the result | The child writes the score to the first pipe.
+- Each contestant | Acknowledge | The parent answers on the second pipe, then the next one follows.
 
 ### What I built
-- Two processes created by fork(), coordinating over a pair of pipes with a request and
+- Handshake: a parent and the child it forks coordinate over a pair of pipes with a request and
   acknowledge handshake.
-- Startup is synchronised with SIGTERM and pause(), and children are reaped with wait().
-- State is file-based and memory is managed by hand.
+- Start and end: startup is synchronised with SIGTERM and pause(), and the child is reaped with
+  wait().
+- State: it is kept in a file, so the contestants are still there next time.
+- Memory: managed by hand.
 
 ## Learning Management System
 - slug: learning-management-system
 - coursework: true
 - image: projects/learning-management-system/cover.jpg
+- imageRatio: 16/9
 - imageAlt: Learning Management System: a course page in the Laravel app
 - languages: PHP
 - video: projects/learning-management-system/demo.mp4
 - status: built
 - subtitle: Laravel web app
 - period: Spring 2025
-- context: Web Programming coursework at ELTE, semester 4.
+- context: Advanced Web Programming coursework at ELTE, semester 4.
 - oneLiner: Teacher and student roles, subjects, tasks, submissions and grading, with auth,
   validation and seeding.
 - stack: Laravel, Blade, SQLite, Tailwind
 - link: Code on GitHub | https://github.com/ELUCKTRON/web-laravel-learning-management-system-university
 
 ### What I built
-- Teachers create subjects and tasks, then grade the solutions students hand in.
-- Students take subjects, see their tasks, submit solutions and read their grades.
-- Sign up, login, password reset and profile editing.
+- Teachers: create subjects and tasks, then grade the solutions students hand in.
+- Students: take subjects, see their tasks, submit solutions and read their grades.
+- Accounts: sign-up, login, password reset and profile editing.
 
 ## Family Budget Tracker
 - slug: family-budget-tracker
@@ -632,15 +930,17 @@ move them out.
 - status: built
 - subtitle: React and Laravel web app
 - period: Spring 2025
-- context: Web Programming coursework at ELTE, semester 4.
+- context: Advanced Web Programming coursework at ELTE, semester 4.
 - oneLiner: Categorised income and expenses with live summaries and full create and edit flows.
 - stack: React, TypeScript, Vite, Laravel REST API, SQLite
 - link: Code on GitHub | https://github.com/ELUCKTRON/web-react-laravel-family-budget--university
 
 ### What I built
-- A React single-page client over a Laravel REST API with SQLite.
-- Positive amounts count as income and negative ones as expenses; the home page totals both.
-- Add and edit forms that return to the budget list, plus light and dark mode.
+- Structure: a React single-page client over a Laravel REST API with SQLite.
+- Totals: positive amounts count as income and negative ones as expenses; the home page totals
+  both.
+- Editing: add and edit forms that return to the budget list.
+- Themes: light and dark mode.
 
 ## Labyrinth
 - slug: labyrinth
@@ -659,10 +959,10 @@ move them out.
 - link: Code on GitHub | https://github.com/ELUCKTRON/gui-java-labyrinth-university
 
 ### What I built
-- Each maze is generated by backtracking over a grid graph, so every level is new.
-- A monster moves in straight lines and turns at walls; it catches you from a neighbouring tile.
-- You see only three tiles around you. Your score is saved to a database over JDBC when you
-  are caught.
+- Mazes: each one is generated by backtracking over a grid graph, so every level is new.
+- Monster: it moves in straight lines, turns at walls and catches you from a neighbouring tile.
+- Limited view: you see only three tiles around you.
+- High scores: your score is saved to a database over JDBC when you are caught.
 
 ## iCarRental
 - slug: icarental
@@ -685,7 +985,7 @@ move them out.
 - status: built
 - period: Autumn 2024
 - context: Programming Technology coursework at ELTE, semester 3.
-- oneLiner: A fugitive in the centre and four hunters in the corners; the hunters must trap the fugitive within 4n turns.
+- oneLiner: A fugitive in the centre and four hunters in the corners; the hunters must trap the fugitive within a fixed number of turns.
 - stack: Swing
 - link: Code on GitHub | https://github.com/ELUCKTRON/gui-java-hunting-university
 ## Smart Tic-Tac-Toe
@@ -695,7 +995,7 @@ move them out.
 - subtitle: Game with a rule-based bot
 - status: built
 - period: Autumn 2024
-- context: Programming with Python coursework at ELTE, semester 3.
+- context: Programming in Python coursework at ELTE, semester 3.
 - oneLiner: Tic-tac-toe against a bot that follows fixed rules: win if it can, block you, then take the centre and corners.
 - stack: Tkinter
 - link: Code on GitHub | https://github.com/ELUCKTRON/gui-python-smart-tic-tac-toe-university
@@ -717,7 +1017,7 @@ move them out.
 - subtitle: IoT simulation
 - status: built
 - period: Autumn 2024
-- context: Programming with Python coursework at ELTE, semester 3.
+- context: Programming in Python coursework at ELTE, semester 3.
 - oneLiner: Simulated lights, a thermostat and a motion camera on a live dashboard, with a rule that turns the lights on at motion.
 - stack: Tkinter, Threading
 - link: Code on GitHub | https://github.com/ELUCKTRON/gui-python-smart-home-simulator-university
@@ -796,393 +1096,28 @@ move them out.
 - oneLiner: Answers questions over student, course and teacher files: who teaches a student, and which teacher has the most courses.
 - stack: Bash, Unix tools
 - link: Code on GitHub | https://github.com/ELUCKTRON/unix-course-query-project
-# Coursework
-
-<!--
-  Every course, shown as a book on the Education shelves under its degree.
-  - degree: slug of the Education entry (msc-ausir, bsc-computer-science,
-    associate-electrical-technology)
-  - description: what the course covers (shown when the book is opened)
-  - loved: what I loved about it (optional)
-  - color: book colour (optional): navy, blue, sky, teal, green, olive, amber, orange,
-    rust, red, rose, plum, violet, slate, sand, or #rrggbb. Left out, one is picked for you.
-  - status: in progress | done (optional: done unless the degree is current)
-  - term, school, image, imageAlt, project, link, ### Topics, ### What I built: optional
-  Books appear in the order written here: newest course first, so add a new course at the
-  top of its degree's group.
--->
-
-## 3D Computer Vision
-- degree: msc-ausir
-- term: Autumn 2026
-- school: ELTE Faculty of Informatics
-- status: in progress
-
-### Topics
-- Least-squares and RANSAC fitting on point clouds
-- Camera models and calibration
-- Homography and image stitching
-- Stereo and epipolar geometry
-
-## Deep Network Development
-- degree: msc-ausir
-- term: Autumn 2026
-- school: ELTE Faculty of Informatics
-- status: in progress
-- todo: add what I build in this course
-
-## Principles of Artificial Intelligence
-- degree: msc-ausir
-- term: Autumn 2026
-- school: ELTE Faculty of Informatics
-- status: in progress
-
-## Introduction to Vehicles and Sensors
-- degree: msc-ausir
-- term: Autumn 2026
-- school: ELTE Faculty of Informatics
-- status: in progress
-
-## I&E Basics
-- degree: msc-ausir
-- term: Autumn 2026
-- school: ELTE Faculty of Informatics
-- status: in progress
-
-## Business Development Lab I
-- degree: msc-ausir
-- term: Autumn 2026
-- school: ELTE Faculty of Informatics
-- status: in progress
-
-<!-- BSc Computer Science, ELTE (2023 to 2026) newest first -->
-
-## Diploma Work Consultations
-- degree: bsc-computer-science
-- description: Supervised research, software design, implementation, and academic writing for the BSc thesis project.
-
-## Cryptography and Security
-- degree: bsc-computer-science
-- description: Symmetric and public-key encryption, cryptographic hash functions, digital signatures, key exchange, and security protocols.
-
-## Telecommunication Networks
-- degree: bsc-computer-science
-- description: OSI and TCP/IP protocol stacks, routing, switching, transport protocols, DNS, and network troubleshooting.
-
-## Probability and Statistics
-- degree: bsc-computer-science
-- description: Probability spaces, random variables, common distributions, estimation, hypothesis testing, and regression analysis.
-
-## Fundamentals of Theory of Computation II
-- degree: bsc-computer-science
-- description: Turing machines, decidability, halting problem, computational complexity classes (P, NP, NP-completeness), and reductions.
-
-## Databases II
-- degree: bsc-computer-science
-- description: Database internals, indexing structures, query optimization, transaction isolation, concurrency control, and recovery.
-
-## Concurrent Programming
-- degree: bsc-computer-science
-- description: Parallel execution models, thread safety, locks, deadlock prevention, and asynchronous/concurrent design patterns.
-
-## Artificial Intelligence
-- degree: bsc-computer-science
-- description: Heuristic search, adversarial game playing, constraint satisfaction, knowledge representation, and automated reasoning.
-
-## Applied Data Science
-- degree: bsc-computer-science
-- description: End-to-end data analysis workflows including data cleaning, exploratory visualization, statistical modeling, and insight extraction.
-
-## Advanced Java Programming
-- degree: bsc-computer-science
-- description: Enterprise and advanced Java features including generics, reflection, streams, multithreading, networking, and JVM internals.
-
-## Software Technology
-- degree: bsc-computer-science
-- description: Team-based software engineering lifecycle, agile workflows, requirements analysis, CI/CD, and system testing.
-
-## Programming Theory
-- degree: bsc-computer-science
-- description: Formal program semantics, Hoare logic, loop invariants, program verification, and formal specification.
-
-## Operating Systems
-- degree: bsc-computer-science
-- description: Process and thread management, CPU scheduling, synchronization primitives, virtual memory, and file systems.
-
-## Numerical Methods
-- degree: bsc-computer-science
-- description: Floating-point error analysis, numerical linear algebra, root-finding, interpolation, and numerical integration.
-
-## Fundamentals of Theory of Computation I
-- degree: bsc-computer-science
-- description: Formal languages, regular expressions, finite automata, context-free grammars, and pushdown automata.
-
-## Databases I
-- degree: bsc-computer-science
-- description: Relational database theory, entity-relationship modeling, normalization, relational algebra, and SQL querying.
-
-## Cybersecurity Basics
-- degree: bsc-computer-science
-- description: Fundamentals of information security, threat modeling, common vulnerabilities, network defenses, and access control.
-
-## Advanced Web Programming
-- degree: bsc-computer-science
-- description: Modern full-stack web architecture, reactive front-end frameworks, RESTful APIs, authentication, and state management.
-
-## Web Programming
-- degree: bsc-computer-science
-- description: Interactive client-side and server-side web applications using JavaScript, DOM manipulation, PHP, and asynchronous requests.
-
-## Python
-- degree: bsc-computer-science
-- description: Idiomatic Python development, built-in data structures, generators, decorators, and standard scientific/utility libraries.
-
-## Programming Technology
-- degree: bsc-computer-science
-- description: Software design patterns, SOLID principles, unit testing, version control, and maintainable code architecture.
-
-## Introduction to Machine Learning
-- degree: bsc-computer-science
-- description: Core supervised and unsupervised learning methods, model evaluation, overfitting prevention, and feature engineering.
-
-## Application of Discrete Models
-- degree: bsc-computer-science
-- description: Practical modeling and algorithmic optimization using graphs, networks, linear programming, and discrete structures.
-
-## Analysis II
-- degree: bsc-computer-science
-- description: Integral calculus, sequences and series of functions, power series, and introductory multivariable calculus.
-
-## Algorithms and Data Structures II
-- degree: bsc-computer-science
-- description: Advanced balanced search trees, heaps, graph traversal, shortest-path, minimum spanning tree, and string-matching algorithms.
-
-## Web Development
-- degree: bsc-computer-science
-- description: Front-end web fundamentals using semantic HTML5, responsive CSS3, web accessibility, and standards-compliant design.
-
-## Programming Languages
-- degree: bsc-computer-science
-- description: Comparative study of language paradigms, type systems, scoping rules, memory models, and runtime semantics.
-
-## Object-Oriented Programming
-- degree: bsc-computer-science
-- description: Object-oriented design principles including encapsulation, inheritance, polymorphism, interfaces, and exception handling.
-
-## Discrete Mathematics I
-- degree: bsc-computer-science
-- description: Combinatorics, number theory, modular arithmetic, induction, and foundational graph theory.
-
-## Analysis I
-- degree: bsc-computer-science
-- description: Single-variable real analysis covering sequences, series, limits, continuity, and differential calculus.
-
-## Algorithms and Data Structures I
-- degree: bsc-computer-science
-- description: Asymptotic complexity analysis, arrays, linked lists, stacks, queues, trees, hash tables, and sorting algorithms.
-
-## Programming
-- degree: bsc-computer-science
-- description: Algorithmic problem-solving, structured program design, specification writing, and implementation of fundamental patterns.
-
-## Learning Methodology
-- degree: bsc-computer-science
-- description: Academic study strategies, time management, scientific communication, and university learning workflows.
-
-## Imperative Programming
-- degree: bsc-computer-science
-- description: Low-level procedural programming in C covering pointers, manual memory management, structs, and file I/O.
-
-## Functional Programming
-- degree: bsc-computer-science
-- description: Declarative programming using pure functions, recursion, higher-order functions, algebraic data types, and lazy evaluation.
-
-## Computer Systems
-- degree: bsc-computer-science
-- description: Computer architecture, binary representation, assembly basics, shell scripting, and Linux/Windows system fundamentals.
-
-## Business Fundamentals
-- degree: bsc-computer-science
-- description: Core principles of business administration, organizational structures, finance, marketing, and entrepreneurship.
-
-## Basic Mathematics
-- degree: bsc-computer-science
-- description: Foundational mathematical logic, set theory, relations, functions, polynomials, and elementary algebra.
-
-<!-- Associate degree, Electrical Technology (Power), Sadra University (2011 to 2014) newest first -->
-
-## AC Electrical Machines
-- degree: associate-electrical-technology
-- description: Theory, equivalent circuits, torque-speed characteristics, and operation of induction and synchronous machines.
-
-## General Electronics
-- degree: associate-electrical-technology
-- description: Semiconductor physics, diode applications, bipolar/field-effect transistors, and small-signal amplifiers.
-
-## Internship (Training)
-- degree: associate-electrical-technology
-- description: Supervised field placement applying electrical power engineering skills in an industrial workplace.
-
-## Splicing and Overhead Power Line Workshop
-- degree: associate-electrical-technology
-- description: Practical installation, jointing, tensioning, and maintenance of overhead distribution conductors and cables.
-
-## Motor Coiling Workshop
-- degree: associate-electrical-technology
-- description: Practical rewinding, insulation, and testing of single-phase and three-phase electric motor stators.
-
-## Population and Family Knowledge
-- degree: associate-electrical-technology
-- description: Sociological overview of family dynamics, demographics, and population health.
-
-## Electrical Systems Protection
-- degree: associate-electrical-technology
-- description: Fault analysis, protective relays, fuses, and coordination schemes for safeguarding power grids.
-
-## Physical Education I
-- degree: associate-electrical-technology
-- description: Physical fitness training, exercise fundamentals, and team sports activities.
-
-## Electrical Machines II Lab.
-- degree: associate-electrical-technology
-- description: Experimental analysis of induction and synchronous AC motors and alternators.
-
-## Industrial Electronics Lab.
-- degree: associate-electrical-technology
-- description: Practical testing of thyristor/TRIAC firing circuits, power converters, and speed controllers.
-
-## Understanding Catalogues (Technical English Language) Power
-- degree: associate-electrical-technology
-- description: Interpreting English datasheets, technical manuals, and equipment specifications in power engineering.
-
-## Applied Mathematics
-- degree: associate-electrical-technology
-- description: Differential equations, Laplace transforms, and complex variables applied to electrical engineering.
-
-## Electric Energy Distribution
-- degree: associate-electrical-technology
-- description: Design, load calculation, voltage drop analysis, and operation of medium- and low-voltage power distribution networks.
-
-## Computer Programming
-- degree: associate-electrical-technology
-- description: Fundamentals of algorithmic thinking, control structures, and writing basic computer programs.
-
-## Industrial Electronics
-- degree: associate-electrical-technology
-- description: Power semiconductor devices, controlled rectifiers, inverters, DC-DC converters, and motor drives.
-
-## Electrical Circuits Lab.
-- degree: associate-electrical-technology
-- description: Laboratory verification of AC/DC circuit theorems, transient responses, and three-phase power.
-
-## Electrical Machines I Lab.
-- degree: associate-electrical-technology
-- description: Experimental testing of transformers and DC machines under no-load and loaded conditions.
-
-## Electronics Lab.
-- degree: associate-electrical-technology
-- description: Hands-on circuit building and testing with diodes, rectifiers, BJTs, and operational amplifiers.
-
-## Electrical Control Circuits Workshop
-- degree: associate-electrical-technology
-- description: Designing and wiring industrial contactor, relay, timer, and motor-starter control panels.
-
-## DC Electrical Machines
-- degree: associate-electrical-technology
-- description: Characteristics, speed control, starting, and operation of DC motors and generators.
-
-## Principles of Measurement Lab.
-- degree: associate-electrical-technology
-- description: Practical calibration and use of oscilloscopes, multimeters, bridges, and power meters.
-
-## Electrical Machine Components
-- degree: associate-electrical-technology
-- description: Mechanical and electromagnetic construction of motors and generators, including rotors, stators, bearings, and windings.
-
-## Principles of Measurement
-- degree: associate-electrical-technology
-- description: Theory and operation of analog and digital instruments for measuring voltage, current, power, and impedance.
-
-## Power Station Equipment
-- degree: associate-electrical-technology
-- description: Components and operation of electrical substations and power plants, including switchgear, busbars, and circuit breakers.
-
-## Transformers
-- degree: associate-electrical-technology
-- description: Operating principles, equivalent circuits, efficiency, voltage regulation, and testing of single- and three-phase transformers.
-
-## Technical Lighting and Project
-- degree: associate-electrical-technology
-- description: Design and calculation of indoor and outdoor illumination systems, lamp types, and lighting layouts.
-
-## Electrical Circuits II
-- degree: associate-electrical-technology
-- description: Advanced AC circuit analysis, three-phase systems, resonance, frequency response, and two-port networks.
-
-## Physics (Mechanics and Heat)
-- degree: associate-electrical-technology
-- description: Classical mechanics covering kinematics, dynamics, energy, and the laws of thermodynamics.
-
-## Mechanical Workshop
-- degree: associate-electrical-technology
-- description: Practical introduction to metalworking, hand tools, measuring instruments, and basic machining.
-
-## Electrical Circuits I
-- degree: associate-electrical-technology
-- description: Analysis of DC and single-phase AC circuits using Ohm's law, Kirchhoff's laws, and network theorems.
-
-## Islamic Ethics
-- degree: associate-electrical-technology
-- description: Principles of moral philosophy, personal character development, and professional ethics.
-
-## Technical Drawing for Electricity
-- degree: associate-electrical-technology
-- description: Reading and drafting standardized electrical schematics, wiring diagrams, and industrial blueprints.
-
-## Islamic Thought I
-- degree: associate-electrical-technology
-- description: Foundational theological concepts covering monotheism, epistemology, and philosophical worldview.
-
-## Electrical Lab.
-- degree: associate-electrical-technology
-- description: Introductory laboratory experiments verifying basic electrical laws and circuit behavior.
-
-## Persian Literature
-- degree: associate-electrical-technology
-- description: Study of classical and modern Persian prose, poetry, and literary history.
-
-## Physics (Electricity and Magnetism)
-- degree: associate-electrical-technology
-- description: Fundamental principles of electrostatics, electric fields, magnetism, and electromagnetic induction.
-
-## General Electrical Workshop
-- degree: associate-electrical-technology
-- description: Hands-on training in basic electrical tools, wiring techniques, switches, and residential circuit installation.
-
-## General Mathematics
-- degree: associate-electrical-technology
-- description: Core calculus and algebraic concepts including functions, limits, derivatives, and integrals.
-
-## English Language
-- degree: associate-electrical-technology
-- description: Foundational academic English grammar, reading comprehension, and technical vocabulary.
-
 # Experience
 
-## Part-time Developer
-- org: ELTE Cybersecurity Lab, Budapest
-- period: 2026
-- start: 2026-06
-- end: 2026-09
-- endLabel: 2026
-- summary: Paid work for the lab after the internship, continuing the work I started there.
-- todo: exact start and end months (start/end only place the branch; visitors see 2026)
+<!--
+  Shown as a git graph: each role is a branch from start to end; no end = still going.
+  - period: text visitors see; start / end: YYYY or YYYY-MM (they place the branch)
+  - endLabel: optional text for the merge line instead of the end date
+  - kind: work | study | course | hackathon | life (default work); branch colour follows time
+  - project: <slug> or link: Label | https://... are shown when the role is opened
+  ### Highlights: 2 to 4 facts, optional
+-->
 
 ## Demonstrator, Applications of Discrete Models
 - org: ELTE Faculty of Informatics
-- period: Autumn 2026 to present
+- period: Sep 2026 to Dec 2026
 - start: 2026-09
-- summary: I support students in the practice sessions of a course I took myself.
+- end: 2026-12
+- summary: I supported students in the practice sessions of a course I took myself.
+
+### Highlights
+- Students turned number theory into working cryptography in Python, up to Miller-Rabin and Diffie-Hellman.
+- I asked the question that got students to the answer, so the last step was theirs.
+- I once got stuck in the same places, so I usually knew which step was missing.
 
 ## Software Development Intern
 - org: ELTE Faculty of Informatics (Cybersecurity Lab)
@@ -1191,15 +1126,25 @@ move them out.
 - end: 2026-05
 - summary: Built and deployed the lab portal, during the sixth and last semester of my BSc.
 - project: elte-cybersec-portal
+- link: The lab on GitHub | https://github.com/elte-cybersec
+
+### Highlights
+- Nine pages and a GitHub organisation landing page. Every page reads from one typed data file, so the lab can update it without a developer.
+- A Markdown parser that turns repository READMEs into walkthroughs with chapter navigation.
+- Interactive SVG pieces in React: a research honeycomb, a project graph, a cipher playground and a small game.
+- CI/CD with GitHub Actions, and four chapters of LaTeX documentation for whoever continues it.
 
 ## Blockchain Technology Educator
 - org: Self-employed
 - period: 2017 to 2023
 - start: 2017
 - end: 2023
-- summary: Taught blockchain fundamentals, self-custody wallet security and practical risk
-  management, one-to-one and in groups. Wrote beginner material on how wallets, keys and
-  transactions actually work, and the security mistakes that cost people money.
+- summary: Taught blockchain fundamentals to beginners for six years, one-to-one and in groups.
+
+### Highlights
+- Self-custody wallet security and practical risk management.
+- Beginner material on how wallets, keys and transactions actually work.
+- The security mistakes that cost people money.
 
 ## Founder and Manager
 - org: Amore Café, Tehran
@@ -1207,55 +1152,28 @@ move them out.
 - start: 2015
 - end: 2020-03
 - kind: life
-- summary: Founded and ran a café for five years. Hired and trained a team of 10+, handled
-  suppliers, inventory and budget myself, grew its Instagram to 13.5K followers. Closed in
-  March 2020 when COVID shut hospitality down.
+- summary: Founded and ran a café for five years. It closed in March 2020 when COVID shut
+  hospitality down.
 
-# Education
-
-## MSc Autonomous Systems and Intelligent Robots
-- slug: msc-ausir
-- current: true
-- school: EIT Digital Master School
-- period: Sep 2026 to Jun 2028
-- result: Full tuition scholarship
-
-### Details
-- Double degree, 120 ECTS: ELTE Faculty of Informatics, Budapest (entry year) and KTH Royal
-  Institute of Technology, Stockholm (exit year), plus the EIT Label certificate.
-- Specialisations: Machine Learning for Robotics (ELTE) and Intelligent Software for
-  Autonomous Systems (KTH).
-- Includes an innovation and entrepreneurship track and a four-month industry internship.
-
-## BSc Computer Science
-- slug: bsc-computer-science
-- school: Eötvös Loránd University (ELTE)
-- period: Sep 2023 to Jul 2026
-- result: 4.73/5.00, classification excellent
-
-### Details
-- Thesis 5/5, final exam 5/5.
-- 180 credits in six semesters, on time. Final semester 5.00.
-- Taught in English.
-
-## Associate degree, Electrical Technology (Power)
-- slug: associate-electrical-technology
-- school: Sadra University, Tehran
-- period: 2011 to 2014
-- compact: true
+### Highlights
+- Hired and trained a team of 10+.
+- Handled purchasing, suppliers, inventory and budget myself.
+- Grew its Instagram to 13.5K followers.
 
 # Recognition
 
 ## 1st place, EIT Food Challenge Labs Hungary 2026
-- date: November 2026
+- date: 14 November 2026
 - place: Budapest
-- summary: FridgeMate.
+- summary: I designed the device for FridgeMate, a clip-on fridge camera, and the two-stage
+  pipeline that would run on it.
 - hackathon: fridgemate
 
 ## 2nd place, EIT Water CLICK BLUE 2026
-- date: November 2026
+- date: 24 November 2026
 - place: Vienna
-- summary: BluPest.
+- summary: I made the canvas and the business plan for BluPest, a community-run green space
+  floating on the Danube.
 - hackathon: blupest
 
 ## EIT Digital Master School Scholarship
@@ -1269,10 +1187,10 @@ move them out.
   models with Unreal Engine, LIDAR and photogrammetry. I was unable to relocate to the US at the
   time and continued my studies in Europe.
 
-## Languages
+## Spoken languages
 - kind: note
-- summary: English (full professional, IELTS Academic 7.5 / C1, BSc taught in English),
-  Persian (native).
+- summary: English: full professional, IELTS Academic 7.5 (C1), BSc taught in English.
+  Persian: native.
 
 ## Certificates
 - kind: footnote

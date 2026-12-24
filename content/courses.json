@@ -1,0 +1,1442 @@
+[
+  {
+    "name": "Basic Mathematics",
+    "color": "#5353C6",
+    "description": "Semester 1 refresher and foundation course in mathematics. The first part revisits school algebra: algebraic expressions and radicals, quadratic, exponential, logarithmic and trigonometric equations, estimates and mathematical induction. The second part introduces complex numbers and linear algebra (matrices, determinants, vector spaces, linear independence, basis, rank, eigenvalues, Euclidean spaces) and ends with limits of functions.",
+    "topics": [
+      {
+        "name": "Algebra refresher",
+        "details": "expressions, radicals, absolute values, quadratic equations and inequalities"
+      },
+      {
+        "name": "Exponential, logarithmic and trigonometric equations",
+        "details": "identities and the methods to solve them"
+      },
+      {
+        "name": "Estimates and induction",
+        "details": "order-preserving estimates, quantifiers and proofs for all natural numbers"
+      },
+      {
+        "name": "Complex numbers",
+        "details": "algebraic form, the complex plane, conjugate and absolute value"
+      },
+      {
+        "name": "Matrices and determinants",
+        "details": "operations, inverse matrix, rank and systems of linear equations"
+      },
+      {
+        "name": "Vector spaces",
+        "details": "subspaces, span, linear independence, basis and dimension"
+      },
+      {
+        "name": "Eigenvalues and Euclidean spaces",
+        "details": "eigenvectors, diagonalization, projections and the Gram-Schmidt process"
+      },
+      {
+        "name": "Limits of functions",
+        "details": "limits at infinity, composition and inverse functions"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Basic-Mathematics"
+  },
+  {
+    "name": "Business Fundamentals",
+    "color": "#857047",
+    "description": "Semester 1 introduction to entrepreneurship. It covers the entrepreneur and market analysis, idea validation and effectuation, marketing, management, leadership and team roles, financing a startup, and intrapreneurship and startup ecosystems.",
+    "topics": [
+      {
+        "name": "The entrepreneur",
+        "details": "who starts a business and how to look at a market"
+      },
+      {
+        "name": "Idea validation",
+        "details": "test an idea before spending money, and effectuation"
+      },
+      {
+        "name": "Marketing",
+        "details": "reach the right customers"
+      },
+      {
+        "name": "Management and teams",
+        "details": "leadership and team roles"
+      },
+      {
+        "name": "Financing",
+        "details": "where a startup gets its money"
+      },
+      {
+        "name": "Intrapreneurship",
+        "details": "new ideas inside a company, startup ecosystems and the triple helix"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Business-Fundamentals"
+  },
+  {
+    "name": "Computer Systems (Shell and PowerShell)",
+    "color": "#17825E",
+    "description": "Semester 1 course on how a computer and its operating system work, and how to control them from the command line. It covers the file system and permissions, processes, redirection and filters, regular expressions, Bash shell scripting with sed and awk, networks, Windows scripting and PowerShell, and ends with encryption and RSA.",
+    "topics": [
+      {
+        "name": "Computers and data",
+        "details": "architecture, bits and bytes, tasks of an operating system"
+      },
+      {
+        "name": "Files and permissions",
+        "details": "the Linux file system and who may do what"
+      },
+      {
+        "name": "Processes and filters",
+        "details": "redirection, pipes and regular expressions"
+      },
+      {
+        "name": "Shell scripting",
+        "details": "variables, parameters, tests, loops and functions"
+      },
+      {
+        "name": "sed and awk",
+        "details": "search, replace and calculate in text files"
+      },
+      {
+        "name": "Networks",
+        "details": "layer models, IP addresses, DNS and DHCP"
+      },
+      {
+        "name": "Windows scripting",
+        "details": "batch files and Windows Script Host"
+      },
+      {
+        "name": "PowerShell",
+        "details": "objects instead of text, pipelines, functions and administration"
+      },
+      {
+        "name": "Encryption",
+        "details": "the RSA algorithm and the number theory behind it"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Computer-Systems-Shell-and-PowerShell"
+  },
+  {
+    "name": "Functional Programming",
+    "color": "#8353C6",
+    "description": "Semester 1 introduction to functional programming in the Clean language. It covers defining functions, lists, higher-order functions and recursion, tuples, list comprehensions and infinite lists, sorting, records, arrays, algebraic types and trees, abstract data types, and type classes. The folder exams/haskell-self-practice has solutions of similar tasks in Haskell.",
+    "topics": [
+      {
+        "name": "Functions",
+        "details": "definitions, guards and patterns, no changing variables"
+      },
+      {
+        "name": "Lists",
+        "details": "take, drop, map, filter, foldr and lists of lists"
+      },
+      {
+        "name": "Recursion and higher-order functions",
+        "details": "accumulators, folding, composition and partial application"
+      },
+      {
+        "name": "Tuples and list comprehensions",
+        "details": "also with infinite lists"
+      },
+      {
+        "name": "Sorting and primes",
+        "details": "classic algorithms in a few lines"
+      },
+      {
+        "name": "Records and arrays",
+        "details": "named fields and direct access by index"
+      },
+      {
+        "name": "Algebraic types and trees",
+        "details": "your own types, search trees and abstract data types"
+      },
+      {
+        "name": "Type classes",
+        "details": "one name for many types, with instances"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Functional-Programming"
+  },
+  {
+    "name": "Imperative Programming (C)",
+    "color": "#596CA6",
+    "description": "Semester 1 course on imperative programming in C. It covers the rules of programming languages, base types, arrays and pointers, expressions and statements, scope, the dynamic and static structure of a program, dynamic memory on the heap, and building your own types and linked structures.",
+    "topics": [
+      {
+        "name": "Rules of a language",
+        "details": "lexical, syntactic and semantic rules"
+      },
+      {
+        "name": "Base types",
+        "details": "numbers and characters in memory"
+      },
+      {
+        "name": "Arrays and pointers",
+        "details": "addresses, indexing and strings"
+      },
+      {
+        "name": "Expressions and statements",
+        "details": "evaluation order and control structures"
+      },
+      {
+        "name": "Functions and scope",
+        "details": "execution stack, recursion, lifetime and passing by value"
+      },
+      {
+        "name": "The heap",
+        "details": "malloc, free and the usual mistakes"
+      },
+      {
+        "name": "Program structure",
+        "details": "preprocessor, compiling, linking and header files"
+      },
+      {
+        "name": "Own types",
+        "details": "struct, union, enum and linked structures"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Imperative-Programming-C"
+  },
+  {
+    "name": "Learning Methodology",
+    "color": "#CC6690",
+    "description": "Semester 1 preparation course for university life and learning skills. Its seven classes cover an introduction, identity, psychoeducation, intercultural environment, learning methodology, time management and stress management.",
+    "topics": [
+      {
+        "name": "Identity",
+        "details": "who I am as a student, fixed and growth mindset"
+      },
+      {
+        "name": "Psychoeducation",
+        "details": "soft skills, healthy habits and where to get help"
+      },
+      {
+        "name": "Intercultural environment",
+        "details": "living and studying with people from many countries"
+      },
+      {
+        "name": "Learning methods",
+        "details": "how memory works, mind maps and the PQRST method"
+      },
+      {
+        "name": "Time management",
+        "details": "types of procrastination, the Eisenhower matrix and Pomodoro"
+      },
+      {
+        "name": "Stress management",
+        "details": "good and bad stress, and ways to cope with it"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Learning-Methodology"
+  },
+  {
+    "name": "Programming (C#)",
+    "color": "#7E5095",
+    "description": "Semester 1 introduction to programming in C#. The focus is on solving problems methodically: writing a specification first, then applying patterns of algorithms (summation, counting, maximum search, linear search, selection, copy, multiple item selection and their combinations), with arrays, records, matrices and sorting.",
+    "topics": [
+      {
+        "name": "Specification first",
+        "details": "input, output, precondition and postcondition"
+      },
+      {
+        "name": "Loops",
+        "details": "while, do-while and for"
+      },
+      {
+        "name": "Patterns of algorithms",
+        "details": "summation, counting, maximum, search, decision and selection"
+      },
+      {
+        "name": "Sequence to sequence",
+        "details": "copy, multiple item selection, partitioning, intersection and union"
+      },
+      {
+        "name": "Data types",
+        "details": "arrays, records, sets, matrices and text"
+      },
+      {
+        "name": "Combining patterns",
+        "details": "program transformation and nested problems"
+      },
+      {
+        "name": "Sorting",
+        "details": "generalized patterns and simple sorts"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Programming-CSharp"
+  },
+  {
+    "name": "Algorithms and Data Structures 1",
+    "color": "#089191",
+    "description": "Semester 2 course on basic algorithms and data structures. It covers time complexity, simple sorts, divide and conquer with merge sort and quicksort, stacks and reverse Polish notation, singly and doubly linked lists, queues, binary trees and binary search trees, heaps and heapsort, sorting in linear time, and hash tables.",
+    "topics": [
+      {
+        "name": "Time complexity",
+        "details": "count the steps and use Big-O"
+      },
+      {
+        "name": "Simple sorts",
+        "details": "insertion, selection and bubble sort"
+      },
+      {
+        "name": "Divide and conquer",
+        "details": "merge sort and quicksort"
+      },
+      {
+        "name": "Stacks and queues",
+        "details": "with reverse Polish notation"
+      },
+      {
+        "name": "Linked lists",
+        "details": "singly and doubly linked, step by step"
+      },
+      {
+        "name": "Trees and heaps",
+        "details": "binary search trees, priority queue and heapsort"
+      },
+      {
+        "name": "Linear sorting",
+        "details": "counting, radix and bucket sort, and why comparison sorts cannot be faster"
+      },
+      {
+        "name": "Hash tables",
+        "details": "find a key in constant time on average"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Algorithms-and-Data-Structures-1"
+  },
+  {
+    "name": "Analysis 1",
+    "color": "#C20A57",
+    "description": "Semester 2 course in real analysis: supremum and infimum, limits of sequences, infinite series and convergence tests, power series, and limits of functions.",
+    "topics": [
+      {
+        "name": "Real numbers",
+        "details": "supremum, infimum and boundedness"
+      },
+      {
+        "name": "Inequalities and polynomials",
+        "details": "triangle and Bernoulli inequality, Horner's scheme"
+      },
+      {
+        "name": "Sequences",
+        "details": "convergence, monotone sequences, the number e and infinite limits"
+      },
+      {
+        "name": "Series",
+        "details": "convergence tests and products of series"
+      },
+      {
+        "name": "Power series",
+        "details": "radius of convergence, exponential, trigonometric and hyperbolic functions"
+      },
+      {
+        "name": "Limits of functions",
+        "details": "one-sided limits, rational and analytical functions"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Analysis-1"
+  },
+  {
+    "name": "Discrete Mathematics 1",
+    "color": "#8E26D9",
+    "description": "Semester 2 course in discrete mathematics. It covers sets and logic, relations, equivalence relations and partial orders, functions, complex numbers in algebraic and polar form and roots of unity, combinatorics and enumeration, the binomial theorem and inclusion-exclusion, and undirected graphs.",
+    "topics": [
+      {
+        "name": "Sets and logic",
+        "details": "operations, truth tables and quantifiers"
+      },
+      {
+        "name": "Relations",
+        "details": "equivalence relations, partial orders and Hasse diagrams"
+      },
+      {
+        "name": "Functions",
+        "details": "injective, surjective and bijective"
+      },
+      {
+        "name": "Complex numbers",
+        "details": "algebraic and polar form, roots of unity"
+      },
+      {
+        "name": "Combinatorics",
+        "details": "permutations, variations, combinations and the pigeonhole principle"
+      },
+      {
+        "name": "Binomial theorem and inclusion-exclusion",
+        "details": "expand powers and count sets that overlap"
+      },
+      {
+        "name": "Graphs",
+        "details": "degrees, paths and cycles, trees, Euler trails and planar graphs"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Discrete-Mathematics-1"
+  },
+  {
+    "name": "Object-Oriented Programming",
+    "color": "#9939AC",
+    "description": "Semester 2 course on object-oriented programming in C#. It covers classes and objects, collections and enumerators combined with algorithmic patterns, sequential input files, class relationships (association, aggregation, composition), inheritance, abstract classes, interfaces, polymorphism and design patterns such as singleton, iterator and factory method, finished with full case studies.",
+    "topics": [
+      {
+        "name": "Classes and objects",
+        "details": "from procedures to types with a state"
+      },
+      {
+        "name": "Exceptions and unit tests",
+        "details": "react to wrong input and check a class"
+      },
+      {
+        "name": "Enumerators",
+        "details": "one interface to walk through files, lists and own collections"
+      },
+      {
+        "name": "Sequential files",
+        "details": "reading and combining with the patterns of algorithms"
+      },
+      {
+        "name": "Relationships",
+        "details": "association, aggregation and composition"
+      },
+      {
+        "name": "Inheritance",
+        "details": "abstract classes, interfaces and polymorphism"
+      },
+      {
+        "name": "Design patterns",
+        "details": "singleton, iterator, bridge, factory method and template method"
+      },
+      {
+        "name": "Case studies",
+        "details": "full tasks from the description to classes and code"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Object-Oriented-Programming"
+  },
+  {
+    "name": "Programming Languages (Java)",
+    "color": "#DA730B",
+    "description": "Semester 2 course on the Java language for students who already know C. It covers OOP basics, packages, types and memory, expressions and statements, exceptions, methods, generics, inheritance, subtyping and dynamic binding, interfaces, equality, the type hierarchy, nested types, and unit tests with JUnit 5.",
+    "topics": [
+      {
+        "name": "From C to Java",
+        "details": "what stays and what is new"
+      },
+      {
+        "name": "Classes and packages",
+        "details": "visibility and code organization"
+      },
+      {
+        "name": "Types and memory",
+        "details": "references, arrays, enums and the garbage collector"
+      },
+      {
+        "name": "Unit testing",
+        "details": "check a class with JUnit 5"
+      },
+      {
+        "name": "Exceptions",
+        "details": "try, catch, finally and own exceptions"
+      },
+      {
+        "name": "Generics",
+        "details": "safe collections and own generic classes"
+      },
+      {
+        "name": "Inheritance and interfaces",
+        "details": "subtyping and dynamic binding"
+      },
+      {
+        "name": "Equality",
+        "details": "equals and hashCode done right"
+      },
+      {
+        "name": "Nested types and lambdas",
+        "details": "static, inner, local and anonymous classes"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Programming-Languages-Java"
+  },
+  {
+    "name": "Web Development 1",
+    "color": "#D95326",
+    "description": "Semester 2 introduction to building web pages with HTML5 and CSS. It covers the structure of a page, wireframes, CSS selectors and the box model, user experience, accessibility, and responsive design with Bootstrap 5. The homework is a complete website in plain HTML, CSS and JavaScript.",
+    "topics": [
+      {
+        "name": "HTML5",
+        "details": "structure of a page with the right elements"
+      },
+      {
+        "name": "Wireframes",
+        "details": "plan a page before building it"
+      },
+      {
+        "name": "CSS3",
+        "details": "selectors, specificity, box model and units"
+      },
+      {
+        "name": "User experience",
+        "details": "ten heuristics, personas and tests with users"
+      },
+      {
+        "name": "Accessibility",
+        "details": "pages that everybody can use, WCAG"
+      },
+      {
+        "name": "Responsive design",
+        "details": "media queries and the Bootstrap 5 grid"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Web-Development-1"
+  },
+  {
+    "name": "Algorithms and Data Structures 2",
+    "color": "#339966",
+    "description": "Semester 3 continuation of Algorithms and Data Structures. It covers graph representations, breadth-first and depth-first search, AVL and B+ trees, minimum spanning trees (Prim, Kruskal with disjoint sets), single-source shortest paths (Dijkstra, DAGs, Bellman-Ford), all-pairs shortest paths with Floyd-Warshall and transitive closure, string matching and data compression.",
+    "topics": [
+      {
+        "name": "Balanced trees",
+        "details": "AVL rotations and B+ trees"
+      },
+      {
+        "name": "Graph basics",
+        "details": "adjacency matrix and adjacency list"
+      },
+      {
+        "name": "Graph search",
+        "details": "breadth-first and depth-first search, topological order"
+      },
+      {
+        "name": "Minimum spanning trees",
+        "details": "Prim and Kruskal with disjoint sets"
+      },
+      {
+        "name": "Shortest paths",
+        "details": "Dijkstra, DAG and Bellman-Ford"
+      },
+      {
+        "name": "All pairs",
+        "details": "Floyd-Warshall and transitive closure"
+      },
+      {
+        "name": "String matching",
+        "details": "brute force, Quick Search and Knuth-Morris-Pratt"
+      },
+      {
+        "name": "Data compression",
+        "details": "Huffman coding and LZW"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Algorithms-and-Data-Structures-2"
+  },
+  {
+    "name": "Analysis 2",
+    "color": "#DD3C7F",
+    "description": "Semester 3 course in calculus: continuity, differentiation and its rules, extrema and optimization, L'Hospital's rule and Taylor polynomials, function analysis, indefinite, definite and improper integrals, and functions of two variables (partial derivatives, extrema and multiple integrals).",
+    "topics": [
+      {
+        "name": "Continuity and derivatives",
+        "details": "rules, tangents and inverse functions"
+      },
+      {
+        "name": "Extrema",
+        "details": "optimization and function analysis"
+      },
+      {
+        "name": "L'Hospital and Taylor",
+        "details": "limits and approximation by polynomials"
+      },
+      {
+        "name": "Integrals",
+        "details": "antiderivatives, by parts, substitution and definite integrals"
+      },
+      {
+        "name": "Improper integrals",
+        "details": "integrals over infinite intervals and of unbounded functions"
+      },
+      {
+        "name": "Applications of integrals",
+        "details": "area, arc length and volume"
+      },
+      {
+        "name": "Two variables",
+        "details": "partial derivatives, extrema and multiple integrals"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Analysis-2"
+  },
+  {
+    "name": "Applications of Discrete Models",
+    "color": "#7979D2",
+    "description": "Semester 3 course applying number theory and algebra to computing and cryptography. It covers divisibility and primes, GCD and the extended Euclidean algorithm, congruences and the Chinese remainder theorem, modular exponentiation and discrete logarithms, primality testing, Diffie-Hellman key agreement, polynomial arithmetic and CRC, polynomial interpolation and secret sharing.",
+    "topics": [
+      {
+        "name": "Divisibility",
+        "details": "primes, GCD and the extended Euclidean algorithm"
+      },
+      {
+        "name": "Congruences",
+        "details": "modular inverse and the Chinese remainder theorem"
+      },
+      {
+        "name": "Modular exponentiation",
+        "details": "orders and discrete logarithms"
+      },
+      {
+        "name": "Prime numbers",
+        "details": "Fermat and Miller-Rabin tests, generation of large primes"
+      },
+      {
+        "name": "Diffie-Hellman",
+        "details": "agree on a key in public"
+      },
+      {
+        "name": "Polynomials",
+        "details": "CRC, interpolation and secret sharing"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Applications-of-Discrete-Models"
+  },
+  {
+    "name": "Introduction to Machine Learning",
+    "color": "#F65555",
+    "description": "Semester 3 overview of artificial intelligence and machine learning. It covers the ethics and history of AI, AI as optimisation, supervised, unsupervised and reinforcement learning, neural networks, and nature-inspired methods: evolutionary algorithms, swarm intelligence, bio-inspired collective algorithms and multi-agent simulation.",
+    "topics": [
+      {
+        "name": "Rules and ethics of AI",
+        "details": "authorship, mistakes and effects on society"
+      },
+      {
+        "name": "History of AI",
+        "details": "from the first programs to today"
+      },
+      {
+        "name": "AI as optimisation",
+        "details": "a search for the best value"
+      },
+      {
+        "name": "Supervised learning",
+        "details": "learn from examples with answers"
+      },
+      {
+        "name": "Neural networks",
+        "details": "neurons, weights and how a perceptron is trained"
+      },
+      {
+        "name": "Unsupervised learning",
+        "details": "find groups without answers"
+      },
+      {
+        "name": "Reinforcement learning",
+        "details": "learn from reward"
+      },
+      {
+        "name": "Nature-inspired methods",
+        "details": "evolution, swarms and many agents"
+      },
+      {
+        "name": "Simulations in NetLogo",
+        "details": "flocking, ant sorting, segregation and traffic"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Introduction-to-Machine-Learning"
+  },
+  {
+    "name": "Programming in Python",
+    "color": "#0981AA",
+    "description": "Semester 3 course on Python. It covers the language basics (control flow, functions, lists, dictionaries, modules, exceptions, object-oriented programming, iterators and files), then applications: data formats (XML, JSON, YAML), web APIs, Python in IoT, big data and analytics, testing and simple linear regression.",
+    "topics": [
+      {
+        "name": "Basics",
+        "details": "control flow, functions and lists"
+      },
+      {
+        "name": "Data structures",
+        "details": "tuples, dictionaries, sets and strings"
+      },
+      {
+        "name": "Modules",
+        "details": "pip, virtual environments and own modules"
+      },
+      {
+        "name": "Objects",
+        "details": "classes, inheritance, iterators and exceptions"
+      },
+      {
+        "name": "Data formats",
+        "details": "XML, JSON and YAML"
+      },
+      {
+        "name": "Web APIs",
+        "details": "use one, and build one with FastAPI"
+      },
+      {
+        "name": "IoT and big data",
+        "details": "a smart home simulator and analytics"
+      },
+      {
+        "name": "Testing and regression",
+        "details": "unit tests and a first model"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Programming-in-Python"
+  },
+  {
+    "name": "Programming Technology",
+    "color": "#AD661F",
+    "description": "Semester 3 course on building larger Java programs. It covers classes and UML class diagrams, inheritance, generics and collections, exceptions and files, Swing GUIs and event handling, databases with JDBC, and dynamic modeling with state, sequence, activity and use case diagrams.",
+    "topics": [
+      {
+        "name": "UML",
+        "details": "class diagrams that match the code"
+      },
+      {
+        "name": "Inheritance",
+        "details": "abstract classes, interfaces and polymorphism"
+      },
+      {
+        "name": "Generics and collections",
+        "details": "lists, sets, maps and sorting"
+      },
+      {
+        "name": "Exceptions and files",
+        "details": "read data and handle bad input"
+      },
+      {
+        "name": "Swing",
+        "details": "windows, menus, dialogs, drawing and the event model"
+      },
+      {
+        "name": "JDBC",
+        "details": "store and show data from a database"
+      },
+      {
+        "name": "Dynamic modeling",
+        "details": "state, sequence, activity and use case diagrams"
+      },
+      {
+        "name": "Games as projects",
+        "details": "Hunting, Capitaly and Labyrinth"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Programming-Technology"
+  },
+  {
+    "name": "Web Programming",
+    "color": "#AA8F09",
+    "description": "Semester 3 course on client-side and server-side web programming. The JavaScript part covers the DOM, events, forms, canvas games and AJAX with fetch; the PHP part covers request parameters and validation, JSON file storage, CRUD applications, authentication and sessions.",
+    "topics": [
+      {
+        "name": "JavaScript",
+        "details": "functions, arrays, objects and classes"
+      },
+      {
+        "name": "The DOM",
+        "details": "read, build and change a page"
+      },
+      {
+        "name": "Events",
+        "details": "handlers, bubbling and delegation"
+      },
+      {
+        "name": "Application design",
+        "details": "keep the data and the page apart"
+      },
+      {
+        "name": "Browser tools",
+        "details": "timers, localStorage, forms and canvas games"
+      },
+      {
+        "name": "Asynchronous code",
+        "details": "promises, async and await, fetch"
+      },
+      {
+        "name": "PHP",
+        "details": "templates, form processing and validation"
+      },
+      {
+        "name": "Data storage",
+        "details": "JSON files behind a small storage class"
+      },
+      {
+        "name": "Sessions",
+        "details": "login, authentication and file upload"
+      },
+      {
+        "name": "Architecture",
+        "details": "Post-Redirect-Get and MVC"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Web-Programming"
+  },
+  {
+    "name": "Advanced Web Programming",
+    "color": "#229BC3",
+    "description": "Semester 4 course on modern web development. It covers CSS frameworks, Node.js and npm, single-page applications with React and TypeScript, and server-side applications and APIs with Laravel.",
+    "topics": [
+      {
+        "name": "CSS frameworks",
+        "details": "build a layout from ready classes"
+      },
+      {
+        "name": "Node.js and npm",
+        "details": "modules, packages and scripts"
+      },
+      {
+        "name": "React",
+        "details": "components, props, state, hooks and context"
+      },
+      {
+        "name": "TypeScript",
+        "details": "types that find mistakes before the browser does"
+      },
+      {
+        "name": "Laravel",
+        "details": "routes, controllers, models, migrations and Blade views"
+      },
+      {
+        "name": "Full projects",
+        "details": "a family budget app and a learning management system"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Advanced-Web-Programming"
+  },
+  {
+    "name": "Cybersecurity Basics",
+    "color": "#C32222",
+    "description": "Semester 4 introduction to IT security. It covers basic terminology, information gathering, network, physical, web application, software, mobile and IoT security, cryptography and passwords, malware, and the role of AI in security.",
+    "topics": [
+      {
+        "name": "Terminology",
+        "details": "threat, vulnerability, risk and the CIA goals"
+      },
+      {
+        "name": "Information gathering",
+        "details": "what an attacker can find in public"
+      },
+      {
+        "name": "Network security",
+        "details": "firewalls, VPNs, segmentation and Zero Trust"
+      },
+      {
+        "name": "Physical security",
+        "details": "access control, surveillance and typical weaknesses"
+      },
+      {
+        "name": "Web security",
+        "details": "injection, cross-site scripting and sessions"
+      },
+      {
+        "name": "Cryptography and passwords",
+        "details": "hashing, salt and cracking"
+      },
+      {
+        "name": "Software security",
+        "details": "common bugs and how to avoid them"
+      },
+      {
+        "name": "Mobile and IoT",
+        "details": "small devices, big problems"
+      },
+      {
+        "name": "Malware",
+        "details": "types, detection and antivirus"
+      },
+      {
+        "name": "AI and security",
+        "details": "help for both sides"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Cybersecurity-Basics"
+  },
+  {
+    "name": "Databases 1",
+    "color": "#C6535C",
+    "description": "Semester 4 introduction to relational databases. It covers the relational model and relational algebra, SQL queries, functions, aggregation, joins and subqueries, data modification and transactions, PL/SQL procedures and cursors, recursive queries and Datalog, functional dependencies and normal forms, and the entity-relationship model.",
+    "topics": [
+      {
+        "name": "Relational model",
+        "details": "tables, keys and relational algebra"
+      },
+      {
+        "name": "SQL queries",
+        "details": "joins, subqueries, grouping and functions"
+      },
+      {
+        "name": "Changing data",
+        "details": "INSERT, UPDATE, DELETE and transactions"
+      },
+      {
+        "name": "PL/SQL",
+        "details": "functions, procedures, cursors and exceptions"
+      },
+      {
+        "name": "Recursion",
+        "details": "Datalog, recursive WITH and CONNECT BY"
+      },
+      {
+        "name": "Database design",
+        "details": "functional dependencies and normal forms"
+      },
+      {
+        "name": "Entity-relationship model",
+        "details": "from an idea to tables"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Databases-1"
+  },
+  {
+    "name": "Fundamentals of Theory of Computation 1",
+    "color": "#707906",
+    "description": "Semester 4 course on formal languages and automata. It covers languages and grammars, the Chomsky hierarchy, regular expressions, finite automata, determinisation and minimisation, Kleene's theorem and the pumping lemma, context-free grammars (Chomsky normal form, CYK), pushdown automata and the Bar-Hillel lemma.",
+    "topics": [
+      {
+        "name": "Languages and grammars",
+        "details": "words, operations and derivations"
+      },
+      {
+        "name": "Chomsky hierarchy",
+        "details": "four classes of languages"
+      },
+      {
+        "name": "Regular languages",
+        "details": "linear grammars and regular expressions"
+      },
+      {
+        "name": "Finite automata",
+        "details": "deterministic, nondeterministic and minimal"
+      },
+      {
+        "name": "Kleene and pumping lemma",
+        "details": "what is regular and what is not"
+      },
+      {
+        "name": "Context-free grammars",
+        "details": "Chomsky normal form and CYK"
+      },
+      {
+        "name": "Pushdown automata",
+        "details": "an automaton with a stack"
+      },
+      {
+        "name": "Bar-Hillel lemma",
+        "details": "show that a language is not context-free"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-BSC-Fundamentals-of-Theory-of-Computation-1"
+  },
+  {
+    "name": "Numerical Methods",
+    "color": "#0B84DA",
+    "description": "Semester 4 course on numerical methods. It covers machine numbers and error analysis, Gaussian elimination and LU decomposition, vector and matrix norms and the condition number, roots of polynomials and nonlinear equations (bisection, fixed-point iteration, Newton's method), polynomial interpolation and Chebyshev polynomials, least squares and numerical integration.",
+    "topics": [
+      {
+        "name": "Machine numbers",
+        "details": "how a computer rounds"
+      },
+      {
+        "name": "Error analysis",
+        "details": "how errors grow"
+      },
+      {
+        "name": "Linear systems",
+        "details": "Gaussian elimination and LU decomposition"
+      },
+      {
+        "name": "Norms",
+        "details": "condition number and sensitivity"
+      },
+      {
+        "name": "Roots",
+        "details": "Horner, bisection, fixed-point iteration and Newton"
+      },
+      {
+        "name": "Interpolation",
+        "details": "Lagrange, Newton and Chebyshev points"
+      },
+      {
+        "name": "Least squares",
+        "details": "the best line through data"
+      },
+      {
+        "name": "Integration",
+        "details": "Newton-Cotes and composite rules"
+      }
+    ],
+    "url": ""
+  },
+  {
+    "name": "Operating Systems",
+    "color": "#3E6B74",
+    "description": "Semester 4 course on operating systems. The lectures cover computer architecture, data storage, file systems, processes and interprocess communication, scheduling, I/O devices and deadlocks, memory management and modern OS environments. The practice part is systems programming in C on Linux: file system calls, fork and exec, signals, pipes, message queues, shared memory, semaphores and sockets.",
+    "topics": [
+      {
+        "name": "Architecture and history",
+        "details": "from hardware to a modern system"
+      },
+      {
+        "name": "Storage and file systems",
+        "details": "disks, blocks and directories"
+      },
+      {
+        "name": "Processes",
+        "details": "scheduling, critical sections and IPC problems"
+      },
+      {
+        "name": "Deadlocks and I/O",
+        "details": "how they happen and how to avoid them"
+      },
+      {
+        "name": "Memory management",
+        "details": "paging, segmentation and page replacement"
+      },
+      {
+        "name": "Modern systems",
+        "details": "real-time systems, Linux, Android and Windows"
+      },
+      {
+        "name": "System calls in C",
+        "details": "files, fork, exec and signals"
+      },
+      {
+        "name": "Communication",
+        "details": "pipes, message queues, shared memory, semaphores and sockets"
+      }
+    ],
+    "url": ""
+  },
+  {
+    "name": "Programming Theory",
+    "color": "#955073",
+    "description": "Semester 4 course on the mathematical theory of programs. It covers the state space, problems and programs, program functions and the notion of a solution, the weakest precondition, the theorem of specification, program constructs (sequence, selection, loop) and the rules for verifying them.",
+    "topics": [
+      {
+        "name": "Mathematical background",
+        "details": "relations, functions and logical functions"
+      },
+      {
+        "name": "Basic notions",
+        "details": "statespace, problem and program"
+      },
+      {
+        "name": "Program function",
+        "details": "when does a program solve a problem?"
+      },
+      {
+        "name": "Weakest precondition",
+        "details": "what must be true before the program starts"
+      },
+      {
+        "name": "Specification",
+        "details": "describe a problem with a precondition and a postcondition"
+      },
+      {
+        "name": "Program constructs",
+        "details": "sequence, selection and loop"
+      },
+      {
+        "name": "Verification",
+        "details": "rules, invariant and termination"
+      }
+    ],
+    "url": ""
+  },
+  {
+    "name": "Software Technology",
+    "color": "#589108",
+    "description": "Semester 4 course on how software is built in teams. It covers the development process, requirements and specification, object-oriented design and design patterns, version control, testing and test-driven development, build systems and continuous integration, multithreading in Swing, and networking.",
+    "topics": [
+      {
+        "name": "Development process",
+        "details": "phases, models and agile teams"
+      },
+      {
+        "name": "Requirements",
+        "details": "functional, non-functional and use cases"
+      },
+      {
+        "name": "Design",
+        "details": "object-oriented design, SOLID and design patterns"
+      },
+      {
+        "name": "Version control",
+        "details": "branches, merging and project tools"
+      },
+      {
+        "name": "Testing",
+        "details": "unit tests, coverage and test-driven development"
+      },
+      {
+        "name": "Build and CI",
+        "details": "Ant, Maven and automatic pipelines"
+      },
+      {
+        "name": "Threads and network",
+        "details": "Swing without freezing and multiplayer games"
+      }
+    ],
+    "url": ""
+  },
+  {
+    "name": "Advanced Java",
+    "color": "#AC4C39",
+    "description": "Semester 5 course on advanced Java. It covers enums, unit testing with JUnit 5, generic collections, streams and functional interfaces, I/O, serialization and networking, recursion and lambdas, reflection and annotations, concurrency with fork/join, genetic algorithms and Swing GUIs.",
+    "topics": [
+      {
+        "name": "Enums",
+        "details": "constants with their own data and methods"
+      },
+      {
+        "name": "Unit testing",
+        "details": "JUnit 5 with parameters and generated data"
+      },
+      {
+        "name": "Generic collections",
+        "details": "a map that works in both directions"
+      },
+      {
+        "name": "I/O and networking",
+        "details": "files, serialization and sockets"
+      },
+      {
+        "name": "Lambdas and recursion",
+        "details": "functional interfaces and streams"
+      },
+      {
+        "name": "Reflection",
+        "details": "look into classes and read annotations"
+      },
+      {
+        "name": "Concurrency",
+        "details": "threads, locks and fork/join"
+      },
+      {
+        "name": "Genetic algorithms",
+        "details": "find a good solution by selection and mutation"
+      },
+      {
+        "name": "Swing",
+        "details": "a window that animates the Game of Life"
+      }
+    ],
+    "url": ""
+  },
+  {
+    "name": "Applied Data Science",
+    "color": "#178220",
+    "description": "Semester 5 course connecting data science to business. It covers the data science lifecycle and business intelligence, clustering, content delivery networks and AI security, retrieval-augmented generation, data visualization, enterprise data architectures, and ERP systems with SAP S/4HANA and ABAP.",
+    "topics": [
+      {
+        "name": "Data science and BI",
+        "details": "from raw data to a decision"
+      },
+      {
+        "name": "Clustering",
+        "details": "find groups in data without labels"
+      },
+      {
+        "name": "CDN data and AI security",
+        "details": "monitoring data, attacks on models and protection"
+      },
+      {
+        "name": "RAG",
+        "details": "a language model that looks up your documents"
+      },
+      {
+        "name": "Visualization",
+        "details": "charts and dashboards that are easy to read"
+      },
+      {
+        "name": "Data architectures",
+        "details": "warehouse, lake, lakehouse and data mesh"
+      },
+      {
+        "name": "ERP systems",
+        "details": "SAP S/4HANA with the Global Bike case"
+      },
+      {
+        "name": "ABAP",
+        "details": "write programs inside an SAP system"
+      }
+    ],
+    "url": ""
+  },
+  {
+    "name": "Artificial Intelligence",
+    "color": "#DA0BDA",
+    "description": "Semester 5 course on artificial intelligence. It covers the state-space model, local search, backtracking, graph search and two-player games, evolutionary algorithms, neural networks with TensorFlow and Keras, machine learning experiments, natural language processing with spaCy and recurrent networks, and unsupervised learning.",
+    "topics": [
+      {
+        "name": "State-space model",
+        "details": "describe a problem as states and steps"
+      },
+      {
+        "name": "Search",
+        "details": "local search, backtracking, graph search and A"
+      },
+      {
+        "name": "Two-player games",
+        "details": "minimax and alpha-beta pruning"
+      },
+      {
+        "name": "Evolutionary algorithms",
+        "details": "selection, crossover and mutation"
+      },
+      {
+        "name": "Neural networks",
+        "details": "the theory, NumPy basics and TensorFlow"
+      },
+      {
+        "name": "Experiments",
+        "details": "train, validate and test in a fair way"
+      },
+      {
+        "name": "Language",
+        "details": "word embeddings, spaCy and recurrent networks"
+      },
+      {
+        "name": "Unsupervised learning",
+        "details": "k-means, topic models, PCA and autoencoders"
+      }
+    ],
+    "url": ""
+  },
+  {
+    "name": "Concurrent Programming",
+    "color": "#6A87AF",
+    "description": "Semester 5 course on concurrent programming in Java. It covers threads and synchronization, executors and tasks, thread-safe data structures, producer-consumer with blocking queues, wait and notify, explicit locks, conditions and synchronizers, concurrent maps and atomics, deadlocks, the memory model, stopping computations, GUI threads and stream-based communication.",
+    "topics": [
+      {
+        "name": "Threads",
+        "details": "start, join and synchronize"
+      },
+      {
+        "name": "Executors",
+        "details": "tasks, futures and thread pools"
+      },
+      {
+        "name": "Thread-safe data",
+        "details": "concurrent collections and atomics"
+      },
+      {
+        "name": "Producer-consumer",
+        "details": "blocking queues, wait and notify"
+      },
+      {
+        "name": "Locks",
+        "details": "explicit locks, conditions and synchronizers"
+      },
+      {
+        "name": "Deadlocks",
+        "details": "how they happen and how to avoid them"
+      },
+      {
+        "name": "Memory model",
+        "details": "visibility and volatile"
+      },
+      {
+        "name": "Stopping",
+        "details": "interrupts and clean shutdown"
+      },
+      {
+        "name": "GUI threads",
+        "details": "keep a Swing window responsive"
+      },
+      {
+        "name": "Stream-based communication",
+        "details": "pipes and sockets between threads and programs"
+      }
+    ],
+    "url": ""
+  },
+  {
+    "name": "Database Systems 2",
+    "color": "#855747",
+    "description": "Semester 5 course on how a database system works inside, using Oracle. It covers the architecture and data dictionary, physical storage, indexes (B+ trees, bitmaps, hashing), special table types, query processing and execution plans, optimizer hints, crash recovery with logging, and concurrency control with locks and isolation levels.",
+    "topics": [
+      {
+        "name": "Architecture",
+        "details": "memory, processes and the data dictionary"
+      },
+      {
+        "name": "Physical storage",
+        "details": "segments, extents, blocks and ROWID"
+      },
+      {
+        "name": "Indexes",
+        "details": "B+ trees, bitmaps and hashing"
+      },
+      {
+        "name": "Special tables",
+        "details": "index-organized, partitioned and clustered"
+      },
+      {
+        "name": "Query processing",
+        "details": "logical plans, size estimates and cost"
+      },
+      {
+        "name": "Execution plans",
+        "details": "read them and use optimizer hints"
+      },
+      {
+        "name": "Recovery",
+        "details": "undo, redo and undo/redo logging"
+      },
+      {
+        "name": "Concurrency",
+        "details": "serializability, two-phase locking and isolation levels"
+      }
+    ],
+    "url": ""
+  },
+  {
+    "name": "Fundamentals of Theory of Computation 2",
+    "color": "#7E9550",
+    "description": "Semester 5 course on logic, computability and complexity. It covers propositional and first-order logic with normal forms and resolution, Turing machines (single and multi-tape), undecidability and Rice's theorem, and complexity theory: P, NP, NP-completeness and space complexity.",
+    "topics": [
+      {
+        "name": "Propositional logic",
+        "details": "normal forms and resolution"
+      },
+      {
+        "name": "First-order logic",
+        "details": "quantifiers, interpretations and consequence"
+      },
+      {
+        "name": "Turing machines",
+        "details": "one tape, many tapes and nondeterminism"
+      },
+      {
+        "name": "Undecidability",
+        "details": "the halting problem and Rice's theorem"
+      },
+      {
+        "name": "P and NP",
+        "details": "SAT and the idea of a reduction"
+      },
+      {
+        "name": "NP-complete problems",
+        "details": "graphs, sets and numbers"
+      },
+      {
+        "name": "Space complexity",
+        "details": "count memory instead of time"
+      }
+    ],
+    "url": ""
+  },
+  {
+    "name": "Probability and Statistics",
+    "color": "#09AA24",
+    "description": "Semester 5 course on probability and statistics. It covers combinatorics, conditional probability and Bayes' theorem, expected value, discrete and continuous distributions, limit theorems, maximum likelihood estimation, confidence intervals, hypothesis tests and linear regression, with short examples in R.",
+    "topics": [
+      {
+        "name": "Combinatorics",
+        "details": "count the cases"
+      },
+      {
+        "name": "Conditional probability",
+        "details": "independence and Bayes' theorem"
+      },
+      {
+        "name": "Distributions",
+        "details": "expected value and variance, discrete and continuous"
+      },
+      {
+        "name": "Limit theorems",
+        "details": "why averages become normal"
+      },
+      {
+        "name": "Maximum likelihood",
+        "details": "the parameter that fits best"
+      },
+      {
+        "name": "Confidence intervals",
+        "details": "how sure is the estimate?"
+      },
+      {
+        "name": "Hypothesis tests",
+        "details": "parametric and nonparametric"
+      },
+      {
+        "name": "Linear regression",
+        "details": "a line through the data"
+      }
+    ],
+    "url": ""
+  },
+  {
+    "name": "Telecommunication Networks",
+    "color": "#0967AA",
+    "description": "Semester 5 course on computer networks, layer by layer. The lectures go from the physical and data link layers (framing, error detection, medium access, Ethernet) through the network layer (IPv4, IPv6, routing, BGP) and the transport layer (UDP, TCP) to the application layer (DNS, HTTP). The practice part is network programming in Python with sockets, and one homework sets up routing and NAT in Mininet.",
+    "topics": [
+      {
+        "name": "Layers",
+        "details": "what a network is made of and how fast it is"
+      },
+      {
+        "name": "Physical layer",
+        "details": "signals on cables and by radio"
+      },
+      {
+        "name": "Data link layer",
+        "details": "framing, error detection and medium access"
+      },
+      {
+        "name": "Ethernet",
+        "details": "bridges, switches and spanning tree"
+      },
+      {
+        "name": "Network layer",
+        "details": "IPv4, IPv6, routing and BGP"
+      },
+      {
+        "name": "Transport layer",
+        "details": "UDP, TCP and congestion control"
+      },
+      {
+        "name": "Application layer",
+        "details": "DNS and HTTP"
+      },
+      {
+        "name": "Socket programming",
+        "details": "TCP, UDP, select, multicast and proxies in Python"
+      }
+    ],
+    "url": ""
+  },
+  {
+    "name": "Cryptography",
+    "color": "#476C13",
+    "description": "Semester 6 course on cryptography. It covers classical ciphers and how to break them, XOR and the one-time pad, pseudo-random number generators and their attacks, hash functions, block ciphers (DES, AES and the modes of operation), Diffie-Hellman key exchange and ElGamal, and RSA.",
+    "topics": [
+      {
+        "name": "Classical ciphers",
+        "details": "Caesar and Vigenere, and how to break them"
+      },
+      {
+        "name": "XOR and one-time pad",
+        "details": "perfect secrecy and its price"
+      },
+      {
+        "name": "Randomness",
+        "details": "pseudo-random generators and attacks on them"
+      },
+      {
+        "name": "Hash functions",
+        "details": "fingerprints of data"
+      },
+      {
+        "name": "Block ciphers",
+        "details": "DES, AES and the modes of operation"
+      },
+      {
+        "name": "Key exchange",
+        "details": "Diffie-Hellman and ElGamal"
+      },
+      {
+        "name": "RSA",
+        "details": "public keys, encryption and signatures"
+      }
+    ],
+    "url": ""
+  }
+]

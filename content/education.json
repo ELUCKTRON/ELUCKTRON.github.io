@@ -1,0 +1,567 @@
+{
+  "defaultShelf": "bsc-computer-science",
+  "shelves": [
+    {
+      "key": "msc-ausir",
+      "title": "MSc Autonomous Systems and Intelligent Robots",
+      "school": "EIT Digital Master School",
+      "period": "Sep 2026 to Jun 2028",
+      "result": "Full tuition scholarship",
+      "current": true,
+      "repoPrefixes": [
+        "ELTE-MSC-"
+      ],
+      "details": [
+        "Double degree, 120 ECTS: ELTE Faculty of Informatics, Budapest (entry year) and KTH Royal Institute of Technology, Stockholm (exit year), plus the EIT Label certificate.",
+        "Specialisations: Machine Learning for Robotics (ELTE) and Intelligent Software for Autonomous Systems (KTH).",
+        "Includes an innovation and entrepreneurship track and a four-month industry internship."
+      ]
+    },
+    {
+      "key": "bsc-computer-science",
+      "title": "BSc Computer Science",
+      "school": "Eötvös Loránd University (ELTE)",
+      "period": "Sep 2023 to Jul 2026",
+      "result": "4.73/5.00, classification excellent",
+      "current": false,
+      "repoPrefixes": [
+        "ELTE-BSC-"
+      ],
+      "details": [
+        "Thesis 5/5, final exam 5/5.",
+        "180 credits in six semesters, on time. Final semester 5.00.",
+        "Taught in English."
+      ]
+    },
+    {
+      "key": "hackathons",
+      "title": "Hackathons",
+      "school": "EIT Food and EIT Water",
+      "period": "November 2026",
+      "result": "1st and 2nd place",
+      "current": false,
+      "repoPrefixes": [],
+      "details": []
+    },
+    {
+      "key": "learning-and-development",
+      "title": "Learning & Development",
+      "school": "Programmes outside the degrees",
+      "period": "Since November 2026",
+      "current": true,
+      "repoPrefixes": [],
+      "details": []
+    },
+    {
+      "key": "associate-electrical-technology",
+      "title": "Associate degree, Electrical Technology (Power)",
+      "school": "Sadra University, Tehran",
+      "period": "2011 to 2014",
+      "closed": true,
+      "current": false,
+      "repoPrefixes": [],
+      "details": []
+    }
+  ],
+  "courses": [
+    {
+      "shelf": "msc-ausir",
+      "name": "3D Computer Vision",
+      "status": "done",
+      "starred": true,
+      "term": "Autumn 2026",
+      "school": "ELTE Faculty of Informatics",
+      "color": "navy",
+      "description": "From raw points and phone photos to a 3D scene. In the first assignment I found a sphere and planes in point clouds with RANSAC. In the second I calibrated my phone camera and rebuilt real objects from pictures.",
+      "page": "/projects/3d-reconstruction",
+      "loved": "Raw points turning into a reconstructed scene. It feels like magic to me.",
+      "topics": [
+        {
+          "name": "Model fitting",
+          "details": "lines, planes and spheres with RANSAC"
+        },
+        {
+          "name": "Camera calibration",
+          "details": "finding the intrinsic matrix K of my phone"
+        },
+        {
+          "name": "Homography",
+          "details": "relating two views of a plane"
+        },
+        {
+          "name": "Epipolar geometry",
+          "details": "matching points between two photos"
+        },
+        {
+          "name": "Triangulation and registration",
+          "details": "from photo pairs to one point cloud"
+        },
+        {
+          "name": "Bundle adjustment"
+        }
+      ]
+    },
+    {
+      "shelf": "msc-ausir",
+      "name": "Deep Network Development",
+      "status": "in progress",
+      "starred": true,
+      "term": "Autumn 2026",
+      "school": "ELTE Faculty of Informatics",
+      "color": "violet",
+      "description": "Neural networks from a single neuron up to Transformers, built and trained in PyTorch. It is planned for the second year of the programme; I took it in the first semester as an extra course.",
+      "topics": [
+        {
+          "name": "Regression",
+          "details": "linear and logistic, overfitting and validation"
+        },
+        {
+          "name": "Multi-layer perceptrons",
+          "details": "and backpropagation"
+        },
+        {
+          "name": "Convolutional networks",
+          "details": "filters, pooling and transfer learning"
+        },
+        {
+          "name": "Recurrent networks",
+          "details": "states and gates, LSTM"
+        },
+        {
+          "name": "Attention and Transformers",
+          "details": "with word embeddings"
+        }
+      ]
+    },
+    {
+      "shelf": "msc-ausir",
+      "name": "Introduction to Vehicles and Sensors",
+      "status": "done",
+      "starred": true,
+      "term": "Autumn 2026",
+      "school": "ELTE Faculty of Informatics",
+      "color": "teal",
+      "description": "What a vehicle needs before it can drive itself: the sensors, how they work, and the levels and rules of self-driving. For the assignment I designed a sensor network for a car.",
+      "topics": [
+        {
+          "name": "Sensors",
+          "details": "how each one measures the world"
+        },
+        {
+          "name": "In-vehicle network",
+          "details": "placing sensors and computers, weighing cost, latency and bandwidth"
+        },
+        {
+          "name": "Levels of self-driving"
+        },
+        {
+          "name": "Rules",
+          "details": "what applies to self-driving vehicles"
+        }
+      ]
+    },
+    {
+      "shelf": "msc-ausir",
+      "name": "Principles of Artificial Intelligence",
+      "status": "done",
+      "term": "Autumn 2026",
+      "school": "ELTE Faculty of Informatics",
+      "color": "plum",
+      "description": "Artificial intelligence starting from the symbolic side: describing a problem as a search, playing games against an opponent, then moving on to methods that learn from data.",
+      "topics": [
+        {
+          "name": "Search",
+          "details": "local search, backtracking and graph search"
+        },
+        {
+          "name": "Game trees",
+          "details": "two-player games"
+        },
+        {
+          "name": "Evolutionary algorithms"
+        },
+        {
+          "name": "Neural networks",
+          "details": "in TensorFlow"
+        },
+        {
+          "name": "Machine learning experiments",
+          "details": "cross-validation and tuning"
+        },
+        {
+          "name": "Natural language processing",
+          "details": "embeddings and recurrent networks"
+        },
+        {
+          "name": "Unsupervised learning"
+        }
+      ]
+    },
+    {
+      "shelf": "msc-ausir",
+      "name": "Business Development Lab I",
+      "status": "done",
+      "term": "Autumn 2026",
+      "school": "ELTE Faculty of Informatics",
+      "color": "rust",
+      "description": "Part of the innovation and entrepreneurship track: taking an idea and testing whether it can stand as a business.",
+      "topics": [
+        {
+          "name": "STEEPLE",
+          "details": "the forces around a business"
+        },
+        {
+          "name": "Business Model Canvas",
+          "details": "the whole model on one page"
+        },
+        {
+          "name": "Porter's Five Forces",
+          "details": "how competitive a market is"
+        }
+      ]
+    },
+    {
+      "shelf": "msc-ausir",
+      "name": "I&E Basics",
+      "status": "done",
+      "term": "Autumn 2026",
+      "school": "ELTE Faculty of Informatics",
+      "color": "amber",
+      "description": "The introduction to innovation and entrepreneurship, the business side of the EIT Digital programme."
+    },
+    {
+      "shelf": "bsc-computer-science",
+      "name": "Diploma Work Consultations",
+      "starred": true,
+      "color": "green",
+      "page": "/projects/what2wear",
+      "description": "Supervised research, software design, implementation, and academic writing for the BSc thesis project.",
+      "topics": [
+        {
+          "name": "Thesis project",
+          "details": "What2Wear, an AI outfit recommendation app"
+        },
+        {
+          "name": "Documentation",
+          "details": "107 pages"
+        }
+      ]
+    },
+    {
+      "shelf": "bsc-computer-science",
+      "name": "Artificial Intelligence",
+      "starred": true
+    },
+    {
+      "shelf": "bsc-computer-science",
+      "name": "Introduction to Machine Learning",
+      "starred": true
+    },
+    {
+      "shelf": "bsc-computer-science",
+      "name": "Applied Data Science",
+      "starred": true
+    },
+    {
+      "shelf": "bsc-computer-science",
+      "name": "Algorithms and Data Structures 1",
+      "starred": true
+    },
+    {
+      "shelf": "bsc-computer-science",
+      "name": "Algorithms and Data Structures 2",
+      "starred": true
+    },
+    {
+      "shelf": "bsc-computer-science",
+      "name": "Databases 1",
+      "starred": true
+    },
+    {
+      "shelf": "bsc-computer-science",
+      "name": "Database Systems 2",
+      "starred": true
+    },
+    {
+      "shelf": "bsc-computer-science",
+      "name": "Operating Systems",
+      "starred": true
+    },
+    {
+      "shelf": "bsc-computer-science",
+      "name": "Concurrent Programming",
+      "starred": true,
+      "loved": "My favourite subject. It taught me to think ahead: a bug can hide for a long time."
+    },
+    {
+      "shelf": "bsc-computer-science",
+      "name": "Programming in Python",
+      "starred": true
+    },
+    {
+      "shelf": "bsc-computer-science",
+      "name": "Software Technology",
+      "starred": true
+    },
+    {
+      "shelf": "hackathons",
+      "name": "FridgeMate",
+      "term": "November 2026",
+      "school": "EIT Food Challenge Labs Hungary, 1st place",
+      "color": "olive",
+      "page": "/hackathons/fridgemate",
+      "description": "A clip-on camera that logs what goes in and out of any fridge and suggests meals that use the food expiring soonest. It is a design with a clickable mock demo: no device has been built yet.",
+      "topics": [
+        {
+          "name": "Hardware",
+          "details": "an ESP32-S3 with a camera and a rechargeable battery"
+        },
+        {
+          "name": "Two-stage pipeline",
+          "details": "motion tracking while the door is open, a small classifier after it closes"
+        },
+        {
+          "name": "Privacy",
+          "details": "no video leaves the device"
+        },
+        {
+          "name": "Business model",
+          "details": "market research, unit economics and the pitch"
+        }
+      ]
+    },
+    {
+      "shelf": "hackathons",
+      "name": "BluPest",
+      "term": "November 2026",
+      "school": "EIT Water CLICK BLUE, 2nd place",
+      "color": "sky",
+      "page": "/hackathons/blupest",
+      "description": "A community-run green floating space on existing Danube pontoons in Budapest, for sport, rest and learning, with planted modules that also catch floating litter. It is a concept: pitched, nothing built.",
+      "topics": [
+        {
+          "name": "Canvas and business plan",
+          "details": "a non-profit model with a three-step rollout"
+        },
+        {
+          "name": "Talking to residents",
+          "details": "what people in Budapest think of the idea"
+        },
+        {
+          "name": "Pitch",
+          "details": "three minutes in Vienna"
+        }
+      ]
+    },
+    {
+      "shelf": "learning-and-development",
+      "name": "Speed Master Next Gen",
+      "status": "in progress",
+      "term": "Since November 2026",
+      "school": "28DIGITAL",
+      "color": "orange",
+      "description": "A 28DIGITAL programme I was accepted to in November 2026. The first module is about organisational culture.",
+      "topics": [
+        {
+          "name": "Organisational culture",
+          "details": "clear values from the start, shared by everyone on the team"
+        }
+      ]
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "AC Electrical Machines",
+      "description": "Theory, equivalent circuits, torque-speed characteristics, and operation of induction and synchronous machines."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "General Electronics",
+      "description": "Semiconductor physics, diode applications, bipolar/field-effect transistors, and small-signal amplifiers."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Internship (Training)",
+      "description": "Supervised field placement applying electrical power engineering skills in an industrial workplace."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Splicing and Overhead Power Line Workshop",
+      "description": "Practical installation, jointing, tensioning, and maintenance of overhead distribution conductors and cables."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Motor Coiling Workshop",
+      "description": "Practical rewinding, insulation, and testing of single-phase and three-phase electric motor stators."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Population and Family Knowledge",
+      "description": "Sociological overview of family dynamics, demographics, and population health."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Electrical Systems Protection",
+      "description": "Fault analysis, protective relays, fuses, and coordination schemes for safeguarding power grids."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Physical Education I",
+      "description": "Physical fitness training, exercise fundamentals, and team sports activities."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Electrical Machines II Lab.",
+      "description": "Experimental analysis of induction and synchronous AC motors and alternators."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Industrial Electronics Lab.",
+      "description": "Practical testing of thyristor/TRIAC firing circuits, power converters, and speed controllers."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Understanding Catalogues (Technical English Language) Power",
+      "description": "Interpreting English datasheets, technical manuals, and equipment specifications in power engineering."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Applied Mathematics",
+      "description": "Differential equations, Laplace transforms, and complex variables applied to electrical engineering."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Electric Energy Distribution",
+      "description": "Design, load calculation, voltage drop analysis, and operation of medium- and low-voltage power distribution networks."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Computer Programming",
+      "description": "Fundamentals of algorithmic thinking, control structures, and writing basic computer programs."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Industrial Electronics",
+      "description": "Power semiconductor devices, controlled rectifiers, inverters, DC-DC converters, and motor drives."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Electrical Circuits Lab.",
+      "description": "Laboratory verification of AC/DC circuit theorems, transient responses, and three-phase power."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Electrical Machines I Lab.",
+      "description": "Experimental testing of transformers and DC machines under no-load and loaded conditions."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Electronics Lab.",
+      "description": "Hands-on circuit building and testing with diodes, rectifiers, BJTs, and operational amplifiers."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Electrical Control Circuits Workshop",
+      "description": "Designing and wiring industrial contactor, relay, timer, and motor-starter control panels."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "DC Electrical Machines",
+      "description": "Characteristics, speed control, starting, and operation of DC motors and generators."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Principles of Measurement Lab.",
+      "description": "Practical calibration and use of oscilloscopes, multimeters, bridges, and power meters."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Electrical Machine Components",
+      "description": "Mechanical and electromagnetic construction of motors and generators, including rotors, stators, bearings, and windings."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Principles of Measurement",
+      "description": "Theory and operation of analogue and digital instruments for measuring voltage, current, power, and impedance."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Power Station Equipment",
+      "description": "Components and operation of electrical substations and power plants, including switchgear, busbars, and circuit breakers."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Transformers",
+      "description": "Operating principles, equivalent circuits, efficiency, voltage regulation, and testing of single- and three-phase transformers."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Technical Lighting and Project",
+      "description": "Design and calculation of indoor and outdoor illumination systems, lamp types, and lighting layouts."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Electrical Circuits II",
+      "description": "Advanced AC circuit analysis, three-phase systems, resonance, frequency response, and two-port networks."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Physics (Mechanics and Heat)",
+      "description": "Classical mechanics covering kinematics, dynamics, energy, and the laws of thermodynamics."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Mechanical Workshop",
+      "description": "Practical introduction to metalworking, hand tools, measuring instruments, and basic machining."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Electrical Circuits I",
+      "description": "Analysis of DC and single-phase AC circuits using Ohm's law, Kirchhoff's laws, and network theorems."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Islamic Ethics",
+      "description": "Principles of moral philosophy, personal character development, and professional ethics."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Technical Drawing for Electricity",
+      "description": "Reading and drafting standardised electrical schematics, wiring diagrams, and industrial blueprints."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Islamic Thought I",
+      "description": "Foundational theological concepts covering monotheism, epistemology, and philosophical worldview."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Electrical Lab.",
+      "description": "Introductory laboratory experiments verifying basic electrical laws and circuit behaviour."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Persian Literature",
+      "description": "Study of classical and modern Persian prose, poetry, and literary history."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "Physics (Electricity and Magnetism)",
+      "description": "Fundamental principles of electrostatics, electric fields, magnetism, and electromagnetic induction."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "General Electrical Workshop",
+      "description": "Hands-on training in basic electrical tools, wiring techniques, switches, and residential circuit installation."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "General Mathematics",
+      "description": "Core calculus and algebraic concepts including functions, limits, derivatives, and integrals."
+    },
+    {
+      "shelf": "associate-electrical-technology",
+      "name": "English Language",
+      "description": "Foundational academic English grammar, reading comprehension, and technical vocabulary."
+    }
+  ]
+}

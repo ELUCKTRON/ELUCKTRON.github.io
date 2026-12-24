@@ -1,0 +1,92 @@
+{
+  "home": { "code": "HUN", "label": "Home" },
+  "modes": [
+    {
+      "key": "visited",
+      "label": "Visited",
+      "description": "Countries I have been to.",
+      "statuses": [
+        { "key": "visited", "label": "Visited", "color": "#34d399" },
+        {
+          "key": "next",
+          "label": "Moving here next",
+          "color": "#e3ac45",
+          "adds": "where I'm moving next"
+        },
+        {
+          "key": "wishlist",
+          "label": "Want to visit",
+          "color": "#60a5fa",
+          "adds": "the ones I want to see"
+        }
+      ],
+      "countries": [
+        {
+          "code": "IRN",
+          "status": "visited",
+          "story": {
+            "place": "Tehran",
+            "when": "2015 to 2020",
+            "text": "I ran my own café for five years, with a team of more than ten.",
+            "links": [{ "label": "Experience", "to": "/experience" }]
+          }
+        },
+        {
+          "code": "HUN",
+          "status": "visited",
+          "story": {
+            "place": "Budapest",
+            "when": "2023 to now",
+            "text": "BSc in Computer Science at ELTE, 4.73/5.00. Now the first year of my master's. In autumn 2026 I supported students in practice sessions.",
+            "links": [
+              { "label": "Education", "to": "/education" },
+              { "label": "FridgeMate, 1st place", "to": "/hackathons/fridgemate" }
+            ]
+          }
+        },
+        {
+          "code": "AUT",
+          "status": "visited",
+          "story": {
+            "place": "Vienna",
+            "when": "Nov 2026",
+            "text": "Final pitch of EIT Water CLICK BLUE at TU Wien. Our team placed 2nd.",
+            "links": [{ "label": "BluPest, 2nd place", "to": "/hackathons/blupest" }]
+          }
+        },
+        {
+          "code": "SWE",
+          "status": "next",
+          "story": {
+            "place": "Stockholm",
+            "when": "from 2027",
+            "text": "The second year of my master's at KTH: Intelligent Software for Autonomous Systems.",
+            "links": [{ "label": "Education", "to": "/education" }]
+          }
+        },
+        { "code": "TUR", "status": "visited" },
+        { "code": "ITA", "status": "visited" }
+      ]
+    },
+    {
+      "key": "connections",
+      "label": "Connections",
+      "description": "Countries where I know someone. Numbers only, no names.",
+      "arcsFromHome": true,
+      "statuses": [{ "key": "known", "label": "I know people here", "color": "#34d399" }],
+      "countries": [
+        { "code": "IRN", "status": "known", "count": 20 },
+        { "code": "USA", "status": "known", "count": 7 },
+        { "code": "GEO", "status": "known", "count": 5 },
+        { "code": "ITA", "status": "known", "count": 3 },
+        { "code": "MAR", "status": "known", "count": 2 },
+        { "code": "KGZ", "status": "known", "count": 2 },
+        { "code": "AUT", "status": "known", "count": 1 },
+        { "code": "CAN", "status": "known", "count": 1 },
+        { "code": "KAZ", "status": "known", "count": 1 },
+        { "code": "ALB", "status": "known", "count": 1 },
+        { "code": "CZE", "status": "known", "count": 1 }
+      ]
+    }
+  ]
+}

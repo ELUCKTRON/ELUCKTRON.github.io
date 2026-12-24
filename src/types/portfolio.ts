@@ -1,9 +1,10 @@
 export type {
   Award,
-  Education,
   Experience,
+  Certificate,
   Hackathon,
   Link,
+  NetworkGlyph,
   NetworkLayer,
   NetworkNode,
   Portfolio,
@@ -12,8 +13,6 @@ export type {
   Page,
   PageKey,
   Status,
-  BookColor,
-  Course,
   TimelineEvent,
   TimelineKind,
 } from '@/lib/content/schema'

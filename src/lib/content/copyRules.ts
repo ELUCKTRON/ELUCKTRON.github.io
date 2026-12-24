@@ -26,9 +26,7 @@ const EXACT_WORDS = new Set<string>(['dynamic'])
 // Stems (final "e" dropped) so "leveraging", "showcased", "delving", "journeys" are caught too.
 const BANNED = new RegExp(
   `\\b(${BANNED_WORDS.map((word) =>
-    EXACT_WORDS.has(word)
-      ? `${word}\\b`
-      : `${word.replace(/e$/, '').replace('-', '[- ]')}\\w*`,
+    EXACT_WORDS.has(word) ? `${word}\\b` : `${word.replace(/e$/, '').replace('-', '[- ]')}\\w*`,
   ).join('|')})`,
   'i',
 )
