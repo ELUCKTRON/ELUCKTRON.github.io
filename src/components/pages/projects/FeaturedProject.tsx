@@ -35,7 +35,7 @@ function FeaturedProject({ project, size, mirrored = false, first = false }: Fea
     >
       <article
         className={cn(
-          'group glass-panel relative grid h-full overflow-hidden rounded-2xl has-focus-visible:ring-3 has-focus-visible:ring-ring/50',
+          'group glass-panel relative grid h-full overflow-hidden rounded-2xl has-focus-visible:ring-3 has-focus-visible:ring-ring',
           wide ? 'lg:grid-cols-[3fr_2fr]' : 'grid-rows-[auto_1fr]',
           wide && mirrored && 'lg:grid-cols-[2fr_3fr]',
         )}

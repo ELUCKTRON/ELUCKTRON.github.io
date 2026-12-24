@@ -32,7 +32,7 @@ export default function FilterBar({ filters, count, actions }: FilterBarProps) {
             aria-expanded={tagsOpen}
             aria-controls={tagsOpen ? panelId : undefined}
             onClick={() => setTagsOpen((open) => !open)}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border px-3.5 text-sm font-medium text-foreground/80 transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border px-3.5 text-sm font-medium text-foreground/80 transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
           >
             Tags
             <ChevronDown
@@ -58,7 +58,7 @@ export default function FilterBar({ filters, count, actions }: FilterBarProps) {
             type="button"
             aria-label={`Remove the tag ${tag}`}
             onClick={() => actions.toggle(tag)}
-            className="inline-flex items-center gap-1 rounded-full border border-highlight bg-highlight/12 px-2.5 py-1 text-[13px] text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="inline-flex items-center gap-1 rounded-full border border-highlight bg-highlight/12 px-2.5 py-1 text-[13px] text-foreground focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
           >
             {tag}
             <X aria-hidden="true" className="size-3.5" />
@@ -68,7 +68,7 @@ export default function FilterBar({ filters, count, actions }: FilterBarProps) {
           <button
             type="button"
             onClick={actions.clear}
-            className="rounded-sm text-foreground underline decoration-highlight underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="rounded-sm text-foreground underline decoration-highlight underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
           >
             Clear filters
           </button>

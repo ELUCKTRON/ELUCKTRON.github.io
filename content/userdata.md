@@ -385,7 +385,7 @@ and the two-stage on-device camera pipeline.
 - imageAlt: 3D Computer Vision course at ELTE
 
 ### Description
-Nine courses, from 3D vision and deep networks to sensors, AI and business. 5 out of 5 in everything
+Six main courses, from 3D vision and deep networks to sensors, AI and business. 5 out of 5 in everything
 graded so far. The last one, Deep Network Development, has its exams in January 2027.
 
 In 3D Computer Vision I fitted planes and spheres to point clouds with RANSAC, calibrated my phone
@@ -401,9 +401,6 @@ Transformers. It is planned for the second year; I took it as an extra course.
 - Introduction to Vehicles and Sensors
 - Business Development Lab I
 - I&E Basics
-- Didactics of Informatics
-- Preparation course for master studies
-- Start wAItless: using AI in higher education
 
 ## Demonstrator, Applications of Discrete Models
 - date: 2026-09-15

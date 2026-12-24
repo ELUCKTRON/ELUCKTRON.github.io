@@ -27,7 +27,7 @@ export default function KindFilter({ counts, value, onChange }: KindFilterProps)
           aria-pressed={kind === value}
           onClick={() => onChange(kind)}
           className={cn(
-            'glass-panel inline-flex min-h-9 pointer-coarse:min-h-11 items-center gap-1.5 rounded-full px-3 sm:gap-2 sm:px-3.5 text-sm transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none',
+            'glass-panel inline-flex min-h-9 pointer-coarse:min-h-11 items-center gap-1.5 rounded-full px-3 sm:gap-2 sm:px-3.5 text-sm transition-colors focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none',
             kind === value
               ? 'border-highlight text-foreground'
               : 'text-muted-foreground hover:text-foreground',

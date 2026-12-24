@@ -28,7 +28,7 @@ export default function MobileMenu() {
       </Button>
       <nav id="mobile-nav" aria-label="Main" hidden={!open}>
         {open && (
-          <ul className="absolute inset-x-0 top-full mt-2 grid grid-cols-2 gap-1 rounded-3xl border border-border bg-popover p-2 shadow-2xl motion-safe:animate-in motion-safe:duration-200 motion-safe:fade-in motion-safe:slide-in-from-top-2 sm:grid-cols-3">
+          <ul className="absolute inset-x-0 top-full mt-2 grid max-h-[70dvh] overflow-y-auto overscroll-contain grid-cols-[repeat(auto-fit,minmax(min(100%,7.5rem),1fr))] gap-1 rounded-3xl border border-border bg-popover p-2 shadow-2xl motion-safe:animate-in motion-safe:duration-200 motion-safe:fade-in motion-safe:slide-in-from-top-2">
             {navPages.map((page) => (
               <NavItem
                 key={page.key}

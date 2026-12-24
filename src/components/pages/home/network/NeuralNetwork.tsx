@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { network } from '@/data/networkData'
+import { NetworkSelection } from '@/lib/models/networkSelection'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import './network.css'
 import PhoneNetwork from './PhoneNetwork'
-import { Selection, SelectionContext } from './selection'
+import { SelectionContext } from './selection'
 import WideNetwork from './WideNetwork'
 
 /**
@@ -15,7 +16,7 @@ export default function NeuralNetwork() {
   // One stable object for the component's life. It opens on the whole robot; on a phone on the
   // first need, because only one strand is open there.
   const [selection] = useState(
-    () => new Selection((phone ? network.needs[0] : network.goal)?.title ?? ''),
+    () => new NetworkSelection(network, (phone ? network.needs[0] : network.goal)?.title ?? ''),
   )
 
   return (

@@ -20,7 +20,7 @@ export default function SupportPiece({ project }: { project: Project }) {
       <h3 className="mt-4 text-xl text-balance sm:text-2xl">
         <Link
           to={`/projects/${project.slug}`}
-          className="underline-offset-[6px] group-hover:underline group-hover:decoration-highlight after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:ring-3 focus-visible:after:ring-ring/60"
+          className="underline-offset-[6px] group-hover:underline group-hover:decoration-highlight after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:ring-3 focus-visible:after:ring-ring"
         >
           {project.title}
         </Link>

@@ -15,17 +15,19 @@ export default function ReferencesContent({ page }: PageProps) {
   return (
     <PageShell page={page}>
       <SectionCard title={page.intro ?? page.title} subtitle={page.hint}>
-        <ul className="grid gap-5 md:grid-cols-2 md:gap-6">
-          {references.map((reference, index) => (
-            <LetterCard key={reference.title} reference={reference} lead={index === 0} />
-          ))}
-        </ul>
+        <div className="@container/letters">
+          <ul className="grid grid-cols-1 gap-5 wrap-anywhere @min-[42rem]/letters:grid-cols-2 @min-[42rem]/letters:gap-6">
+            {references.map((reference, index) => (
+              <LetterCard key={reference.title} reference={reference} lead={index === 0} />
+            ))}
+          </ul>
+        </div>
         <p className="mt-12 text-center">
           <a
             href={REQUEST}
             className={cn(
               buttonVariants({ variant: 'outline' }),
-              'h-11 rounded-full px-6 text-base',
+              'h-auto min-h-11 max-w-full shrink rounded-full px-6 py-2 text-base whitespace-normal',
             )}
           >
             <Mail aria-hidden="true" />

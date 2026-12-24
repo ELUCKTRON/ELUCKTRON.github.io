@@ -19,7 +19,7 @@ export default function ShelfSearch({ query, onQuery, count }: ShelfSearchProps)
   const searching = query.trim() !== ''
   return (
     <div className="flex flex-col items-center gap-5 text-center">
-      <label className="glass-panel flex w-full max-w-md items-center gap-3 rounded-full px-5 focus-within:ring-3 focus-within:ring-ring/60">
+      <label className="glass-panel flex w-full max-w-md items-center gap-3 rounded-full px-5 focus-within:ring-3 focus-within:ring-ring">
         <Search aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
         <span className="sr-only">Search the books</span>
         <input

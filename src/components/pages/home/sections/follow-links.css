@@ -1,0 +1,29 @@
+.follow-mark {
+  border-radius: 24%;
+  filter: drop-shadow(0 6px 12px color-mix(in oklab, var(--foreground) 22%, transparent));
+}
+
+.dark .follow-mark {
+  filter: drop-shadow(0 8px 16px rgb(0 0 0 / 0.55));
+}
+
+.follow-tile:hover {
+  border-color: color-mix(in oklab, var(--highlight) 60%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .follow-tile,
+  .follow-mark,
+  .follow-arrow {
+    transition: transform 0.3s ease-out;
+  }
+  .follow-tile:hover {
+    transform: translateY(-3px);
+  }
+  .follow-tile:hover .follow-mark {
+    transform: rotate(-4deg) scale(1.06);
+  }
+  .follow-tile:hover .follow-arrow {
+    transform: translateX(4px);
+  }
+}

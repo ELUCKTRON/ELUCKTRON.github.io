@@ -28,7 +28,7 @@ function TagGroup({
               aria-pressed={on}
               onClick={() => onToggle(tag)}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[13px] transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none',
+                'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[13px] transition-colors focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none',
                 on
                   ? 'border-highlight bg-highlight/12 text-foreground'
                   : 'border-border text-muted-foreground hover:border-highlight/60 hover:text-foreground',

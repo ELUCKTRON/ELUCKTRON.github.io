@@ -13,14 +13,17 @@ interface LetterCardProps {
 export default function LetterCard({ reference, lead }: LetterCardProps) {
   const { title, role, org, context, date, quote, excerpt, links } = reference
   return (
-    <li className={cn(lead && 'md:col-span-2')}>
-      <figure className="letter glass-panel flex h-full flex-col rounded-2xl p-6 sm:p-8">
-        <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1 pr-10 text-sm text-muted-foreground">
+    <li className={cn(lead && '@min-[42rem]/letters:col-span-2')}>
+      <figure className="letter glass-panel flex h-full flex-col rounded-2xl p-[min(1.5rem,7cqw)] sm:p-8">
+        <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1 pr-[min(2.5rem,11cqw)] text-sm text-muted-foreground">
           {context}
           {date && <span className="font-mono text-[11px]">{date}</span>}
         </p>
         <blockquote
-          className={cn('mt-5 grid grow content-start gap-5', lead && 'lg:grid-cols-2 lg:gap-12')}
+          className={cn(
+            'mt-5 grid grow content-start gap-5',
+            lead && '@min-[56rem]/letters:grid-cols-2 @min-[56rem]/letters:gap-12',
+          )}
         >
           <p
             className={cn(

@@ -9,7 +9,7 @@ export default function CvVersionsList() {
         <li key={cv.slug}>
           <Link
             to={cvHref(cv.slug)}
-            className="block rounded-xl px-3 py-2 transition-colors hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="block rounded-xl px-3 py-2 transition-colors hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
           >
             <span className="block text-sm font-medium">{cv.label}</span>
             <span className="mt-0.5 block text-xs text-pretty text-muted-foreground">

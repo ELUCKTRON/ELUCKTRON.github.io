@@ -38,7 +38,7 @@ function Controls({ photoColors, onToggle }: ControlsProps) {
           aria-pressed={photoColors}
           onClick={onToggle}
           className={cn(
-            'rounded-full border border-border px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors hover:border-highlight focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none',
+            'rounded-full border border-border px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors hover:border-highlight focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none',
             photoColors && 'border-highlight bg-highlight/12',
           )}
         >

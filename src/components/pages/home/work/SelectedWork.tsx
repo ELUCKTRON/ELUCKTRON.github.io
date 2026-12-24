@@ -22,7 +22,7 @@ export default function SelectedWork() {
       <p className="mt-10 text-center">
         <Link
           to={pathOf('projects')}
-          className="inline-flex items-center gap-1.5 rounded-sm underline decoration-highlight/60 underline-offset-[6px] hover:decoration-highlight focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          className="inline-flex items-center gap-1.5 rounded-sm underline decoration-highlight/60 underline-offset-[6px] hover:decoration-highlight focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
         >
           All projects
           <ArrowRight aria-hidden="true" className="size-4" />

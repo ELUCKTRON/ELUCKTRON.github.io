@@ -118,7 +118,7 @@
   --kind-hackathon: oklch(0.55 0.18 10);
   --kind-life: oklch(0.52 0.12 150);
 
-  --highlight: oklch(0.56 0.12 72);
+  --highlight: oklch(0.525 0.115 72);
   --band-raised: oklch(0.955 0.008 258);
   --highlight-foreground: oklch(0.2 0.05 264);
 
@@ -131,6 +131,7 @@
 
   /* Glass: tint, lit top edge, hairline and shadow of every translucent surface. */
   --glass-tint: oklch(1 0 0 / 0.62);
+  --glass-bar: oklch(0.99 0.004 255 / 0.92);
   --glass-edge: oklch(1 0 0 / 0.95);
   --glass-line: oklch(0.4 0.06 262 / 0.16);
   --glass-shadow: 0 24px 60px -32px oklch(0.3 0.08 264 / 0.45);
@@ -190,6 +191,7 @@
     --depth-4: oklch(0.78 0.12 215);
     --depth-5: oklch(0.66 0.17 285);
     --glass-tint: oklch(0.32 0.05 264 / 0.34);
+    --glass-bar: oklch(0.225 0.05 264 / 0.86);
     --glass-edge: oklch(1 0 0 / 0.2);
     --glass-line: oklch(1 0 0 / 0.1);
     --glass-shadow: 0 28px 70px -34px oklch(0 0 0 / 0.9);
@@ -211,7 +213,7 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
   }
   html {
     @apply font-sans;
@@ -240,6 +242,17 @@
   }
   ::selection {
     @apply bg-primary text-primary-foreground;
+  }
+  /* Forced colours (Windows contrast themes) drop rings and tints: use an outline and a line. */
+  @media (forced-colors: active) {
+    :focus-visible:not(main) {
+      outline: 2px solid Highlight !important;
+      outline-offset: 2px;
+    }
+    [aria-current]:not([aria-current='false']) {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
   }
 }
 
@@ -276,6 +289,10 @@
   }
   .glass {
     backdrop-filter: blur(18px) saturate(1.5);
+  }
+  /* The header: any page scrolls under it, white paper too, so its tint is much denser. */
+  .glass-bar {
+    --glass-tint: var(--glass-bar);
   }
   @media (prefers-reduced-transparency: reduce) {
     .glass,

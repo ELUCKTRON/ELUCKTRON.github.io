@@ -33,7 +33,7 @@ function CvSwitcher({ current }: { current: string }) {
                   preventScrollReset
                   aria-current={cv.slug === current ? 'page' : undefined}
                   className={cn(
-                    'relative flex h-full min-h-10 items-center justify-center rounded-full px-3 py-1.5 text-center text-sm leading-tight font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:px-4 md:px-3 md:text-[0.8125rem] min-[54rem]:px-6 min-[54rem]:text-sm',
+                    'relative flex h-full min-h-10 items-center justify-center rounded-full px-3 py-1.5 text-center text-sm leading-tight font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none sm:px-4 md:px-3 md:text-[0.8125rem] min-[54rem]:px-6 min-[54rem]:text-sm',
                     cv.slug === current && 'text-foreground',
                   )}
                 >

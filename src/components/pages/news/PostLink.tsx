@@ -17,7 +17,7 @@ export default function PostLink({ post, short = false, className }: PostLinkPro
       target="_blank"
       rel="noreferrer"
       className={cn(
-        'relative inline-flex min-h-6 items-center gap-1.5 rounded-sm text-xs text-muted-foreground underline decoration-transparent underline-offset-4 transition-colors hover:text-foreground hover:decoration-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none',
+        'relative inline-flex min-h-6 items-center gap-1.5 rounded-sm text-xs text-muted-foreground underline decoration-transparent underline-offset-4 transition-colors hover:text-foreground hover:decoration-primary focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none',
         // Beside a date the finger gets its 44px from around the link, not from the row.
         short ? 'after:absolute after:-inset-x-2.5 after:-inset-y-2.5' : 'pointer-coarse:min-h-11',
         className,

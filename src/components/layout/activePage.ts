@@ -9,7 +9,7 @@ export interface ActivePage {
 
 /** The menu page a path belongs to: "/projects/what2wear" -> projects, not exact. */
 export function activePage(pathname: string): ActivePage {
-  const [, first = '', detail] = pathname.split('/')
+  const [, first = '', detail] = pathname.toLowerCase().split('/')
   return { key: PARENTS[first] ?? (first || 'home'), exact: !detail }
 }
 

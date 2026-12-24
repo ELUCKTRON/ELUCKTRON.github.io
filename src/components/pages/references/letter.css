@@ -1,5 +1,5 @@
 .letter {
-  --fold: 2.25rem;
+  --fold: min(2.25rem, 11cqw);
   position: relative;
   clip-path: polygon(0 0, calc(100% - var(--fold)) 0, 100% var(--fold), 100% 100%, 0 100%);
 }

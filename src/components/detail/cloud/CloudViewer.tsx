@@ -20,7 +20,7 @@ function ScenePicker({ scenes, index, onChange }: ScenePickerProps) {
           aria-pressed={at === index}
           onClick={() => onChange(at)}
           className={cn(
-            'rounded-full px-2.5 py-1.5 text-sm sm:px-3.5 font-medium text-foreground/80 transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none',
+            'rounded-full px-2.5 py-1.5 text-sm sm:px-3.5 font-medium text-foreground/80 transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none',
             at === index && 'bg-highlight/12 text-foreground ring-1 ring-highlight/70 ring-inset',
           )}
         >

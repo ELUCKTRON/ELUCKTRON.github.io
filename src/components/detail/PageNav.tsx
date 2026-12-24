@@ -18,7 +18,7 @@ function NeighbourLink({ page, side }: { page: PageLink; side: 'previous' | 'nex
       to={page.to}
       rel={next ? 'next' : 'prev'}
       className={cn(
-        'group glass-panel flex items-center gap-4 rounded-xl p-5 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none',
+        'group glass-panel flex items-center gap-4 rounded-xl p-5 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none',
         next && 'flex-row-reverse text-right',
       )}
     >
@@ -58,7 +58,7 @@ export default function PageNav({ label, previous, next, all }: PageNavProps) {
       <p className="mt-6 text-center">
         <Link
           to={all.to}
-          className="rounded-sm underline decoration-highlight/60 underline-offset-[6px] hover:decoration-highlight focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          className="rounded-sm underline decoration-highlight/60 underline-offset-[6px] hover:decoration-highlight focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
         >
           {all.label}
         </Link>

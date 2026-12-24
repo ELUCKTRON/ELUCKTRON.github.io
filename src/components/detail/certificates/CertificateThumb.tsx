@@ -21,7 +21,7 @@ function CertificateThumb({ certificate, onOpen }: CertificateThumbProps) {
         type="button"
         aria-haspopup="dialog"
         onClick={() => onOpen(certificate)}
-        className="group block w-full cursor-zoom-in rounded-md text-center focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:ring-offset-4 focus-visible:ring-offset-background focus-visible:outline-none"
+        className="group block w-full cursor-zoom-in rounded-md text-center focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background focus-visible:outline-none"
       >
         <img
           src={assetUrl(certificate.image)}

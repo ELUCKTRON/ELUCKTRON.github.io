@@ -24,7 +24,7 @@ export default function CvVersionsMenu() {
         aria-expanded={open}
         aria-controls="cv-versions"
         aria-label="CV versions"
-        className="absolute inset-y-0 right-1.5 my-auto grid size-6 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+        className="absolute inset-y-0 right-1.5 my-auto grid size-6 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
       >
         <ChevronDown
           aria-hidden="true"

@@ -37,7 +37,7 @@ export default function NetworkDetail() {
           <Link
             key={link.href}
             to={link.href}
-            className="mt-2.5 inline-flex items-center gap-1.5 rounded-sm underline decoration-highlight/60 underline-offset-[6px] hover:decoration-highlight focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="mt-2.5 inline-flex items-center gap-1.5 rounded-sm underline decoration-highlight/60 underline-offset-[6px] hover:decoration-highlight focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
           >
             {link.label}
             <ArrowRight aria-hidden="true" className="size-4" />

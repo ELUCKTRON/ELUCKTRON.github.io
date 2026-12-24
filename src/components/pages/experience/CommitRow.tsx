@@ -80,7 +80,7 @@ const CommitRow = memo(function CommitRow({ row, role, geometry, below }: Commit
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setState(open ? 'closed' : 'open')}
-          className="group block w-full rounded-lg text-left focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          className="group block w-full rounded-lg text-left focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
         >
           <RoleTitle role={role} left={left}>
             <ChevronDown

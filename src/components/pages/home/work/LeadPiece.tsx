@@ -44,7 +44,7 @@ export default function LeadPiece({ project }: { project: Project }) {
           <h3 className="text-2xl text-balance sm:text-3xl">
             <Link
               to={`/projects/${project.slug}`}
-              className="group rounded-sm focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="group rounded-sm focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
             >
               {project.title}
               <ArrowRight

@@ -72,7 +72,7 @@ const GeneRow = memo(function GeneRow({
       >
         <EventMarker
           event={event}
-          className="size-[44px] transition-transform duration-300 ease-out group-hover:scale-125 group-has-[[data-gene]:focus-visible]:scale-125 group-has-[[data-gene]:focus-visible]:ring-3 group-has-[[data-gene]:focus-visible]:ring-ring/60 motion-reduce:transition-none"
+          className="size-[44px] transition-transform duration-300 ease-out group-hover:scale-125 group-has-[[data-gene]:focus-visible]:scale-125 group-has-[[data-gene]:focus-visible]:ring-3 group-has-[[data-gene]:focus-visible]:ring-ring motion-reduce:transition-none"
         />
         <div className="min-w-0">
           <p

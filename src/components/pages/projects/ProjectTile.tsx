@@ -33,7 +33,7 @@ function ProjectTile({ project, picture = false }: ProjectTileProps) {
       data-detect={detectionLabel(project)}
       className="w-full sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]"
     >
-      <article className="group glass-panel relative flex h-full flex-col overflow-hidden rounded-xl has-focus-visible:ring-3 has-focus-visible:ring-ring/50">
+      <article className="group glass-panel relative flex h-full flex-col overflow-hidden rounded-xl has-focus-visible:ring-3 has-focus-visible:ring-ring">
         {picture && (
           <div className="relative">
             <AssetImage

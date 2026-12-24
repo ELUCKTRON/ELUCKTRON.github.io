@@ -31,8 +31,8 @@ function SkillList({ items }: { items: string[] }) {
 /** Every group in the same size: coursework says so in its name, and gets no more room for it. */
 export default function SkillsBlock() {
   return (
-    <HomeSection title="What I work with" id="skills-title" tone="quiet">
-      <dl className="mt-8 grid gap-x-10 gap-y-7 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-9">
+    <HomeSection title="What I work with" id="skills-title">
+      <dl className="grid gap-x-10 gap-y-7 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-9">
         {[leadSkills, ...otherSkills].map(({ group, note, items }) => (
           <Group key={group} name={[group, note].filter(Boolean).join(', ')}>
             <p className="text-lg leading-[1.6] font-medium">

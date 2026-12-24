@@ -11,7 +11,7 @@ export function BackLink({ fallback, label }: { fallback: string; label: string 
     <button
       type="button"
       onClick={back}
-      className="inline-flex min-h-8 items-center gap-1.5 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+      className="inline-flex min-h-8 items-center gap-1.5 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
     >
       <ArrowLeft aria-hidden="true" className="size-4" />
       {label}

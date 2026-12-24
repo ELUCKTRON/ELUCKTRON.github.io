@@ -5,6 +5,7 @@ import { robotAnchor } from '../src/components/pages/home/network/robot/robotSha
 import { buildPortfolio } from '../src/lib/content/buildPortfolio.ts'
 import { spread } from '../src/utils/spread.ts'
 import { Network } from '../src/lib/models/network.ts'
+import { NetworkSelection } from '../src/lib/models/networkSelection.ts'
 
 const real = readFileSync(new URL('../content/userdata.md', import.meta.url), 'utf8')
 const nodes = buildPortfolio(real).portfolio.network
@@ -67,5 +68,29 @@ describe('the "How I got here" network', () => {
   it('says something of its own in every text', () => {
     expect(new Set(nodes.map(({ detail }) => detail)).size).toBe(nodes.length)
     for (const { title, detail } of nodes) expect(detail.length, title).toBeGreaterThan(80)
+  })
+})
+
+describe('selecting a node', () => {
+  const [first, second, third] = nodes.map(({ title }) => title)
+
+  it('follows the mouse until a click keeps a node, and again after a second click', () => {
+    const selection = new NetworkSelection(network, first)
+    selection.preview(second)
+    expect(selection.current()).toBe(second)
+    selection.pin(second)
+    selection.preview(third)
+    expect(selection.current()).toBe(second)
+    selection.pin(second)
+    selection.preview(third)
+    expect(selection.current()).toBe(third)
+  })
+
+  it('moves the pin to another clicked node', () => {
+    const selection = new NetworkSelection(network, first)
+    selection.pin(second)
+    selection.pin(third)
+    selection.preview(first)
+    expect(selection.current()).toBe(third)
   })
 })

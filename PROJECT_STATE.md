@@ -8,7 +8,7 @@ Phase 6: missing images, brief checklist. Every page is built and responsive fro
 ## Done
 - Phases 0 to 4: tooling, CI and deploy, parser with Zod and copy rules, shell, all pages and detail pages.
 - Glass redesign (24 Dec 2026), rules in `docs/DESIGN.md`, reasons in `docs/DECISIONS.md` 41 to 49:
-  - Home: simulated LiDAR scan with real RANSAC (WebGL, web worker), new About, "How I got here" as a network ending in a robot, gold and silver awards, skills, latest LinkedIn posts.
+  - Home: simulated LiDAR scan with real RANSAC (WebGL, web worker), new About, "How I got here" as a network ending in a robot, gold and silver awards, skills, buttons to News and LinkedIn.
   - News: LinkedIn posts merged into the timeline, filter by kind, helix colour follows time; major events are larger.
   - Projects: featured rows, detection frame, small exercises behind "Show more", search and tags; 3D reconstruction with an interactive point-cloud viewer; FridgeMate pipeline as a diagram.
   - Education: bookshelves from `education.json` + `courses.json`; book title stays visible while opening, hover card no longer sticks; starred courses first, the Sadra cabinet starts closed.
@@ -21,7 +21,7 @@ Phase 6: missing images, brief checklist. Every page is built and responsive fro
 - Structure (24 Dec 2026): import layers with a test (`tests/layers.test.ts`), `src/lib/models/`, decision 51.
 - Certificates of both hackathons as web images; private seconds cut from four demo videos (`scripts/video-cuts.json`); pages recover from a failed load (`src/utils/lazyPage.tsx`).
 - Lighter files (24 Dec 2026): WebP covers, smaller demo videos, a share card for links (decision 58).
-- References page, new Home and CV order (decisions 59 to 61).
+- References page, new Home and CV order (decisions 59 to 61); readable header over white pages, reachable network links, stronger focus rings (decision 63).
 
 ## Next
 1. After the Deep Network Development exams (January 2027): update its status in `education.json`, `cvs.json`, About, News and README, then `npm run cv:pdf`.

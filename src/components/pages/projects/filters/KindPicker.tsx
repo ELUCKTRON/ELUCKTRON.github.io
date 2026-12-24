@@ -28,7 +28,7 @@ function KindPicker({ value, onChange }: KindPickerProps) {
           aria-pressed={kind.value === value}
           onClick={() => onChange(kind.value)}
           className={cn(
-            'rounded-full px-2.5 py-1.5 text-sm font-medium whitespace-nowrap text-foreground/80 transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:px-3.5',
+            'rounded-full px-2.5 py-1.5 text-sm font-medium whitespace-nowrap text-foreground/80 transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none sm:px-3.5',
             kind.value === value &&
               'bg-highlight/12 text-foreground ring-1 ring-highlight/70 ring-inset',
           )}

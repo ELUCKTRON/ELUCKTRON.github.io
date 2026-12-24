@@ -20,7 +20,7 @@ export default function SearchField({ value, onChange, onBlur }: SearchFieldProp
         onChange={(event) => onChange(event.target.value)}
         onBlur={onBlur}
         placeholder="Search"
-        className="h-9 w-full rounded-full border border-border bg-background/50 pr-3 pl-9 text-base text-foreground placeholder:text-muted-foreground focus-visible:border-highlight focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:text-sm"
+        className="h-9 w-full rounded-full border border-border bg-background/50 pr-3 pl-9 text-base text-foreground placeholder:text-muted-foreground focus-visible:border-highlight focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none sm:text-sm"
       />
     </label>
   )

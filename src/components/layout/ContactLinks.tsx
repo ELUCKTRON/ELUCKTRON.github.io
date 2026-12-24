@@ -15,7 +15,7 @@ const ICONS: Record<string, IconComponent> = {
 }
 
 const itemClass =
-  'inline-flex items-center gap-1 rounded-md px-1.5 py-1.5 text-foreground underline-offset-4 transition-colors hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none'
+  'inline-flex items-center gap-1 rounded-md px-1.5 py-1.5 text-foreground underline-offset-4 transition-colors hover:underline focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none'
 
 const hasCvPage = pages.some((page) => page.key === 'cv')
 
