@@ -15,9 +15,10 @@ const SIZES = {
   portrait: 'Portrait photo, about 1200 x 1500 px (4:5), .jpg or .webp, under 400 KB.',
   wide: 'Landscape, about 1600 x 1000 px (16:10), .jpg or .webp, under 400 KB.',
   banner: 'Wide banner, about 2000 x 1000 px (2:1), .jpg or .webp, under 500 KB.',
+  certificate:
+    'The whole sheet, 1600 px on the long side, .webp, under 200 KB. Blur the signatures of other people.',
   video:
     '.mp4 (H.264), up to 1080p, under 50 MB: GitHub refuses files over 100 MB. Longer videos: use an unlisted YouTube link instead.',
-  pdf: 'PDF. Check it has no phone number, date of birth, home address or ID numbers: it is public.',
 }
 
 /** Every asset referenced by the content, with what it is for. */
@@ -33,15 +34,6 @@ export function expectedAssets(portfolio: Portfolio): ExpectedAsset[] {
       size: SIZES.portrait,
     })
   }
-  if (profile.cv) {
-    assets.push({
-      path: profile.cv,
-      what: 'Your CV',
-      shownOn: 'Home page, "Download CV" button under your photo (hidden until this file exists)',
-      description: 'CV as a PDF',
-      size: SIZES.pdf,
-    })
-  }
   for (const event of portfolio.timeline) {
     if (!event.image) continue
     assets.push({
@@ -53,6 +45,15 @@ export function expectedAssets(portfolio: Portfolio): ExpectedAsset[] {
     })
   }
   for (const hackathon of portfolio.hackathons) {
+    for (const certificate of hackathon.certificates) {
+      assets.push({
+        path: certificate.image,
+        what: `Certificate: ${certificate.title}`,
+        shownOn: 'Certificates on the hackathon page',
+        description: certificate.alt,
+        size: SIZES.certificate,
+      })
+    }
     if (!hackathon.image) continue
     assets.push({
       path: hackathon.image,
@@ -93,16 +94,6 @@ export function expectedAssets(portfolio: Portfolio): ExpectedAsset[] {
         size: SIZES.banner,
       })
     }
-  }
-  for (const course of portfolio.coursework) {
-    if (!course.image) continue
-    assets.push({
-      path: course.image,
-      what: `Course: ${course.title}`,
-      shownOn: 'Education page, inside the course when opened',
-      description: course.imageAlt ?? course.title,
-      size: SIZES.wide,
-    })
   }
   return assets
 }

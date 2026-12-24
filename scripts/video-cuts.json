@@ -1,0 +1,22 @@
+{
+  "about": "Seconds left out of the demo videos, as [from, to] in the original recording. Read by compress-videos.ps1.",
+  "learning-management-system": [
+    [1.5, 8.2],
+    [117, 141],
+    [171.9, 174.2]
+  ],
+  "what2wear": [
+    [38.3, 46.5],
+    [99.5, 101.2],
+    [284.8, 289.1]
+  ],
+  "elte-cybersec-portal": [
+    [62, 95.7],
+    [141.2, 143.4],
+    [147, 9999]
+  ],
+  "process-simulation-ipc": [
+    [0, 26],
+    [39.6, 9999]
+  ]
+}
