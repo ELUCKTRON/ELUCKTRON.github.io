@@ -24,7 +24,7 @@ describe('content/cvs.json', () => {
   const cvs = resolveAll(readRaw())
 
   it('resolves every reference', () => {
-    expect(cvs.map((cv) => cv.slug)).toEqual(['general', 'saas-full-stack', 'deep-learning'])
+    expect(cvs.map((cv) => cv.slug)).toEqual(['deep-learning', 'saas-full-stack', 'general'])
     for (const cv of cvs) {
       for (const section of cv.sections) {
         expect(cv[section].length, `${cv.slug}: ${section} is empty`).toBeGreaterThan(0)

@@ -2,38 +2,40 @@
   "site": "https://elucktron.github.io",
   "cvs": [
     {
-      "slug": "general",
-      "label": "General",
-      "summary": "The complete picture: work, projects and studies on one page.",
-      "headline": "Full-stack developer moving into applied AI and robotics",
-      "seeking": "Looking for part-time software or applied AI work in Budapest or Stockholm, up to 30 hours a week.",
-      "profile": "Computer science graduate (ELTE, 4.73/5.00), now in a master's in Autonomous Systems and Intelligent Robots on a full scholarship. I build applications front to back, leaning toward the backend, and care that they stay reliable in real use. My master's coursework adds 3D vision and deep learning. Before software I ran my own café and taught for six years.",
+      "slug": "deep-learning",
+      "label": "Deep learning",
+      "summary": "For labs and R&D teams: deep networks, 3D vision and autonomous systems.",
+      "headline": "MSc student moving into deep learning and 3D computer vision",
+      "seeking": "Looking for part-time R&D or lab work in Budapest or Stockholm, up to 30 hours a week.",
+      "profile": "Computer science graduate (ELTE, 4.73/5.00) in a master's in Autonomous Systems and Intelligent Robots. This term, as coursework, I rebuilt objects in 3D from phone photos and trained neural networks in PyTorch. My aim: AI that learns from its own sensors and runs on limited hardware. I bring a backend developer's habits: validated output and error checks.",
       "sections": [
         "profile",
+        "education",
         "skills",
         "projects",
+        "coursework",
         "experience",
-        "education",
         "recognition",
         "languages"
       ],
-      "projects": [
+      "coursework": [
         {
-          "project": "what2wear",
-          "note": "BSc thesis (5/5)",
-          "page": "Demo video",
-          "stack": [
-            "React",
-            "TypeScript",
-            "FastAPI",
-            "PostgreSQL",
-            "Docker"
-          ],
-          "bullets": [
-            "Built an app that suggests outfits from the user's own wardrobe, based on the weather and the occasion. Every OpenAI response is first checked against a strict JSON schema.",
-            "Added JWT sessions, Argon2 password hashing and database indexes checked with EXPLAIN ANALYZE. One command starts the whole stack. Wrote 107 pages of documentation."
-          ]
+          "title": "Deep Network Development",
+          "period": "in progress",
+          "text": "Built and trained networks in PyTorch: multi-layer perceptrons, CNNs with transfer learning, LSTMs, attention and Transformers with word embeddings."
         },
+        {
+          "title": "Introduction to Vehicles and Sensors",
+          "period": "completed",
+          "text": "Designed a car's sensor network: placed the sensors and computers, weighing cost, latency and bandwidth."
+        },
+        {
+          "title": "Principles of Artificial Intelligence",
+          "period": "completed",
+          "text": "Search, game trees, neural networks in TensorFlow."
+        }
+      ],
+      "projects": [
         {
           "project": "3d-reconstruction",
           "note": "master's coursework",
@@ -45,7 +47,22 @@
           ],
           "page": "3D viewer",
           "bullets": [
-            "Turned overlapping phone photos into 3D point clouds of 25,322 and 21,676 points: camera calibration, feature matching, pose recovery and triangulation. A pair that fails its error checks is rejected."
+            "Turned overlapping phone photos into coloured point clouds of 25,322 and 21,676 points, from 5 and 6 photo pairs.",
+            "Calibrated the camera from 25 chessboard photos, matched SIFT features and recovered the poses with RANSAC.",
+            "Wrote the triangulation, the error checks and the chaining of the pairs in NumPy. A pair that fails its checks is rejected."
+          ]
+        },
+        {
+          "title": "Point Cloud Segmentation",
+          "period": "2026",
+          "note": "master's coursework",
+          "stack": [
+            "Python",
+            "NumPy",
+            "OpenCV"
+          ],
+          "bullets": [
+            "Found one sphere and every plane in a raw point cloud with multi-model RANSAC, saved as a colour-coded PLY file."
           ]
         },
         {
@@ -53,19 +70,23 @@
           "note": "1st place, EIT Food Challenge Labs",
           "page": "Project page",
           "bullets": [
-            "Designed the device and vision pipeline of a clip-on fridge camera in a team of three. No hardware is built yet."
+            "Designed a two-stage pipeline for a fridge camera on an ESP32-S3: live motion tracking, then a small int8 classifier.",
+            "Ruled out running YOLO11n live: it takes 6 to 26 seconds per frame on that chip. A design so far: no device is built yet."
           ]
         },
         {
-          "project": "arena-battle-sim",
-          "note": "coursework",
+          "project": "what2wear",
+          "note": "BSc thesis (5/5)",
+          "page": "Demo video",
           "stack": [
-            "Java",
-            "Swing",
-            "Flow API"
+            "Python",
+            "FastAPI",
+            "OpenAI API",
+            "PostgreSQL",
+            "React"
           ],
           "bullets": [
-            "Built a real-time simulation where every character runs on its own schedule and shared state stays correct."
+            "Built an outfit app where the model proposes and the code validates: every response must pass a strict JSON schema."
           ]
         }
       ],
@@ -80,19 +101,7 @@
           "experience": "software-development-intern",
           "page": "Demo video",
           "bullets": [
-            "Built and deployed the lab's public portal in React and TypeScript: nine pages the lab edits through one typed file, a README parser and CI/CD."
-          ]
-        },
-        {
-          "experience": "blockchain-technology-educator",
-          "bullets": [
-            "Taught blockchain fundamentals, wallet security and risk management to beginners, one-to-one and in groups."
-          ]
-        },
-        {
-          "experience": "founder-and-manager",
-          "bullets": [
-            "Founded and ran a café for five years: hired and trained a team of 10+, handled suppliers, inventory and budget, and grew its Instagram to 13.5K followers."
+            "Built and deployed the lab's portal: nine data-driven pages, a Markdown parser and CI/CD."
           ]
         }
       ],
@@ -100,7 +109,7 @@
         {
           "education": "msc-ausir",
           "bullets": [
-            "Double degree, 120 ECTS: ELTE Budapest, then KTH Stockholm."
+            "Double degree: ELTE Budapest, then KTH Stockholm. Next semester: Deep Reinforcement Learning and Intelligent Mobile Robots."
           ]
         },
         {
@@ -108,66 +117,44 @@
           "bullets": [
             "Thesis 5/5, final exam 5/5. Taught in English."
           ]
-        },
-        {
-          "education": "associate-electrical-technology"
         }
       ],
       "skills": [
         {
+          "group": "AI and vision"
+        },
+        {
           "group": "Programming languages",
           "items": [
             "Python",
-            "TypeScript",
-            "JavaScript",
-            "Java",
             "C",
+            "Java",
+            "TypeScript",
             "SQL"
           ]
         },
         {
-          "group": "Backend",
+          "group": "Systems",
           "items": [
-            "FastAPI",
-            "SQLAlchemy",
-            "Laravel",
-            "REST APIs",
-            "JWT"
-          ]
-        },
-        {
-          "group": "Frontend",
-          "items": [
-            "React",
-            "Vite",
-            "Material UI",
-            "Tailwind CSS"
+            "Concurrent programming",
+            "Memory management",
+            "Linux"
           ]
         },
         {
           "group": "Data and infrastructure",
           "items": [
             "PostgreSQL",
-            "MySQL",
             "Docker",
             "Git",
             "GitHub Actions"
-          ]
-        },
-        {
-          "group": "AI and vision",
-          "items": [
-            "PyTorch",
-            "OpenCV",
-            "NumPy",
-            "Transformers",
-            "3D computer vision"
           ]
         }
       ],
       "recognition": [
         "1st-place-eit-food-challenge-labs-hungary-2026",
-        "2nd-place-eit-water-click-blue-2026"
+        "2nd-place-eit-water-click-blue-2026",
+        "graduate-research-assistantship-offer-louisiana-state-university"
       ],
       "certificates": [
         "IELTS Academic 7.5 (C1)"
@@ -347,40 +334,38 @@
       ]
     },
     {
-      "slug": "deep-learning",
-      "label": "Deep learning",
-      "summary": "For labs and R&D teams: deep networks, 3D vision and autonomous systems.",
-      "headline": "MSc student moving into deep learning and 3D computer vision",
-      "seeking": "Looking for part-time R&D or lab work in Budapest or Stockholm, up to 30 hours a week.",
-      "profile": "Computer science graduate (ELTE, 4.73/5.00) in a master's in Autonomous Systems and Intelligent Robots. This term, as coursework, I rebuilt objects in 3D from phone photos and trained neural networks in PyTorch. My aim: AI that learns from its own sensors and runs on limited hardware. I bring a backend developer's habits: validated output and error checks.",
+      "slug": "general",
+      "label": "General",
+      "summary": "The complete picture: work, projects and studies on one page.",
+      "headline": "Full-stack developer moving into applied AI and robotics",
+      "seeking": "Looking for part-time software or applied AI work in Budapest or Stockholm, up to 30 hours a week.",
+      "profile": "Computer science graduate (ELTE, 4.73/5.00), now in a master's in Autonomous Systems and Intelligent Robots on a full scholarship. I build applications front to back, leaning toward the backend, and care that they stay reliable in real use. My master's coursework adds 3D vision and deep learning. Before software I ran my own café and taught for six years.",
       "sections": [
         "profile",
-        "education",
         "skills",
         "projects",
-        "coursework",
         "experience",
+        "education",
         "recognition",
         "languages"
       ],
-      "coursework": [
-        {
-          "title": "Deep Network Development",
-          "period": "in progress",
-          "text": "Built and trained networks in PyTorch: multi-layer perceptrons, CNNs with transfer learning, LSTMs, attention and Transformers with word embeddings."
-        },
-        {
-          "title": "Introduction to Vehicles and Sensors",
-          "period": "completed",
-          "text": "Designed a car's sensor network: placed the sensors and computers, weighing cost, latency and bandwidth."
-        },
-        {
-          "title": "Principles of Artificial Intelligence",
-          "period": "completed",
-          "text": "Search, game trees, neural networks in TensorFlow."
-        }
-      ],
       "projects": [
+        {
+          "project": "what2wear",
+          "note": "BSc thesis (5/5)",
+          "page": "Demo video",
+          "stack": [
+            "React",
+            "TypeScript",
+            "FastAPI",
+            "PostgreSQL",
+            "Docker"
+          ],
+          "bullets": [
+            "Built an app that suggests outfits from the user's own wardrobe, based on the weather and the occasion. Every OpenAI response is first checked against a strict JSON schema.",
+            "Added JWT sessions, Argon2 password hashing and database indexes checked with EXPLAIN ANALYZE. One command starts the whole stack. Wrote 107 pages of documentation."
+          ]
+        },
         {
           "project": "3d-reconstruction",
           "note": "master's coursework",
@@ -392,22 +377,7 @@
           ],
           "page": "3D viewer",
           "bullets": [
-            "Turned overlapping phone photos into coloured point clouds of 25,322 and 21,676 points, from 5 and 6 photo pairs.",
-            "Calibrated the camera from 25 chessboard photos, matched SIFT features and recovered the poses with RANSAC.",
-            "Wrote the triangulation, the error checks and the chaining of the pairs in NumPy. A pair that fails its checks is rejected."
-          ]
-        },
-        {
-          "title": "Point Cloud Segmentation",
-          "period": "2026",
-          "note": "master's coursework",
-          "stack": [
-            "Python",
-            "NumPy",
-            "OpenCV"
-          ],
-          "bullets": [
-            "Found one sphere and every plane in a raw point cloud with multi-model RANSAC, saved as a colour-coded PLY file."
+            "Turned overlapping phone photos into 3D point clouds of 25,322 and 21,676 points: camera calibration, feature matching, pose recovery and triangulation. A pair that fails its error checks is rejected."
           ]
         },
         {
@@ -415,23 +385,19 @@
           "note": "1st place, EIT Food Challenge Labs",
           "page": "Project page",
           "bullets": [
-            "Designed a two-stage pipeline for a fridge camera on an ESP32-S3: live motion tracking, then a small int8 classifier.",
-            "Ruled out running YOLO11n live: it takes 6 to 26 seconds per frame on that chip. A design so far: no device is built yet."
+            "Designed the device and vision pipeline of a clip-on fridge camera in a team of three. No hardware is built yet."
           ]
         },
         {
-          "project": "what2wear",
-          "note": "BSc thesis (5/5)",
-          "page": "Demo video",
+          "project": "arena-battle-sim",
+          "note": "coursework",
           "stack": [
-            "Python",
-            "FastAPI",
-            "OpenAI API",
-            "PostgreSQL",
-            "React"
+            "Java",
+            "Swing",
+            "Flow API"
           ],
           "bullets": [
-            "Built an outfit app where the model proposes and the code validates: every response must pass a strict JSON schema."
+            "Built a real-time simulation where every character runs on its own schedule and shared state stays correct."
           ]
         }
       ],
@@ -446,7 +412,19 @@
           "experience": "software-development-intern",
           "page": "Demo video",
           "bullets": [
-            "Built and deployed the lab's portal: nine data-driven pages, a Markdown parser and CI/CD."
+            "Built and deployed the lab's public portal in React and TypeScript: nine pages the lab edits through one typed file, a README parser and CI/CD."
+          ]
+        },
+        {
+          "experience": "blockchain-technology-educator",
+          "bullets": [
+            "Taught blockchain fundamentals, wallet security and risk management to beginners, one-to-one and in groups."
+          ]
+        },
+        {
+          "experience": "founder-and-manager",
+          "bullets": [
+            "Founded and ran a café for five years: hired and trained a team of 10+, handled suppliers, inventory and budget, and grew its Instagram to 13.5K followers."
           ]
         }
       ],
@@ -454,7 +432,7 @@
         {
           "education": "msc-ausir",
           "bullets": [
-            "Double degree: ELTE Budapest, then KTH Stockholm. Next semester: Deep Reinforcement Learning and Intelligent Mobile Robots."
+            "Double degree, 120 ECTS: ELTE Budapest, then KTH Stockholm."
           ]
         },
         {
@@ -462,44 +440,66 @@
           "bullets": [
             "Thesis 5/5, final exam 5/5. Taught in English."
           ]
+        },
+        {
+          "education": "associate-electrical-technology"
         }
       ],
       "skills": [
         {
-          "group": "AI and vision"
-        },
-        {
           "group": "Programming languages",
           "items": [
             "Python",
-            "C",
-            "Java",
             "TypeScript",
+            "JavaScript",
+            "Java",
+            "C",
             "SQL"
           ]
         },
         {
-          "group": "Systems",
+          "group": "Backend",
           "items": [
-            "Concurrent programming",
-            "Memory management",
-            "Linux"
+            "FastAPI",
+            "SQLAlchemy",
+            "Laravel",
+            "REST APIs",
+            "JWT"
+          ]
+        },
+        {
+          "group": "Frontend",
+          "items": [
+            "React",
+            "Vite",
+            "Material UI",
+            "Tailwind CSS"
           ]
         },
         {
           "group": "Data and infrastructure",
           "items": [
             "PostgreSQL",
+            "MySQL",
             "Docker",
             "Git",
             "GitHub Actions"
+          ]
+        },
+        {
+          "group": "AI and vision",
+          "items": [
+            "PyTorch",
+            "OpenCV",
+            "NumPy",
+            "Transformers",
+            "3D computer vision"
           ]
         }
       ],
       "recognition": [
         "1st-place-eit-food-challenge-labs-hungary-2026",
-        "2nd-place-eit-water-click-blue-2026",
-        "graduate-research-assistantship-offer-louisiana-state-university"
+        "2nd-place-eit-water-click-blue-2026"
       ],
       "certificates": [
         "IELTS Academic 7.5 (C1)"

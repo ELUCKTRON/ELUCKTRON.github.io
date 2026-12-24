@@ -9,18 +9,18 @@ import SkillsBlock from './sections/SkillsBlock'
 import WorkWithMe from './sections/WorkWithMe'
 import SelectedWork from './work/SelectedWork'
 
-/** Who I am, what I made, what it won, what I use; then the person behind it, and how to reach me. */
+/** Who I am, how I got here, what I use; then what I made, what it won, and how to reach me. */
 export default function HomeContent({ page }: PageProps) {
   useDocumentTitle(page.key === 'home' ? undefined : page.title)
 
   return (
     <>
       <Hero />
-      <SelectedWork />
-      <RecognitionBlock />
+      <NetworkBlock hint={page.hint} />
       <SkillsBlock />
       <AboutBlock />
-      <NetworkBlock hint={page.hint} />
+      <SelectedWork />
+      <RecognitionBlock />
       <LatestPosts />
       <WorkWithMe />
     </>
