@@ -81,3 +81,4 @@ Recorded 27 Nov 2026 at project kickoff.
 | 55 | Projects lists the featured ones and those with a video; the small exercises wait behind "Show more". Search and filters cover all | All twenty in one grid | The exercises diluted the good work for hiring managers | - |
 | 56 | Courses closest to the job search are starred and stand first; the Sadra cabinet starts closed (`starred`, `closed` in `education.json`) | All shelves open, by semester | The first look must show the courses that matter | - |
 | 57 | News keeps honest date order; weight comes from size (`major` in `# Timeline`) | Moving important events to the top | A timeline that is out of order cannot be trusted | - |
+| 58 | Covers and drawings as WebP up to 1600 px, demo videos up to 1600 px wide at CRF 29; the share card is a photo of the hero (`profile/share.jpg`) | Full-size JPEG and 1920 px video | Half the bytes with no visible difference; Projects took 5 s on a slow phone | - |

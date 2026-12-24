@@ -87,4 +87,4 @@ src/
 - Back buttons use `useBack(fallback)` (history back, so ScrollRestoration restores the list position). No global smooth scrolling: it breaks scroll-to-top on new pages.
 
 ## Skills
-Library not copied yet (`gh` CLI not installed). Project-specific: none yet.
+`portfolio-news` (add news, awards, courses and jobs here and on LinkedIn): lives in the private skill library, linked into `.claude/skills/` and git-ignored. Edit it there, never copy it into this repo.
