@@ -11,6 +11,10 @@ const SCROLL_TURN = 0.004
 const OVERDRAW = 160
 /** Longest step after a pause, in milliseconds. */
 const MAX_STEP = 64
+/** With `pauseOnScroll`: how long the page must stand still before the helix turns again. */
+const SCROLL_REST = 150
+/** With `pauseOnScroll`: shortest time between two drawings, about 30 a second on any screen. */
+const CALM_FRAME = 29
 
 function readColors(): HelixColors {
   const style = getComputedStyle(document.documentElement)
@@ -27,6 +31,9 @@ function readColors(): HelixColors {
 /**
  * Runs a HelixScene on a canvas. The loop only runs while the canvas is on screen, the tab is
  * visible and motion is welcome; otherwise changes are drawn once, at rest.
+ *
+ * Phones scroll the page without waiting for scripts, so a helix redrawn on the way lags behind
+ * the text. With `pauseOnScroll` it is drawn whole when scrolling starts and then stands still.
  */
 export class HelixAnimator {
   private readonly canvas: HTMLCanvasElement
@@ -40,6 +47,9 @@ export class HelixAnimator {
   private frame = 0
   private onScreen = false
   private reducedMotion = false
+  private pauseOnScroll = false
+  private scrolling = false
+  private scrollTimer = 0
 
   constructor(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
     this.canvas = canvas
@@ -78,6 +88,13 @@ export class HelixAnimator {
     this.refresh()
   }
 
+  setPauseOnScroll(pause: boolean) {
+    this.pauseOnScroll = pause
+    this.endScroll()
+    if (pause) window.addEventListener('scroll', this.onScroll, { passive: true })
+    else window.removeEventListener('scroll', this.onScroll)
+  }
+
   /** Reads the theme colours again. */
   recolor() {
     this.scene.setColors(readColors())
@@ -88,10 +105,26 @@ export class HelixAnimator {
     this.stop()
     this.observer.disconnect()
     document.removeEventListener('visibilitychange', this.refresh)
+    window.removeEventListener('scroll', this.onScroll)
+    clearTimeout(this.scrollTimer)
+  }
+
+  private readonly onScroll = () => {
+    clearTimeout(this.scrollTimer)
+    this.scrollTimer = window.setTimeout(this.endScroll, SCROLL_REST)
+    if (this.scrolling) return
+    this.scrolling = true
+    this.refresh()
+  }
+
+  private readonly endScroll = () => {
+    clearTimeout(this.scrollTimer)
+    this.scrolling = false
+    this.refresh()
   }
 
   private readonly refresh = () => {
-    const run = this.onScreen && !document.hidden && !this.reducedMotion
+    const run = this.onScreen && !document.hidden && !this.reducedMotion && !this.scrolling
     if (run && !this.frame) {
       this.last = performance.now()
       this.frame = requestAnimationFrame(this.tick)
@@ -107,6 +140,10 @@ export class HelixAnimator {
   }
 
   private readonly tick = (now: number) => {
+    if (this.pauseOnScroll && now - this.last < CALM_FRAME) {
+      this.frame = requestAnimationFrame(this.tick)
+      return
+    }
     const dt = Math.min(Math.max(now - this.last, 0), MAX_STEP)
     this.last = now
     this.turn += dt * TURN_SPEED
@@ -120,7 +157,8 @@ export class HelixAnimator {
   }
 
   private get phase() {
-    return this.turn + (this.reducedMotion ? 0 : window.scrollY * SCROLL_TURN)
+    const still = this.reducedMotion || this.pauseOnScroll
+    return this.turn + (still ? 0 : window.scrollY * SCROLL_TURN)
   }
 
   private drawAll() {

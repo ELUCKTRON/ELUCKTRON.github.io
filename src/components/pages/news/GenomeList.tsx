@@ -50,6 +50,7 @@ export default function GenomeList({ events }: { events: (TimelineEntry & Age)[]
         length={layout.length}
         thickness={COLUMN}
         events={helixEvents}
+        pauseOnScroll
         className="absolute top-0 left-0"
       />
       <ol ref={listRef} aria-label="Events, newest first" className="relative">
