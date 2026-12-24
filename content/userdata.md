@@ -67,7 +67,7 @@
 - photo: profile/photo.jpg
 - photoAlt: Portrait of Saeed Khanloo
 - location: Budapest, Hungary
-- headline: Moving into applied AI, and toward robots that still work when the demo is over.
+- headline: Small AIs, smart sensors, helpful robots. I want them running my day, and yours.
 - summary: Computer science graduate and backend-leaning full-stack developer. Now an MSc student
   in Autonomous Systems and Intelligent Robots (EIT Digital: ELTE Budapest and KTH Stockholm).
 - highlight: 1st place, EIT Food Challenge Labs 2026

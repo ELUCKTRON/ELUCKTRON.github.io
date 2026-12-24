@@ -4,7 +4,7 @@
 
 # 🚀 Saeed Khanloo
 
-**Full-stack developer, backend-leaning. Moving into applied AI, and toward robots that still work when the demo is over.**
+**Full-stack developer, backend-leaning. Small AIs, smart sensors, helpful robots. I want them running my day, and yours.**
 
 MSc student in Autonomous Systems and Intelligent Robots · EIT Digital (ELTE Budapest, then KTH Stockholm)
 
