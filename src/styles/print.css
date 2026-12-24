@@ -1,0 +1,59 @@
+/*
+ * Any page on paper: the light theme (theme.css leaves the dark one out), only the content, and
+ * nothing cut in half. The CV page adds its own rules (components/pages/cv/cv-print.css).
+ */
+html,
+html.dark {
+  color-scheme: light;
+}
+
+.ambient,
+header:has(> .glass),
+main [data-slot='button'] {
+  display: none !important;
+}
+
+/* Filled buttons lose their fill on paper, so their label takes the text colour. */
+main .bg-primary {
+  background: none !important;
+  color: var(--foreground) !important;
+}
+
+/*
+ * To save ink the browser paints every background white, see-through ones too. That hid the
+ * picture under a play button and the books behind their glass doors, so buttons and decoration
+ * keep their colours.
+ */
+main :is(button, [aria-hidden='true']),
+main :is(button, [aria-hidden='true']) * {
+  print-color-adjust: exact;
+}
+
+/* Things fade in on arrival; paper shows where they end up. */
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.glass,
+.glass-panel {
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+article,
+figure,
+img,
+li,
+dl > div,
+h2,
+h3 {
+  break-inside: avoid;
+}
+h2,
+h3 {
+  break-after: avoid;
+}

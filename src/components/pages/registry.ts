@@ -1,5 +1,6 @@
-import { lazy, type ComponentType } from 'react'
+import type { ComponentType } from 'react'
 import type { Page, PageKey } from '@/types/portfolio'
+import { lazyPage } from '@/utils/lazyPage'
 import HomeContent from './home/HomeContent'
 import PlaceholderPage from './PlaceholderPage'
 
@@ -14,10 +15,12 @@ export interface PageProps {
  */
 const registry: Partial<Record<PageKey, ComponentType<PageProps>>> = {
   home: HomeContent,
-  news: lazy(() => import('./news/NewsContent')),
-  projects: lazy(() => import('./projects/ProjectsContent')),
-  education: lazy(() => import('./education/EducationContent')),
-  experience: lazy(() => import('./experience/ExperienceContent')),
+  news: lazyPage(() => import('./news/NewsContent')),
+  projects: lazyPage(() => import('./projects/ProjectsContent')),
+  education: lazyPage(() => import('./education/EducationContent')),
+  experience: lazyPage(() => import('./experience/ExperienceContent')),
+  globe: lazyPage(() => import('./globe/GlobeContent')),
+  cv: lazyPage(() => import('./cv/CvContent')),
 }
 
 export function getPageComponent(key: PageKey): ComponentType<PageProps> {

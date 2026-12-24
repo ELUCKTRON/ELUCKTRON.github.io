@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { THEME_STORAGE_KEY, ThemeModeContext, type ThemeMode } from './themeContext'
+import type { ThemeMode } from '@/types/theme'
+import { THEME_STORAGE_KEY, ThemeModeContext } from './themeContext'
 
 function getInitialMode(): ThemeMode {
   try {

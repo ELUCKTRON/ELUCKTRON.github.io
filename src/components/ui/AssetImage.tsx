@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
+import ScanCover from './scan/ScanCover'
 import { cn } from '@/lib/utils'
 import { assetUrl } from '@/utils/assets'
 
@@ -9,17 +10,23 @@ interface AssetImageProps {
   className?: string
   /** Tailwind aspect class for the frame, e.g. "aspect-[4/5]". */
   aspect?: string
+  /** Exact shape of the frame, e.g. "16/9"; wins over `aspect`. */
+  ratio?: string
+  /** Shown while the file does not exist; fills the frame. Default: a drawn scan. */
+  fallback?: ReactNode
 }
 
 /**
- * Image from public/assets/. Until the file exists it shows a calm empty frame;
- * in development the frame names the file it is waiting for.
+ * Image from public/assets/. Until the file exists the frame shows a drawn cover instead;
+ * `npm run assets` lists the files that are still missing.
  */
 export default function AssetImage({
   src,
   alt,
   className,
   aspect = 'aspect-[16/10]',
+  ratio,
+  fallback,
 }: AssetImageProps) {
   const [failedSrc, setFailedSrc] = useState<string>()
   const missing = !src || failedSrc === src
@@ -31,19 +38,10 @@ export default function AssetImage({
         aspect,
         className,
       )}
+      style={ratio ? { aspectRatio: ratio } : undefined}
     >
       {missing ? (
-        <div
-          role="img"
-          aria-label={alt}
-          className="absolute inset-0 grid place-items-center bg-[repeating-linear-gradient(135deg,transparent_0_11px,color-mix(in_oklch,var(--border),transparent_40%)_11px_12px)] p-4"
-        >
-          {import.meta.env.DEV && (
-            <span className="rounded-sm bg-background/80 px-2 py-1 text-center font-mono text-[11px] text-muted-foreground">
-              assets/{src ?? '(no path set)'}
-            </span>
-          )}
-        </div>
+        (fallback ?? <ScanCover seed={src ?? alt} />)
       ) : (
         <img
           src={assetUrl(src)}

@@ -4,8 +4,6 @@ import { Link } from 'react-router'
 import { cn } from '@/lib/utils'
 
 interface SectionCardProps {
-  /** Small numbered label above the heading, e.g. "01 / About". */
-  eyebrow?: string
   /** Big heading of the section. */
   title?: string
   /** Id for the heading, so the section is labelled by it. */
@@ -19,12 +17,10 @@ interface SectionCardProps {
 }
 
 /**
- * A section of the site as a full-width band. Bands alternate between two close shades (odd ones
- * raised), so sections stand apart without boxes; the band colour reaches the window edges while
- * the content stays in the page column.
+ * A section of the site: a centred heading with its content below. Sections are open (no band or
+ * box) so the ambient light shows through; put `glass-panel` surfaces inside for contained content.
  */
 export default function SectionCard({
-  eyebrow,
   title,
   titleId,
   subtitle,
@@ -35,31 +31,15 @@ export default function SectionCard({
   return (
     <section
       aria-labelledby={titleId}
-      aria-label={!titleId ? (title ?? eyebrow) : undefined}
-      className={cn(
-        // Full-bleed background: a huge shadow in the band colour, clipped to the band's height.
-        'py-14 [--band:var(--background)] odd:[--band:var(--band-raised)] sm:py-20',
-        'bg-(--band) shadow-[0_0_0_100vmax_var(--band)] [clip-path:inset(0_-100vmax)]',
-        className,
-      )}
+      aria-label={!titleId ? title : undefined}
+      className={cn('py-14 sm:py-20', className)}
     >
-      {(eyebrow || title) && (
-        <header className="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-          <div className="max-w-3xl">
-            {eyebrow && (
-              <p className="flex items-center gap-3 font-mono text-[11px] tracking-[0.18em] text-muted-foreground uppercase">
-                <span aria-hidden="true" className="h-px w-8 bg-highlight" />
-                {eyebrow}
-              </p>
-            )}
-            {title && (
-              <h2
-                id={titleId}
-                className="mt-4 font-sans text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
-              >
-                {title}
-              </h2>
-            )}
+      {title && (
+        <header className="mx-auto mb-10 flex max-w-3xl flex-col items-center gap-4 text-center">
+          <div>
+            <h2 id={titleId} className="text-3xl text-balance sm:text-5xl">
+              {title}
+            </h2>
             {subtitle && <p className="mt-3 text-pretty text-muted-foreground">{subtitle}</p>}
           </div>
           {link && (

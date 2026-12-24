@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { useDocumentTitle } from '@/hooks/useDocumentTitle'
+import { useDocumentTitle } from '@/components/layout/useDocumentTitle'
 import type { Page } from '@/types/portfolio'
 
 interface PageShellProps {

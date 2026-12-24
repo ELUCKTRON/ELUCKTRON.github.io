@@ -1,5 +1,5 @@
 import { Play } from 'lucide-react'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 import { assetUrl } from '@/utils/assets'
 import AssetImage from './AssetImage'
@@ -17,21 +17,23 @@ interface VideoPlayerProps {
   poster?: string
   title: string
   className?: string
+  /** Shown instead of a missing poster; fills the frame. */
+  fallback?: ReactNode
 }
 
 /**
- * Shows a thumbnail with a play button; the video only loads when the visitor clicks.
+ * Shows a thumbnail with a play button; nothing of the video loads before the visitor clicks.
  * YouTube runs through youtube-nocookie.com and is not contacted before the click (no tracking
  * on page load).
  */
-export default function VideoPlayer({ src, poster, title, className }: VideoPlayerProps) {
+export default function VideoPlayer({ src, poster, title, className, fallback }: VideoPlayerProps) {
   const [playing, setPlaying] = useState(false)
   const youtube = src.startsWith('https://') ? youtubeId(src) : undefined
 
   return (
     <div
       className={cn(
-        'relative aspect-video overflow-hidden rounded-xl border border-border bg-black',
+        'relative aspect-video overflow-hidden rounded-2xl border border-border bg-black',
         className,
       )}
     >
@@ -48,6 +50,7 @@ export default function VideoPlayer({ src, poster, title, className }: VideoPlay
           <video
             src={assetUrl(src)}
             poster={poster ? assetUrl(poster) : undefined}
+            preload="none"
             controls
             autoPlay
             playsInline
@@ -67,6 +70,7 @@ export default function VideoPlayer({ src, poster, title, className }: VideoPlay
             src={poster}
             alt=""
             aspect=""
+            fallback={fallback}
             className="absolute inset-0 rounded-none border-0 transition-transform duration-500 group-hover:scale-[1.02]"
           />
           <span

@@ -1,0 +1,136 @@
+/*
+ * Gold, silver and bronze lettering. Each metal is five tones, from the deepest shade to the
+ * glint; the lightest tone of the light theme still has 3:1 on the page (large text).
+ */
+@property --medal-tilt {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 50%;
+}
+
+.medal[data-rank='1'] {
+  --metal-deep: oklch(0.42 0.09 66);
+  --metal-shade: oklch(0.5 0.11 70);
+  --metal-body: oklch(0.58 0.125 76);
+  --metal-lit: oklch(0.625 0.128 82);
+  --metal-glint: oklch(0.645 0.12 90);
+}
+.medal[data-rank='2'] {
+  --metal-deep: oklch(0.36 0.025 255);
+  --metal-shade: oklch(0.45 0.028 250);
+  --metal-body: oklch(0.55 0.025 245);
+  --metal-lit: oklch(0.61 0.018 240);
+  --metal-glint: oklch(0.64 0.012 235);
+}
+.medal[data-rank='3'] {
+  --metal-deep: oklch(0.38 0.08 42);
+  --metal-shade: oklch(0.46 0.1 45);
+  --metal-body: oklch(0.54 0.11 48);
+  --metal-lit: oklch(0.61 0.11 53);
+  --metal-glint: oklch(0.635 0.1 58);
+}
+
+@media not print {
+  .dark .medal[data-rank='1'] {
+    --metal-deep: oklch(0.62 0.12 68);
+    --metal-shade: oklch(0.72 0.14 76);
+    --metal-body: oklch(0.8 0.145 83);
+    --metal-lit: oklch(0.9 0.12 92);
+    --metal-glint: oklch(0.98 0.05 98);
+  }
+  .dark .medal[data-rank='2'] {
+    --metal-deep: oklch(0.58 0.025 255);
+    --metal-shade: oklch(0.7 0.024 250);
+    --metal-body: oklch(0.81 0.018 245);
+    --metal-lit: oklch(0.92 0.01 240);
+    --metal-glint: oklch(1 0 0);
+  }
+  .dark .medal[data-rank='3'] {
+    --metal-deep: oklch(0.52 0.1 42);
+    --metal-shade: oklch(0.61 0.12 46);
+    --metal-body: oklch(0.7 0.125 50);
+    --metal-lit: oklch(0.8 0.105 56);
+    --metal-glint: oklch(0.93 0.05 64);
+  }
+}
+
+.medal:is([data-rank='1'], [data-rank='2'], [data-rank='3']) {
+  display: inline-block;
+  /* Room for the letters that reach past the line box, without moving anything. */
+  padding: 0.08em 0.1em 0.1em;
+  margin: -0.08em -0.1em -0.1em;
+  color: transparent;
+  /* Two reflections: a wide band of light, and a hairline of it right behind. */
+  background:
+    linear-gradient(
+        108deg,
+        transparent 38%,
+        var(--metal-lit) 46%,
+        var(--metal-glint) 49.5%,
+        var(--metal-glint) 50.5%,
+        var(--metal-lit) 54%,
+        transparent 58%,
+        transparent 61%,
+        var(--metal-lit) 62.5%,
+        transparent 64%
+      )
+      var(--medal-tilt) 0 / 260% 100% no-repeat,
+    linear-gradient(
+      176deg,
+      var(--metal-lit) 14%,
+      var(--metal-body) 34%,
+      var(--metal-shade) 53%,
+      var(--metal-deep) 60%,
+      var(--metal-body) 66%,
+      var(--metal-lit) 84%,
+      var(--metal-body) 96%
+    );
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* The metal catches the light as the page scrolls past it, and once more under the pointer. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .medal {
+      animation: medal-tilt linear both;
+      animation-timeline: view();
+    }
+  }
+  @media (hover: hover) {
+    .group:hover .medal,
+    .medal:hover {
+      animation:
+        medal-tilt linear both,
+        medal-sweep 1.5s ease-in-out;
+      animation-timeline: view(), auto;
+    }
+  }
+}
+
+@keyframes medal-tilt {
+  from {
+    --medal-tilt: 95%;
+  }
+  to {
+    --medal-tilt: 5%;
+  }
+}
+
+/* Out on the right, in again from the left, back to where the scroll position holds it. */
+@keyframes medal-sweep {
+  35% {
+    --medal-tilt: -5%;
+  }
+  35.01% {
+    --medal-tilt: 105%;
+  }
+}
+
+/* Backgrounds are not printed, and high contrast mode drops them: plain letters there. */
+@media print, (forced-colors: active) {
+  .medal[data-rank] {
+    background: none;
+    color: var(--metal-shade, currentColor);
+  }
+}

@@ -2,10 +2,13 @@ import { createHashRouter } from 'react-router'
 import Layout from '@/components/layout/Layout'
 import { getPageComponent } from '@/components/pages/registry'
 import { pages, pathOf } from '@/data/pagesData'
-import EventPage from '@/pages/EventPage'
-import HackathonPage from '@/pages/HackathonPage'
 import NotFoundPage from '@/pages/NotFoundPage'
-import ProjectPage from '@/pages/ProjectPage'
+import { lazyPage } from '@/utils/lazyPage'
+
+// Detail pages load on first visit, so their code stays out of the landing page.
+const EventPage = lazyPage(() => import('@/pages/EventPage'))
+const HackathonPage = lazyPage(() => import('@/pages/HackathonPage'))
+const ProjectPage = lazyPage(() => import('@/pages/ProjectPage'))
 
 // Hash routing: GitHub Pages cannot rewrite unknown paths, so deep links live after "#".
 // One route per page in userdata.md, plus the detail pages.

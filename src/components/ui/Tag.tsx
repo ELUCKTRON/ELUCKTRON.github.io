@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-/** Small monospace label for tech, topics and status. */
+/** Small label for a technology or topic. */
 export default function Tag({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <span
       className={cn(
-        'inline-block rounded-sm border border-border px-2 py-0.5 font-mono text-xs text-muted-foreground',
+        'inline-block rounded-full border border-border px-3 py-1 text-[13px] text-foreground/85',
         className,
       )}
     >

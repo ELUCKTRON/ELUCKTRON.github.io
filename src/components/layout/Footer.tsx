@@ -5,16 +5,13 @@ const YEAR = new Date().getFullYear()
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border/60">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          © {YEAR} {profile.fullName}
-          <span aria-hidden="true" className="mx-2 text-border">
-            /
-          </span>
-          <span className="font-mono text-xs">{profile.location}</span>
+    <footer className="mt-10 px-5 pt-8 pb-10">
+      <div className="mx-auto flex max-w-xl flex-col items-center gap-4 border-t border-border pt-8 text-center text-sm text-muted-foreground">
+        <ContactLinks className="justify-center" />
+        <p className="text-pretty">
+          © {YEAR} {profile.fullName}, {profile.location}
         </p>
-        <ContactLinks />
+        {profile.privacy && <p className="text-xs text-balance">{profile.privacy}</p>}
       </div>
     </footer>
   )

@@ -1,16 +1,37 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
-@import '@fontsource-variable/geist';
-@import '@fontsource-variable/geist-mono';
-@import '@fontsource-variable/source-serif-4/opsz.css';
+@import '@fontsource-variable/hubot-sans/wdth.css';
+@import '@fontsource-variable/mona-sans';
+@import '@fontsource-variable/martian-mono/wdth.css';
+@import './print.css' print;
 
-@custom-variant dark (&:is(.dark *));
+/*
+ * Hubot Sans only has a slashed zero, which turns 2026 into something Greek, and a capital I with
+ * serifs, which looks like another font. Its sister font lends both.
+ */
+@font-face {
+  font-family: 'Plain Zero';
+  src: url('@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2')
+    format('woff2-variations');
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  unicode-range: U+30, U+49;
+}
+
+@custom-variant dark {
+  @media not print {
+    &:is(.dark *) {
+      @slot;
+    }
+  }
+}
 
 @theme inline {
-  --font-heading: 'Source Serif 4 Variable', Georgia, serif;
-  --font-sans: 'Geist Variable', system-ui, sans-serif;
-  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --font-heading: 'Plain Zero', 'Hubot Sans Variable', system-ui, sans-serif;
+  --font-sans: 'Mona Sans Variable', system-ui, sans-serif;
+  --font-mono: 'Martian Mono Variable', ui-monospace, monospace;
 
   /* Timeline event kinds: colour + shape keep them apart. */
   --color-kind-study: var(--kind-study);
@@ -18,6 +39,13 @@
   --color-kind-work: var(--kind-work);
   --color-kind-hackathon: var(--kind-hackathon);
   --color-kind-life: var(--kind-life);
+
+  /* LiDAR depth ramp, near to far: the site's signature colours. */
+  --color-depth-1: var(--depth-1);
+  --color-depth-2: var(--depth-2);
+  --color-depth-3: var(--depth-3);
+  --color-depth-4: var(--depth-4);
+  --color-depth-5: var(--depth-5);
 
   /* Selected item (menu): yellow on navy. */
   --color-highlight: var(--highlight);
@@ -94,6 +122,22 @@
   --band-raised: oklch(0.955 0.008 258);
   --highlight-foreground: oklch(0.2 0.05 264);
 
+  /* LiDAR depth ramp, near (1) to far (5). */
+  --depth-1: oklch(0.6 0.2 25);
+  --depth-2: oklch(0.66 0.15 65);
+  --depth-3: oklch(0.6 0.13 150);
+  --depth-4: oklch(0.58 0.12 215);
+  --depth-5: oklch(0.48 0.19 280);
+
+  /* Glass: tint, lit top edge, hairline and shadow of every translucent surface. */
+  --glass-tint: oklch(1 0 0 / 0.62);
+  --glass-edge: oklch(1 0 0 / 0.95);
+  --glass-line: oklch(0.4 0.06 262 / 0.16);
+  --glass-shadow: 0 24px 60px -32px oklch(0.3 0.08 264 / 0.45);
+  --ambient-a: oklch(0.86 0.07 215 / 0.55);
+  --ambient-b: oklch(0.86 0.07 290 / 0.45);
+  --ambient-c: oklch(0.92 0.06 75 / 0.5);
+
   --chart-1: var(--kind-study);
   --chart-2: var(--kind-course);
   --chart-3: var(--kind-work);
@@ -110,45 +154,59 @@
   --sidebar-ring: oklch(0.5 0.13 264);
 }
 
-/* Dark (default): navy-black, cold blue glow. */
-.dark {
-  --background: oklch(0.21 0.065 266);
-  --foreground: oklch(0.95 0.012 255);
-  --card: oklch(0.265 0.07 266);
-  --card-foreground: oklch(0.95 0.012 255);
-  --popover: oklch(0.29 0.07 266);
-  --popover-foreground: oklch(0.95 0.012 255);
-  --primary: oklch(0.72 0.12 258);
-  --primary-foreground: oklch(0.14 0.03 262);
-  --secondary: oklch(0.3 0.065 266);
-  --secondary-foreground: oklch(0.92 0.012 255);
-  --muted: oklch(0.3 0.06 266);
-  --muted-foreground: oklch(0.8 0.03 258);
-  --accent: oklch(0.33 0.07 266);
-  --accent-foreground: oklch(0.92 0.02 255);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 13%);
-  --input: oklch(1 0 0 / 18%);
-  --ring: oklch(0.65 0.12 258);
+/* Dark (default): navy-black, cold blue glow. Paper gets the light one. */
+@media not print {
+  .dark {
+    --background: oklch(0.155 0.036 264);
+    --foreground: oklch(0.95 0.012 255);
+    --card: oklch(0.215 0.045 264);
+    --card-foreground: oklch(0.95 0.012 255);
+    --popover: oklch(0.225 0.048 264);
+    --popover-foreground: oklch(0.95 0.012 255);
+    --primary: oklch(0.72 0.12 258);
+    --primary-foreground: oklch(0.14 0.03 262);
+    --secondary: oklch(0.3 0.065 266);
+    --secondary-foreground: oklch(0.92 0.012 255);
+    --muted: oklch(0.3 0.06 266);
+    --muted-foreground: oklch(0.8 0.03 258);
+    --accent: oklch(0.33 0.07 266);
+    --accent-foreground: oklch(0.92 0.02 255);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 13%);
+    --input: oklch(1 0 0 / 18%);
+    --ring: oklch(0.65 0.12 258);
 
-  --kind-study: oklch(0.72 0.13 258);
-  --kind-course: oklch(0.8 0.11 205);
-  --kind-work: oklch(0.82 0.13 78);
-  --kind-hackathon: oklch(0.72 0.17 8);
-  --kind-life: oklch(0.78 0.13 150);
+    --kind-study: oklch(0.72 0.13 258);
+    --kind-course: oklch(0.8 0.11 205);
+    --kind-work: oklch(0.82 0.13 78);
+    --kind-hackathon: oklch(0.72 0.17 8);
+    --kind-life: oklch(0.78 0.13 150);
 
-  --highlight: oklch(0.76 0.14 80);
-  --band-raised: oklch(0.245 0.068 266);
-  --highlight-foreground: oklch(0.18 0.05 264);
+    --highlight: oklch(0.76 0.14 80);
+    --band-raised: oklch(0.19 0.04 264);
+    --depth-1: oklch(0.7 0.19 28);
+    --depth-2: oklch(0.82 0.15 78);
+    --depth-3: oklch(0.82 0.15 155);
+    --depth-4: oklch(0.78 0.12 215);
+    --depth-5: oklch(0.66 0.17 285);
+    --glass-tint: oklch(0.32 0.05 264 / 0.34);
+    --glass-edge: oklch(1 0 0 / 0.2);
+    --glass-line: oklch(1 0 0 / 0.1);
+    --glass-shadow: 0 28px 70px -34px oklch(0 0 0 / 0.9);
+    --ambient-a: oklch(0.5 0.12 225 / 0.34);
+    --ambient-b: oklch(0.42 0.16 285 / 0.32);
+    --ambient-c: oklch(0.6 0.12 70 / 0.14);
+    --highlight-foreground: oklch(0.18 0.05 264);
 
-  --sidebar: oklch(0.16 0.026 262);
-  --sidebar-foreground: oklch(0.93 0.012 255);
-  --sidebar-primary: oklch(0.72 0.12 258);
-  --sidebar-primary-foreground: oklch(0.14 0.03 262);
-  --sidebar-accent: oklch(0.22 0.04 262);
-  --sidebar-accent-foreground: oklch(0.92 0.02 255);
-  --sidebar-border: oklch(1 0 0 / 9%);
-  --sidebar-ring: oklch(0.65 0.12 258);
+    --sidebar: oklch(0.16 0.026 262);
+    --sidebar-foreground: oklch(0.93 0.012 255);
+    --sidebar-primary: oklch(0.72 0.12 258);
+    --sidebar-primary-foreground: oklch(0.14 0.03 262);
+    --sidebar-accent: oklch(0.22 0.04 262);
+    --sidebar-accent-foreground: oklch(0.92 0.02 255);
+    --sidebar-border: oklch(1 0 0 / 9%);
+    --sidebar-ring: oklch(0.65 0.12 258);
+  }
 }
 
 @layer base {
@@ -170,8 +228,15 @@
   h3 {
     font-family: var(--font-heading);
     font-optical-sizing: auto;
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    font-weight: 600;
+    font-stretch: 112%;
+    letter-spacing: -0.02em;
+  }
+  /* Tailwind leaves the arrow on buttons; everything clickable shows the finger. */
+  button:not(:disabled),
+  [role='button']:not(:disabled),
+  summary {
+    cursor: pointer;
   }
   ::selection {
     @apply bg-primary text-primary-foreground;
@@ -185,5 +250,51 @@
   }
   to {
     stroke-dashoffset: 0;
+  }
+}
+
+@layer components {
+  /*
+   * Glass surfaces.
+   * glass        blurs what is behind it: for a few floating things (header, dialogs, hover cards).
+   * glass-panel  same look without the blur: for cards and panels in the page flow, so scrolling
+   *              stays cheap no matter how many there are.
+   */
+  .glass,
+  .glass-panel {
+    border: 1px solid var(--glass-line);
+    background:
+      linear-gradient(
+        160deg,
+        color-mix(in oklab, var(--glass-edge) 32%, transparent),
+        transparent 38%
+      ),
+      var(--glass-tint);
+    box-shadow:
+      inset 0 1px 0 var(--glass-edge),
+      var(--glass-shadow);
+  }
+  .glass {
+    backdrop-filter: blur(18px) saturate(1.5);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass,
+    .glass-panel {
+      background: var(--card);
+      backdrop-filter: none;
+    }
+  }
+
+  /* Coloured light behind the glass. Fixed, static and on its own layer: it never repaints. */
+  .ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    contain: strict;
+    background:
+      radial-gradient(55rem 40rem at 12% 8%, var(--ambient-a), transparent 70%),
+      radial-gradient(60rem 46rem at 92% 34%, var(--ambient-b), transparent 70%),
+      radial-gradient(50rem 36rem at 40% 104%, var(--ambient-c), transparent 70%);
   }
 }
