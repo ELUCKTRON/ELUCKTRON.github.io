@@ -1,0 +1,48 @@
+/*
+ * Print rules of the CV page. CvView mounts this file in a <style> element only while a
+ * CV is open, so other pages print normally.
+ */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    background: #fff !important;
+    color-scheme: light !important;
+  }
+
+  /* Only the sheet: hide all that is not the sheet, inside it, or around it. */
+  body :not(:has(.cv-sheet), .cv-sheet, .cv-sheet *) {
+    display: none !important;
+  }
+
+  /* What is around the sheet takes no space and draws nothing. */
+  body :has(.cv-sheet) {
+    display: block !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .cv-sheet {
+    /* A little under A4, so rounding never adds an empty second page. */
+    min-height: 296mm;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .cv-entry,
+  .cv-section > h4 {
+    break-inside: avoid;
+  }
+}
