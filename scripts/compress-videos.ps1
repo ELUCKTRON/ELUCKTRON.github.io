@@ -2,17 +2,17 @@
 #   winget install Gyan.FFmpeg.Essentials
 # Put a new recording at public/assets/projects/<project>/demo.mp4 and run it.
 # Originals are moved to <repo>/video-originals/<project>.mp4 (git-ignored) and kept untouched.
-# Output: public/assets/projects/<project>/demo.mp4, max 1920 px wide, H.264, no sound, fast start.
+# Output: public/assets/projects/<project>/demo.mp4, max 1600 px wide, H.264, no sound, fast start.
 # Parts listed in scripts/video-cuts.json are left out.
 # One project only: powershell -File scripts/compress-videos.ps1 -Only what2wear
-# Anything still over 45 MB is redone with stronger compression.
+# Anything still over 20 MB is redone with stronger compression.
 param([string]$Repo = (Split-Path $PSScriptRoot -Parent), [string[]]$Only)
 
 $ErrorActionPreference = 'Stop'
 $bin = Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages" -Recurse -Filter ffmpeg.exe | Select-Object -First 1 -ExpandProperty FullName
 $originals = Join-Path $Repo 'video-originals'
 New-Item -ItemType Directory -Force $originals | Out-Null
-$limitMB = 45
+$limitMB = 20
 $cuts = Get-Content (Join-Path $PSScriptRoot 'video-cuts.json') -Raw | ConvertFrom-Json
 
 # The ffmpeg filter that leaves out the listed parts of a video and closes the gaps.
@@ -37,7 +37,7 @@ Get-ChildItem (Join-Path $Repo 'public\assets\projects') -Directory | Where-Obje
   $original = Join-Path $originals "$name.mp4"
   if (-not (Test-Path $original)) { Move-Item $video $original }   # keep the original once
 
-  $attempts = @(@{crf = 26; width = 1920}, @{crf = 30; width = 1920}, @{crf = 30; width = 1600}, @{crf = 32; width = 1280})
+  $attempts = @(@{crf = 29; width = 1600}, @{crf = 32; width = 1600}, @{crf = 32; width = 1280})
   foreach ($a in $attempts) {
     Encode $original $video $a.crf $a.width (Get-CutFilter $name)
     $mb = (Get-Item $video).Length / 1MB

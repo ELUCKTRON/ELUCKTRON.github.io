@@ -430,7 +430,7 @@ ELTE, 4.73/5.00, classification excellent. My thesis, What2Wear, was graded 5/5.
 - dateLabel: Mar to May 2026
 - kind: work
 - project: elte-cybersec-portal
-- image: projects/elte-cybersec-portal/cover.jpg
+- image: projects/elte-cybersec-portal/cover.webp
 - imageAlt: The ELTE Cybersecurity Lab portal home page
 
 ### Description
@@ -443,7 +443,7 @@ parser that turns repository READMEs into walkthroughs, and CI/CD to GitHub Page
 - dateLabel: Dec 2025 to Mar 2026
 - kind: study
 - project: what2wear
-- image: projects/what2wear/cover.jpg
+- image: projects/what2wear/cover.webp
 - imageAlt: What2Wear, my BSc thesis app
 
 ### Description
@@ -454,7 +454,7 @@ proposes, the code validates: every AI call is checked against a strict schema.
 - date: 2024-11
 - kind: study
 - project: arena-battle-sim
-- image: projects/arena-battle-sim/cover.png
+- image: projects/arena-battle-sim/cover.webp
 - imageAlt: Arena Battle Sim, the arena simulation in Java
 
 ### Description
@@ -704,7 +704,7 @@ The canvas and business plan were made with Claude's help.
 - stack: React, TypeScript, FastAPI, Python, PostgreSQL, SQLAlchemy, Docker Compose, MinIO,
   OpenAI API, Open-Meteo API, JWT (python-jose), Argon2, rembg
 - repoNote: The repository is private while I develop it into a product.
-- image: projects/what2wear/cover.jpg
+- image: projects/what2wear/cover.webp
 - imageRatio: 16/9
 - imageAlt: What2Wear start screen with sample outfits in the corners
 - pipelineNote: One outfit suggestion, from the wardrobe to the screen.
@@ -753,7 +753,7 @@ move them out.
   list of repository names.
 - stack: React, TypeScript, Vite, Material UI, React Router, GitHub Actions, GitHub Pages, SVG
 - link: The lab on GitHub | https://github.com/elte-cybersec
-- image: projects/elte-cybersec-portal/cover.jpg
+- image: projects/elte-cybersec-portal/cover.webp
 - imageAlt: The ELTE Cybersecurity Lab portal home page
 - pipelineNote: How a repository becomes a walkthrough in the portal.
 
@@ -795,17 +795,17 @@ The next developer should know what was built, and why it was built that way.
   one fitted planes and a sphere to point clouds.
 - oneLiner: Turns a handful of overlapping phone photos into one coloured point cloud.
 - stack: NumPy, OpenCV, SIFT, RANSAC, Jupyter
-- image: projects/3d-reconstruction/scene-1-cloud.jpg
+- image: projects/3d-reconstruction/scene-1-cloud.webp
 - imageAlt: Point cloud of a small keyboard and an instant camera, coloured by depth
 
 ### Clouds
 - Keyboard and camera | projects/3d-reconstruction/scene-1.cloud |
-  projects/3d-reconstruction/scene-1-photo.jpg | A small keyboard and an instant camera on a shelf |
-  projects/3d-reconstruction/scene-1-cloud.jpg | 25,322 points from 5 pairs of photos. I took 10
+  projects/3d-reconstruction/scene-1-photo.webp | A small keyboard and an instant camera on a shelf |
+  projects/3d-reconstruction/scene-1-cloud.webp | 25,322 points from 5 pairs of photos. I took 10
   photos, but the later pairs failed the error and scale checks, so the cloud stops there.
 - Headset and gamepad | projects/3d-reconstruction/scene-2.cloud |
-  projects/3d-reconstruction/scene-2-photo.jpg | A camouflage headset and a black gamepad on a shelf |
-  projects/3d-reconstruction/scene-2-cloud.jpg | 21,676 points from 7 photos. All 6 pairs passed the
+  projects/3d-reconstruction/scene-2-photo.webp | A camouflage headset and a black gamepad on a shelf |
+  projects/3d-reconstruction/scene-2-cloud.webp | 21,676 points from 7 photos. All 6 pairs passed the
   checks.
 
 ### How it works
@@ -835,7 +835,7 @@ Small errors also add up along the chain: there is no final optimisation over al
 - coursework: true
 - languages: Java
 - video: projects/arena-battle-sim/demo.mp4
-- image: projects/arena-battle-sim/cover.png
+- image: projects/arena-battle-sim/cover.webp
 - imageAlt: Arena Battle Sim running in a Swing window
 - subtitle: Java concurrency
 - status: built
@@ -870,7 +870,7 @@ character in the arena acted on its own.
 - coursework: true
 - languages: C
 - video: projects/process-simulation-ipc/demo.mp4
-- image: projects/process-simulation-ipc/cover.jpg
+- image: projects/process-simulation-ipc/cover.webp
 - imageAlt: Terminal output of the two processes exchanging messages
 - subtitle: C on Linux
 - period: Autumn 2024
@@ -901,7 +901,7 @@ character in the arena acted on its own.
 ## Learning Management System
 - slug: learning-management-system
 - coursework: true
-- image: projects/learning-management-system/cover.jpg
+- image: projects/learning-management-system/cover.webp
 - imageRatio: 16/9
 - imageAlt: Learning Management System: a course page in the Laravel app
 - languages: PHP
@@ -923,7 +923,7 @@ character in the arena acted on its own.
 ## Family Budget Tracker
 - slug: family-budget-tracker
 - coursework: true
-- image: projects/family-budget-tracker/cover.jpg
+- image: projects/family-budget-tracker/cover.webp
 - imageAlt: Family Budget Tracker: income and expense entries with live totals
 - languages: TypeScript, PHP
 - video: projects/family-budget-tracker/demo.mp4
@@ -945,7 +945,7 @@ character in the arena acted on its own.
 ## Labyrinth
 - slug: labyrinth
 - coursework: true
-- image: projects/labyrinth/cover.jpg
+- image: projects/labyrinth/cover.webp
 - imageAlt: Labyrinth: the maze game with its moving hazard
 - languages: Java
 - video: projects/labyrinth/demo.mp4
@@ -967,7 +967,7 @@ character in the arena acted on its own.
 ## iCarRental
 - slug: icarental
 - coursework: true
-- image: projects/icarental/cover.jpg
+- image: projects/icarental/cover.webp
 - imageAlt: iCarRental: the car list with filters
 - languages: PHP, JavaScript
 - subtitle: Car rental web app

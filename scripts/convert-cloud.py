@@ -4,8 +4,8 @@
 
 Writes three files:
     scene-1.cloud      the points, read by src/lib/pointcloud/reconstruction/format.ts
-    scene-1-photo.jpg  the photo, 1200 px wide, WITHOUT metadata (phone photos hold GPS positions)
-    scene-1-cloud.jpg  a drawing of the cloud: the cover, and the fallback without WebGL
+    scene-1-photo.webp  the photo, 1000 px wide, WITHOUT metadata (phone photos hold GPS positions)
+    scene-1-cloud.webp  a drawing of the cloud: the cover, and the fallback without WebGL
 
 .cloud layout, little endian: "PCL1", uint32 count, float32 step, float32[3] camera,
 int16[3] position per point (times step), uint8[3] colour per point. The centre of the cloud is
@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter, ImageOps
 
-PHOTO_WIDTH = 1200
+PHOTO_WIDTH = 1000
 DRAWING = (1600, 1000)
 BACKGROUND = (9, 14, 32)
 # --depth-1 to --depth-5 of the dark theme (src/styles/theme.css).
@@ -66,17 +66,12 @@ def write_photo(source, path):
     photo = ImageOps.exif_transpose(Image.open(source)).convert("RGB")
     photo.thumbnail((PHOTO_WIDTH, PHOTO_WIDTH), Image.LANCZOS)
     # A new image from the bare pixels: nothing of the original file can come along.
-    Image.frombytes("RGB", photo.size, photo.tobytes()).save(path, quality=80, optimize=True)
+    Image.frombytes("RGB", photo.size, photo.tobytes()).save(path, quality=76, method=6)
 
 
 def has_metadata(path):
-    """True when the JPEG has an EXIF/XMP (APP1) or IPTC (APP13) segment, or a GPS tag."""
-    data, at = Path(path).read_bytes(), 2
-    while at < len(data) and data[at] == 0xFF and data[at + 1] != 0xDA:
-        if data[at + 1] in (0xE1, 0xED):
-            return True
-        at += 2 + int.from_bytes(data[at + 2 : at + 4], "big")
-    return b"Exif\0" in data or bool(Image.open(path).getexif().get_ifd(0x8825))
+    """True when the WebP holds more than pixels: EXIF and XMP need the extended format."""
+    return Path(path).read_bytes()[12:16] != b"VP8 "
 
 
 def depth_colours(points, camera):
@@ -111,7 +106,7 @@ def draw(path, points, camera, turn=0.3, tilt=0.08):
         if radius <= cx < width * scale - radius and radius <= cy < height * scale - radius:
             canvas[cy - radius : cy + radius, cx - radius : cx + radius] = colours[i]
     image = Image.fromarray(canvas).filter(ImageFilter.GaussianBlur(1)).resize(DRAWING, Image.LANCZOS)
-    image.save(path, quality=80, optimize=True)
+    image.save(path, quality=76, method=6)
 
 
 def main(argv):
@@ -123,9 +118,9 @@ def main(argv):
     points, colours = read_ply(ply)
     points, camera = normalise(points)
     write_cloud(f"{target}.cloud", points, colours, camera)
-    write_photo(photo, f"{target}-photo.jpg")
-    draw(f"{target}-cloud.jpg", points, camera)
-    for name in (f"{target}-photo.jpg", f"{target}-cloud.jpg"):
+    write_photo(photo, f"{target}-photo.webp")
+    draw(f"{target}-cloud.webp", points, camera)
+    for name in (f"{target}-photo.webp", f"{target}-cloud.webp"):
         if has_metadata(name):
             Path(name).unlink()
             raise SystemExit(f"{name} still had metadata and was deleted")

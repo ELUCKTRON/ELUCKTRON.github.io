@@ -6,9 +6,10 @@ for example `- image: timeline/eit-food.jpg` means `public/assets/timeline/eit-f
 | Folder | What goes in it |
 |---|---|
 | `profile/` | `photo.jpg`: portrait for the home page (portrait orientation, about 1200 x 1500) |
+| `profile/share.jpg` | the card shown for a shared link, 1200 x 630, a picture of the top of the home page |
 | `cv/` | one PDF per CV version. Generated: edit `content/cvs.json`, then run `npm run cv:pdf` |
 | `timeline/` | one image per News event, named in that event's `- image:` line |
-| `projects/<slug>/` | `cover.jpg` and any screenshots for a project or hackathon page |
+| `projects/<slug>/` | `cover.webp` and any screenshots for a project or hackathon page |
 
 - Every missing file has a reminder next to where it goes: the real name plus `.tmp`
   (for example `profile/photo.jpg.tmp`). Each reminder says what the file is, where it
@@ -16,7 +17,7 @@ for example `- image: timeline/eit-food.jpg` means `public/assets/timeline/eit-f
 - Reminders are refreshed by `npm run dev` and `npm run assets`, and deleted once the real file
   is in place. They are git-ignored and never published.
 - Until a file exists, its spot shows an empty frame (in dev the frame shows the expected path).
-- Use `.jpg` or `.webp` for photos, around 1600 px on the long side, under 400 KB.
+- Use `.webp`, at most 1600 px wide, under 150 KB. Videos: `npm run videos`, at most 1600 px wide.
 - Everything in this folder is public. Do not add documents with personal data
   (phone number, date of birth, home address, ID numbers).
 

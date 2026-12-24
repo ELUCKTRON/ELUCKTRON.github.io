@@ -196,9 +196,16 @@ describe('drawn covers', () => {
   })
 })
 
+const isWebp = (file: Buffer) => file.toString('latin1', 8, 12) === 'WEBP'
+
 /** Width / height from the header of a JPEG or PNG. */
 function shapeOf(file: Buffer) {
   if (file.readUInt32BE(0) === 0x89504e47) return file.readUInt32BE(16) / file.readUInt32BE(20)
+  if (isWebp(file)) {
+    // A plain WebP picture ("VP8 "): 14 bits each, after the frame's start code.
+    expect(file.toString('latin1', 12, 16)).toBe('VP8 ')
+    return (file.readUInt16LE(26) & 0x3fff) / (file.readUInt16LE(28) & 0x3fff)
+  }
   let at = 2
   while (file[at + 1] < 0xc0 || file[at + 1] > 0xc2) at += 2 + file.readUInt16BE(at + 2)
   return file.readUInt16BE(at + 7) / file.readUInt16BE(at + 5)
@@ -237,6 +244,12 @@ describe('reconstructed scenes', () => {
     for (const path of scenes.flatMap((scene) => [scene.photo, scene.drawing])) {
       const file = readFileSync(asset(path))
       expect(file.includes('Exif'), path).toBe(false)
+      if (isWebp(file)) {
+        // "VP8 " holds pixels only; EXIF and XMP need the extended format, "VP8X".
+        expect(file.toString('latin1', 12, 16), path).toBe('VP8 ')
+        expect(file.readUInt32LE(16) + 20, path).toBeGreaterThanOrEqual(file.length - 1)
+        continue
+      }
       for (let at = 2; file[at + 1] !== 0xda; at += 2 + file.readUInt16BE(at + 2)) {
         expect([0xe1, 0xed], path).not.toContain(file[at + 1])
       }
