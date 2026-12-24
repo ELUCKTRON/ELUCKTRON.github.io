@@ -4,7 +4,7 @@ import { buildPortfolio } from '../src/lib/content/buildPortfolio.ts'
 import { checkText, findCopyViolations } from '../src/lib/content/copyRules.ts'
 import { parseMarkdown, splitList } from '../src/lib/parser/parseMarkdown.ts'
 import { slugify } from '../src/utils/slugify.ts'
-import { EMPTY_FILTERS, filterProjects, tagGroups } from '../src/utils/projectFilters.ts'
+import { EMPTY_FILTERS, filterProjects, tagGroups } from '../src/lib/models/projectFilters.ts'
 
 const real = readFileSync(new URL('../content/userdata.md', import.meta.url), 'utf8')
 
@@ -37,9 +37,7 @@ ${timeline}
 - oneLiner: Does a thing.
 - stack: A, B
 ${extraProject}
-# Coursework
 # Experience
-# Education
 # Recognition
 `
 }
@@ -50,7 +48,7 @@ describe('real content/userdata.md', () => {
   it('parses and validates', () => {
     expect(portfolio.profile.name).toBe('Saeed Khanloo')
     expect(portfolio.hackathons).toHaveLength(2)
-    expect(portfolio.projects.filter((p) => p.featured)).toHaveLength(4)
+    expect(portfolio.projects.filter((p) => p.featured)).toHaveLength(5)
   })
 
   it('follows the copy rules', () => {
@@ -60,9 +58,7 @@ describe('real content/userdata.md', () => {
   it('spells names exactly', () => {
     expect(portfolio.profile.fullName).toBe('Saeed Fathallah KhanlooBrise')
     const team = portfolio.hackathons.flatMap((h) => h.team)
-    expect(team).toEqual(
-      expect.arrayContaining(['Konstantin Sereda', 'Simone Mattioli', 'Andreas Herzinger']),
-    )
+    expect(team).toEqual(expect.arrayContaining(['Kostya', 'Simone Mattioli', 'Andreas Herzinger']))
   })
 
   it('keeps hackathon work marked as not built', () => {
