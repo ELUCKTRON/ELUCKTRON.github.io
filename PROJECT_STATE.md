@@ -22,7 +22,7 @@ Phase 6: missing images, brief checklist. Every page is built and responsive fro
 - Certificates of both hackathons as web images; private seconds cut from four demo videos (`scripts/video-cuts.json`); pages recover from a failed load (`src/utils/lazyPage.tsx`).
 - Lighter files (24 Dec 2026): WebP covers, smaller demo videos, a share card for links (decision 58).
 - References page, new Home and CV order (decisions 59 to 61); readable header over white pages, reachable network links, stronger focus rings (decision 63).
-- News on phones: helix stands still while scrolling, so it no longer lags (decision 64).
+- News on phones: the helix is a still picture instead of a canvas (decision 64); to be confirmed on the owner's iPhone.
 
 ## Next
 1. After the Deep Network Development exams (January 2027): update its status in `education.json`, `cvs.json`, About, News and README, then `npm run cv:pdf`.

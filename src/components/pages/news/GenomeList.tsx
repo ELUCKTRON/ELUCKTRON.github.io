@@ -2,14 +2,28 @@ import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { TimelineEntry } from '@/data/timelineData'
 import GenomeListItem from './GenomeListItem'
 import { compactEvents, yearStarts, type Age } from './genomeLayout'
-import HelixCanvas from './HelixCanvas'
+import HelixPicture from './HelixPicture'
 
 const COLUMN = 72
+
+interface Layout {
+  length: number
+  positions: number[]
+}
+
+/** Less than half a pixel is rounding, which changes with the scroll position. */
+function sameLayout(a: Layout, b: Layout): boolean {
+  return (
+    a.length === b.length &&
+    a.positions.length === b.positions.length &&
+    a.positions.every((pos, index) => Math.abs(pos - b.positions[index]) < 0.5)
+  )
+}
 
 /** Phones: the helix runs down the left edge with each event beside it. Tap an event to open it. */
 export default function GenomeList({ events }: { events: (TimelineEntry & Age)[] }) {
   const listRef = useRef<HTMLOListElement>(null)
-  const [layout, setLayout] = useState({ length: 0, positions: [] as number[] })
+  const [layout, setLayout] = useState<Layout>({ length: 0, positions: [] })
   const starts = useMemo(() => yearStarts(events), [events])
   const compact = useMemo(() => compactEvents(events), [events])
 
@@ -23,7 +37,9 @@ export default function GenomeList({ events }: { events: (TimelineEntry & Age)[]
         const box = marker.getBoundingClientRect()
         return box.top - top + box.height / 2
       })
-      setLayout({ length: Math.round(height), positions })
+      const next = { length: Math.round(height), positions }
+      // The observer also fires once at the start: the same layout must not redraw the picture.
+      setLayout((previous) => (sameLayout(previous, next) ? previous : next))
     }
     measure()
     const observer = new ResizeObserver(measure)
@@ -46,12 +62,11 @@ export default function GenomeList({ events }: { events: (TimelineEntry & Age)[]
 
   return (
     <div className="relative">
-      <HelixCanvas
+      <HelixPicture
         length={layout.length}
         thickness={COLUMN}
         events={helixEvents}
-        pauseOnScroll
-        className="absolute top-0 left-0"
+        className="pointer-events-none absolute top-0 left-0"
       />
       <ol ref={listRef} aria-label="Events, newest first" className="relative">
         {events.map((event) => (

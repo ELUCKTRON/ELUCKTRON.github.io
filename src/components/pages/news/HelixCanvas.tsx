@@ -15,8 +15,6 @@ interface HelixCanvasProps {
   /** Size across the helix, in CSS pixels. */
   thickness: number
   events: HelixEvent[]
-  /** Phones: stand still while the page scrolls, turn calmly at rest. */
-  pauseOnScroll?: boolean
   className?: string
   ref?: Ref<HelixHandle>
 }
@@ -29,7 +27,6 @@ export default function HelixCanvas({
   length,
   thickness,
   events,
-  pauseOnScroll = false,
   className,
   ref,
 }: HelixCanvasProps) {
@@ -51,8 +48,6 @@ export default function HelixCanvas({
   }, [])
 
   useEffect(() => animatorRef.current?.setReducedMotion(reducedMotion), [reducedMotion])
-
-  useEffect(() => animatorRef.current?.setPauseOnScroll(pauseOnScroll), [pauseOnScroll])
 
   useEffect(() => {
     if (length > 0) animatorRef.current?.update(events, thickness, length)
