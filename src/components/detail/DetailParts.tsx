@@ -11,15 +11,15 @@ export function BackLink({ fallback, label }: { fallback: string; label: string 
     <button
       type="button"
       onClick={back}
-      className="inline-flex items-center gap-1.5 rounded-sm font-mono text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+      className="inline-flex items-center gap-1.5 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
     >
-      <ArrowLeft aria-hidden="true" className="size-3.5" />
+      <ArrowLeft aria-hidden="true" className="size-4" />
       {label}
     </button>
   )
 }
 
-/** One titled block of a detail page. Renders nothing when it has no content. */
+/** One titled block of a detail page, open on the background. */
 export function DetailBlock({
   title,
   children,
@@ -30,9 +30,27 @@ export function DetailBlock({
   className?: string
 }) {
   return (
-    <section className={cn('mt-14', className)}>
-      <h2 className="text-2xl">{title}</h2>
+    <section className={cn('mx-auto mt-14 max-w-[65ch]', className)}>
+      <h2 className="text-center text-2xl">{title}</h2>
       <div className="mt-5">{children}</div>
+    </section>
+  )
+}
+
+/** A titled block on its own glass surface. Text inside sets its own width. */
+export function DetailPanel({
+  title,
+  children,
+  className,
+}: {
+  title: string
+  children: ReactNode
+  className?: string
+}) {
+  return (
+    <section className={cn('glass-panel rounded-2xl p-6 sm:p-9', className)}>
+      <h2 className="text-center text-2xl">{title}</h2>
+      <div className="mt-6">{children}</div>
     </section>
   )
 }
@@ -49,29 +67,11 @@ export function Paragraphs({ items }: { items: string[] }) {
   )
 }
 
-/** Numbered list for "what I built" style items. */
-export function NumberedList({ items }: { items: string[] }) {
-  return (
-    <ol className="divide-y divide-border border-y border-border">
-      {items.map((item, index) => (
-        <li key={item} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-2 py-4">
-          <span className="pt-1 font-mono text-xs text-primary">
-            {String(index + 1).padStart(2, '0')}
-          </span>
-          <span className="text-pretty text-muted-foreground">
-            <InlineText text={item} />
-          </span>
-        </li>
-      ))}
-    </ol>
-  )
-}
-
 export function BulletList({ items }: { items: string[] }) {
   return (
-    <ul className="list-disc space-y-2 pl-5 text-pretty text-muted-foreground marker:text-primary/60">
+    <ul className="list-disc space-y-3 pl-5 leading-relaxed text-pretty text-foreground/85 marker:text-primary">
       {items.map((item) => (
-        <li key={item}>
+        <li key={item} className="pl-1">
           <InlineText text={item} />
         </li>
       ))}
@@ -79,26 +79,20 @@ export function BulletList({ items }: { items: string[] }) {
   )
 }
 
-/** Side facts: a label and its value. */
-export function Facts({ items }: { items: [label: string, value: ReactNode][] }) {
-  return (
-    <dl className="space-y-5">
-      {items.map(([label, value]) => (
-        <div key={label}>
-          <dt className="font-mono text-xs text-muted-foreground">{label}</dt>
-          <dd className="mt-1.5 text-sm text-pretty">{value}</dd>
-        </div>
-      ))}
-    </dl>
-  )
-}
-
 /** Framed note for honest limits and caveats. */
-export function Callout({ title, children }: { title: string; children: ReactNode }) {
+export function Callout({
+  title,
+  children,
+  className,
+}: {
+  title: string
+  children: ReactNode
+  className?: string
+}) {
   return (
-    <aside className="mt-14 rounded-md border border-kind-work/40 bg-kind-work/5 p-6">
-      <h2 className="font-sans text-sm font-medium text-kind-work">{title}</h2>
-      <div className="mt-3">{children}</div>
+    <aside className={cn('glass-panel mt-6 rounded-2xl border-kind-work/60 p-6 sm:p-9', className)}>
+      <h2 className="text-center text-2xl">{title}</h2>
+      <div className="mx-auto mt-5 max-w-[65ch]">{children}</div>
     </aside>
   )
 }

@@ -1,112 +1,99 @@
-import type { ReactNode } from 'react'
 import { useParams } from 'react-router'
+import DetailHeader from '@/components/detail/DetailHeader'
 import {
   BackLink,
   Callout,
   DetailBlock,
-  Facts,
-  NumberedList,
+  DetailPanel,
   Paragraphs,
 } from '@/components/detail/DetailParts'
-import AssetImage from '@/components/ui/AssetImage'
-import StatusTag from '@/components/ui/StatusTag'
-import Tag from '@/components/ui/Tag'
-import VideoPlayer from '@/components/ui/VideoPlayer'
-import { getProject } from '@/data/projectsData'
-import { useDocumentTitle } from '@/hooks/useDocumentTitle'
-import { STATUS_DESCRIPTIONS } from '@/utils/status'
+import FactStrip, { type Fact } from '@/components/detail/FactStrip'
+import PageNav, { type PageLink } from '@/components/detail/PageNav'
+import PipelineSection from '@/components/detail/pipeline/PipelineSection'
+import PointList from '@/components/detail/PointList'
+import ProjectMedia from '@/components/detail/ProjectMedia'
+import StackList from '@/components/detail/StackList'
+import ActionLink from '@/components/ui/ActionLink'
+import { getProject, projectNeighbours } from '@/data/projectsData'
+import { useDocumentTitle } from '@/components/layout/useDocumentTitle'
+import { tagsOf } from '@/lib/models/projectFilters'
+import type { Project } from '@/types/portfolio'
 import NotFoundPage from './NotFoundPage'
+
+const linkTo = (project: Project | undefined, label: string): PageLink | undefined =>
+  project && { to: `/projects/${project.slug}`, label, title: project.title }
 
 export default function ProjectPage() {
   const { slug = '' } = useParams()
   const project = getProject(slug)
-  useDocumentTitle(project?.title)
+  useDocumentTitle(project?.title ?? 'Page not found')
   if (!project) return <NotFoundPage />
 
-  const facts: [string, ReactNode][] = [['Status', STATUS_DESCRIPTIONS[project.status]]]
+  const facts: Fact[] = []
   if (project.period) facts.push(['When', project.period])
   if (project.context) facts.push(['Context', project.context])
   if (project.repoNote) facts.push(['Code', project.repoNote])
-  if (project.links.length) {
-    facts.push([
-      'Links',
-      <span key="links" className="flex flex-col gap-1.5">
-        {project.links.map((link) => (
-          <a
-            key={link.href}
-            href={link.href}
-            target="_blank"
-            rel="noreferrer"
-            className="underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
-          >
-            {link.label}
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
-        ))}
-      </span>,
-    ])
-  }
+  const { previous, next } = projectNeighbours(slug)
 
   return (
-    <article className="mx-auto max-w-6xl px-5 pt-10 pb-24">
+    // The key resets the video when "next project" opens another page on the same route.
+    <article key={project.slug} className="mx-auto max-w-5xl px-5 pt-10 pb-24">
       <BackLink fallback="/projects" label="Back" />
-      <div className="mt-6 rounded-2xl border border-border bg-card p-6 shadow-[0_24px_48px_-28px_rgb(0_0_0/0.7)] sm:p-10">
-        <header className="max-w-3xl">
-          <p className="flex flex-wrap items-center gap-3 font-mono text-xs text-muted-foreground">
-            <StatusTag status={project.status} />
-            {project.subtitle && <span>{project.subtitle}</span>}
-          </p>
-          <h1 className="mt-4 text-5xl leading-tight sm:text-6xl">{project.title}</h1>
-          <p className="mt-5 font-heading text-2xl leading-snug text-pretty text-muted-foreground">
-            {project.oneLiner}
-          </p>
-        </header>
-
-        {/* A project with a video shows its thumbnail with a play button; otherwise its image. */}
-        {project.video ? (
-          <VideoPlayer
-            src={project.video}
-            poster={project.videoPoster ?? project.image}
-            title={project.title}
-            className="mt-12"
-          />
-        ) : (
-          <AssetImage
-            src={project.image}
-            alt={project.imageAlt ?? project.title}
-            aspect="aspect-[2/1]"
-            className="mt-12"
-          />
-        )}
-
-        <div className="mt-4 grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
-          <div>
-            {project.built.length > 0 && (
-              <DetailBlock title="What I built">
-                <NumberedList items={project.built} />
-              </DetailBlock>
-            )}
-            {project.honestNote.length > 0 && (
-              <Callout title="Honest note">
-                <Paragraphs items={project.honestNote} />
-              </Callout>
-            )}
-          </div>
-
-          <aside className="lg:pt-14">
-            <Facts items={facts} />
-            <div className="mt-8">
-              <p className="font-mono text-xs text-muted-foreground">Stack</p>
-              <ul className="mt-2.5 flex flex-wrap gap-1.5">
-                {project.stack.map((item) => (
-                  <li key={item}>
-                    <Tag>{item}</Tag>
-                  </li>
-                ))}
-              </ul>
+      <div className="mt-6">
+        <DetailHeader
+          kicker={project.subtitle}
+          title={project.title}
+          lead={project.oneLiner}
+          status={project.status}
+        >
+          {project.links.length > 0 && (
+            <div className="mt-7 flex flex-wrap justify-center gap-3">
+              {project.links.map((link) => (
+                <ActionLink key={link.href} link={link} variant="outline" />
+              ))}
             </div>
-          </aside>
-        </div>
+          )}
+        </DetailHeader>
+        <ProjectMedia project={project} />
+        <FactStrip items={facts}>
+          <StackList items={tagsOf(project)} />
+        </FactStrip>
+        {project.why.length > 0 && (
+          <DetailBlock title="Why I built it">
+            <Paragraphs items={project.why} />
+          </DetailBlock>
+        )}
+        <PipelineSection
+          name={project.title}
+          steps={project.pipeline}
+          note={project.pipelineNote}
+        />
+        {project.howItWorks.length > 0 && (
+          <DetailPanel title="How it works" className="mt-14">
+            <PointList items={project.howItWorks} />
+          </DetailPanel>
+        )}
+        {project.built.length > 0 && (
+          <DetailPanel title="What I built" className="mt-14">
+            <PointList items={project.built} />
+          </DetailPanel>
+        )}
+        {project.learned.length > 0 && (
+          <DetailBlock title="What I learned">
+            <Paragraphs items={project.learned} />
+          </DetailBlock>
+        )}
+        {project.honestNote.length > 0 && (
+          <Callout title="Honest note">
+            <Paragraphs items={project.honestNote} />
+          </Callout>
+        )}
+        <PageNav
+          label="More projects"
+          previous={linkTo(previous, 'Previous project')}
+          next={linkTo(next, 'Next project')}
+          all={{ to: '/projects', label: 'All projects' }}
+        />
       </div>
     </article>
   )

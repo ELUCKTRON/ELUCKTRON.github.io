@@ -1,0 +1,57 @@
+/*
+ * One detection frame for the whole list: four corner marks and a class label. DetectionLock.ts
+ * sets --left, --top, --right and --bottom; only transforms and opacity change.
+ */
+@layer components {
+  .detection {
+    --size: 1.125rem;
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 160ms ease-out;
+  }
+  .detection[data-locked] {
+    opacity: 1;
+  }
+  .detection > * {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: transform 300ms cubic-bezier(0.2, 0.9, 0.25, 1);
+  }
+  .detection[data-instant] > * {
+    transition: none;
+  }
+  .detection-corner {
+    width: var(--size);
+    height: var(--size);
+    border: 0 solid var(--highlight);
+  }
+  .detection-corner:nth-child(1) {
+    border-width: 2px 0 0 2px;
+    transform: translate(var(--left), var(--top));
+  }
+  .detection-corner:nth-child(2) {
+    border-width: 2px 2px 0 0;
+    transform: translate(calc(var(--right) - 100%), var(--top));
+  }
+  .detection-corner:nth-child(3) {
+    border-width: 0 0 2px 2px;
+    transform: translate(var(--left), calc(var(--bottom) - 100%));
+  }
+  .detection-corner:nth-child(4) {
+    border-width: 0 2px 2px 0;
+    transform: translate(calc(var(--right) - 100%), calc(var(--bottom) - 100%));
+  }
+  .detection-label {
+    transform: translate(calc(var(--left) + var(--size) + 0.375rem), calc(var(--top) - 50%));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .detection,
+    .detection > * {
+      transition: none;
+    }
+  }
+}

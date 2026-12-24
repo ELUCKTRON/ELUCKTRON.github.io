@@ -1,117 +1,77 @@
-import { ArrowUpRight, Play } from 'lucide-react'
-import { useState } from 'react'
-import { Link } from 'react-router'
-import { spineColor } from '@/components/pages/education/bookColors'
-import StatusTag from '@/components/ui/StatusTag'
-import { hasPage } from '@/data/projectsData'
-import { cn } from '@/lib/utils'
+import { ArrowRight, ArrowUpRight, Play } from 'lucide-react'
+import { memo } from 'react'
+import AssetImage from '@/components/ui/AssetImage'
+import ScanCover from '@/components/ui/scan/ScanCover'
 import type { Project } from '@/types/portfolio'
-import { assetUrl } from '@/utils/assets'
+import CoverShade from './CoverShade'
+import ProjectLink from './ProjectLink'
+import { detectionLabel, targetOf } from './projectTargets'
 
-/** App-style icon: the project image, or a coloured monogram until there is one. */
-function ProjectIcon({ project }: { project: Project }) {
-  const [failed, setFailed] = useState(false)
-  const initials = project.title
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((word) => word[0])
-    .join('')
-    .toUpperCase()
+function TargetIcon({ project }: { project: Project }) {
+  const target = targetOf(project)
+  if (!target) return null
+  const Icon = project.video ? Play : target.kind === 'code' ? ArrowUpRight : ArrowRight
   return (
-    <span
+    <Icon
       aria-hidden="true"
-      className="relative grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl font-heading text-xl text-white shadow-md ring-1 ring-white/10"
-      style={{ background: spineColor(project.title) }}
+      className="mt-1 size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground"
+    />
+  )
+}
+
+interface ProjectTileProps {
+  project: Project
+  /** Shows the cover on top; without it the tile is text only and loads nothing. */
+  picture?: boolean
+}
+
+/** One project in the compact lists. */
+function ProjectTile({ project, picture = false }: ProjectTileProps) {
+  return (
+    <li
+      data-flip
+      data-detect={detectionLabel(project)}
+      className="w-full sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]"
     >
-      {initials}
-      {project.image && !failed && (
-        <img
-          src={assetUrl(project.image)}
-          alt=""
-          loading="lazy"
-          onError={() => setFailed(true)}
-          className="absolute inset-0 size-full object-cover"
-        />
-      )}
-    </span>
+      <article className="group glass-panel relative flex h-full flex-col overflow-hidden rounded-xl has-focus-visible:ring-3 has-focus-visible:ring-ring/50">
+        {picture && (
+          <div className="relative">
+            <AssetImage
+              src={project.image}
+              alt=""
+              className="rounded-none border-0"
+              fallback={
+                <ScanCover
+                  seed={project.slug}
+                  title={project.languages.join(', ')}
+                  labels={project.stack}
+                />
+              }
+            />
+            <CoverShade />
+          </div>
+        )}
+        <div className="flex flex-1 flex-col p-5">
+          <div className="flex items-start justify-between gap-3">
+            <h4 className="font-heading text-lg leading-snug font-semibold text-balance">
+              <ProjectLink project={project} />
+            </h4>
+            <TargetIcon project={project} />
+          </div>
+          {project.subtitle && (
+            <p className="mt-0.5 text-sm text-muted-foreground">{project.subtitle}</p>
+          )}
+          <p className="mt-3 text-sm leading-relaxed text-pretty text-foreground/85">
+            {project.oneLiner}
+          </p>
+          <p className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pt-4 text-[13px] text-muted-foreground">
+            <span>{project.languages.join(', ')}</span>
+            {project.period && <span className="font-mono text-[11px]">{project.period}</span>}
+          </p>
+        </div>
+      </article>
+    </li>
   )
 }
 
-/**
- * One project in the app-store grid. The whole tile opens the project page when it has one,
- * otherwise its code on GitHub when that is public.
- */
-export default function ProjectTile({ project }: { project: Project }) {
-  const page = hasPage(project)
-  const repo = page ? undefined : project.links.find((link) => link.kind === 'external')
-  const body = (
-    <>
-      <ProjectIcon project={project} />
-      <div className="min-w-0 flex-1 basis-[calc(100%-5rem)] sm:basis-auto">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <h3 className="font-sans text-base font-semibold">{project.title}</h3>
-          {project.featured && (
-            <span className="rounded-full bg-highlight/15 px-2 py-0.5 font-mono text-[10px] tracking-wide text-highlight">
-              FEATURED
-            </span>
-          )}
-        </div>
-        <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">
-          {[project.subtitle, project.period].filter(Boolean).join(' / ') || project.stack[0]}
-        </p>
-        <p className="mt-2 line-clamp-2 text-sm text-pretty text-muted-foreground">
-          {project.oneLiner}
-        </p>
-        <div className="mt-3 flex flex-wrap items-center gap-1.5">
-          <StatusTag status={project.status} className="px-1.5 py-0 text-[10px]" />
-          {project.languages.map((language) => (
-            <span key={language} className="font-mono text-[11px] text-foreground/70">
-              #{language}
-            </span>
-          ))}
-        </div>
-      </div>
-      {(page || repo) && (
-        <span
-          aria-hidden="true"
-          className="ml-20 inline-flex shrink-0 items-center gap-1 rounded-full sm:ml-0 sm:self-center bg-highlight/15 px-3.5 py-1.5 text-xs font-semibold text-highlight transition-colors group-hover:bg-highlight group-hover:text-highlight-foreground"
-        >
-          {repo ? (
-            <>
-              Code <ArrowUpRight className="size-3" />
-            </>
-          ) : project.video ? (
-            <>
-              <Play className="size-3 fill-current" /> Watch
-            </>
-          ) : (
-            'Open'
-          )}
-        </span>
-      )}
-    </>
-  )
-
-  const tile =
-    'flex flex-wrap items-start gap-4 rounded-2xl border border-border bg-card/70 p-4 transition-[transform,box-shadow,border-color] duration-300 sm:flex-nowrap'
-
-  const active =
-    'group hover:border-highlight/50 hover:shadow-xl hover:shadow-black/30 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-safe:hover:-translate-y-1'
-
-  if (repo) {
-    return (
-      <a href={repo.href} target="_blank" rel="noopener noreferrer" className={cn(tile, active)}>
-        {body}
-        <span className="sr-only"> (code on GitHub, opens in a new tab)</span>
-      </a>
-    )
-  }
-
-  return page ? (
-    <Link to={`/projects/${project.slug}`} className={cn(tile, active)}>
-      {body}
-    </Link>
-  ) : (
-    <div className={tile}>{body}</div>
-  )
-}
+export default memo(ProjectTile)
