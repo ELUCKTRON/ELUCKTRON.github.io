@@ -1,0 +1,116 @@
+/* Signals run from layer to layer along the lit lines; one round takes one cycle. */
+.net {
+  --net-cycle: 6s;
+}
+.net-signal {
+  stroke-dasharray: 5 200;
+  stroke-dashoffset: 6;
+}
+
+/* Glyphs and parts of the robot move only while they are `data-live`. */
+@media (prefers-reduced-motion: no-preference) {
+  .net-signal {
+    animation: net-signal var(--net-cycle) linear infinite both;
+  }
+  [data-live] .net-spin {
+    animation: net-spin 7s linear infinite;
+  }
+  [data-live] .net-pulse {
+    animation: net-pulse 2.4s ease-in-out infinite;
+  }
+  [data-live] .net-kernel {
+    animation: net-kernel 5.4s steps(1) infinite;
+  }
+  [data-live] .net-needle {
+    animation: net-needle 4s ease-in-out infinite;
+  }
+  .net-blink {
+    animation: net-blink 6s linear infinite;
+  }
+  .net-hover {
+    animation: net-hover 7s ease-in-out infinite;
+  }
+}
+.net-spin,
+.net-needle,
+.net-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.net[data-paused] * {
+  animation-play-state: paused;
+}
+
+/* Paths have pathLength 100, so an offset of -101 is just past the end. */
+@keyframes net-signal {
+  0% {
+    stroke-dashoffset: 6;
+  }
+  27%,
+  100% {
+    stroke-dashoffset: -101;
+  }
+}
+@keyframes net-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes net-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+/* A 3 by 3 filter stepping over a 5 by 5 image, one cell (3.6 units) at a time. */
+@keyframes net-kernel {
+  0% {
+    transform: translate(0, 0);
+  }
+  11% {
+    transform: translate(3.6px, 0);
+  }
+  22% {
+    transform: translate(7.2px, 0);
+  }
+  33% {
+    transform: translate(0, 3.6px);
+  }
+  44% {
+    transform: translate(3.6px, 3.6px);
+  }
+  55% {
+    transform: translate(7.2px, 3.6px);
+  }
+  66% {
+    transform: translate(0, 7.2px);
+  }
+  77% {
+    transform: translate(3.6px, 7.2px);
+  }
+  88% {
+    transform: translate(7.2px, 7.2px);
+  }
+}
+@keyframes net-needle {
+  30% {
+    transform: rotate(70deg);
+  }
+  65% {
+    transform: rotate(-35deg);
+  }
+}
+@keyframes net-blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes net-hover {
+  50% {
+    transform: translateY(-7px);
+  }
+}
