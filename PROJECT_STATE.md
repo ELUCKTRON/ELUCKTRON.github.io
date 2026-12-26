@@ -35,7 +35,7 @@ Phase 6: missing images, brief checklist. Every page is built and responsive fro
 - Read the questions at the end of `private/plan.md`.
 
 ## Open items
-- Repo links: 3D reconstruction and point-cloud segmentation have none.
+- Repo links: none missing. The What2Wear repository stays private.
 
 ## Folder tree
 See Conventions in `CLAUDE.md`.

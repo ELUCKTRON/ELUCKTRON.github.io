@@ -42,6 +42,8 @@ const ProjectRefSchema = z.union([
     period: text.optional(),
     note: text.optional(),
     stack: z.array(text).optional(),
+    /** Where the code is. */
+    link: z.url({ protocol: /^https$/ }).optional(),
     bullets: z.array(text).min(1),
   }),
 ])

@@ -113,8 +113,9 @@ export class CvResolver {
           bullets: ref.bullets ?? [hackathon.oneLiner],
         }
       }
-      const { note: context, ...project } = ref
-      return { ...project, context }
+      const { note: context, link: href, ...project } = ref
+      const link = href ? { href, text: projectLinkText(href) } : undefined
+      return { ...project, context, link }
     }
 
     return {

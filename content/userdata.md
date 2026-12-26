@@ -808,6 +808,7 @@ The next developer should know what was built, and why it was built that way.
 - stack: NumPy, OpenCV, SIFT, RANSAC, Jupyter
 - image: projects/3d-reconstruction/scene-1-cloud.webp
 - imageAlt: Point cloud of a small keyboard and an instant camera, coloured by depth
+- link: Code on GitHub | https://github.com/ELUCKTRON/ELTE-MSC-3D-Computer-Vision/tree/main/homework/assignment-2-3d-reconstruction
 
 ### Clouds
 - Keyboard and camera | projects/3d-reconstruction/scene-1.cloud |

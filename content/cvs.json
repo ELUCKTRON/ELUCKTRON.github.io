@@ -61,6 +61,7 @@
             "NumPy",
             "OpenCV"
           ],
+          "link": "https://github.com/ELUCKTRON/ELTE-MSC-3D-Computer-Vision/tree/main/homework/assignment-1-point-cloud-segmentation",
           "bullets": [
             "Found one sphere and every plane in a raw point cloud with multi-model RANSAC, saved as a colour-coded PLY file."
           ]
