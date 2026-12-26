@@ -52,7 +52,7 @@ clearly and to make decisions that have a real cost.
 | | |
 |---|---|
 | 📍 **Based in** | Budapest, Hungary |
-| 🎓 **Studying** | MSc Autonomous Systems and Intelligent Robots, EIT Digital (full scholarship) |
+| 🎓 **Studying** | MSc Autonomous Systems and Intelligent Robots, EIT Digital (full tuition scholarship) |
 | 🎓 **Before** | BSc Computer Science, ELTE, 4.73/5.00, thesis graded 5/5 |
 | 🔭 **Heading toward** | Applied AI, then world models and planning under uncertainty |
 | 💼 **Open to** | Part-time R&D, applied AI and computer vision work in Budapest and Stockholm (up to 30 h/week) |
