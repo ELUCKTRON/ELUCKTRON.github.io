@@ -306,7 +306,7 @@
   {
     "name": "Analysis 1",
     "color": "#C20A57",
-    "description": "Semester 2 course in real analysis: supremum and infimum, limits of sequences, infinite series and convergence tests, power series, and limits of functions.",
+    "description": "Semester 2 course in real analysis: supremum and infimum, limits of sequences, infinite series and convergence tests, power series, limits of functions and continuity.",
     "topics": [
       {
         "name": "Real numbers",
@@ -331,6 +331,10 @@
       {
         "name": "Limits of functions",
         "details": "one-sided limits, rational and analytical functions"
+      },
+      {
+        "name": "Continuity",
+        "details": "compact sets, the theorem of Bolzano and the logarithm"
       }
     ],
     "url": "https://github.com/ELUCKTRON/ELTE-BSC-Analysis-1"
@@ -1438,5 +1442,257 @@
       }
     ],
     "url": "https://github.com/ELUCKTRON/ELTE-BSC-Cryptography"
+  },
+  {
+    "name": "3D Computer Vision",
+    "color": "#BE6EF7",
+    "description": "Semester 1 course of the MSc on getting 3D information from ordinary photos and point clouds: camera models, calibration, robust fitting, stereo geometry and the reconstruction of a whole scene. This repository has class summaries, worked notebooks, two larger assignments and a full set of exam material.",
+    "topics": [
+      {
+        "name": "Estimation",
+        "details": "solving homogeneous and inhomogeneous linear systems with least squares and SVD"
+      },
+      {
+        "name": "RANSAC",
+        "details": "fitting lines, planes and spheres to data with many wrong points, for one or several models"
+      },
+      {
+        "name": "Camera models",
+        "details": "how a 3D point becomes a pixel, with the perspective and the weak-perspective camera"
+      },
+      {
+        "name": "Calibration",
+        "details": "finding the camera matrix with a chessboard or a known 3D object, and removing lens distortion"
+      },
+      {
+        "name": "Homography",
+        "details": "the mapping between two planes, used for panoramas, with data normalization"
+      },
+      {
+        "name": "Epipolar geometry",
+        "details": "the essential and the fundamental matrix, which connect two photos of the same scene"
+      },
+      {
+        "name": "Triangulation",
+        "details": "calculating the 3D point from its two pixels"
+      },
+      {
+        "name": "Point registration",
+        "details": "finding scale, rotation and translation to join two point clouds"
+      },
+      {
+        "name": "Tomasi-Kanade factorization",
+        "details": "cameras and points from many photos with one SVD"
+      },
+      {
+        "name": "Bundle adjustment",
+        "details": "improving all cameras and points together with Levenberg-Marquardt"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-MSC-3D-Computer-Vision"
+  },
+  {
+    "name": "Business, Innovation and Entrepreneurship",
+    "color": "#B8857A",
+    "description": "Semester 1 course of the MSc on how an idea becomes a business. It covers the Business Model Canvas, Porter's Five Forces and STEEPLE, why startups fail, resources and market strategies, and intrapreneurship, startup ecosystems and the triple helix. It ends with a team project, a pitch for a new company.",
+    "topics": [
+      {
+        "name": "Business Model Canvas",
+        "details": "nine blocks that show how a company creates value and earns money"
+      },
+      {
+        "name": "Unique selling proposition",
+        "details": "the one thing that makes customers choose your product"
+      },
+      {
+        "name": "Porter's Five Forces",
+        "details": "how strong the pressure in an industry is"
+      },
+      {
+        "name": "STEEPLE",
+        "details": "social, technological, economic, environmental, political, legal and ethical factors"
+      },
+      {
+        "name": "Why startups fail",
+        "details": "weak idea validation, a wrong message, team problems and no money plan"
+      },
+      {
+        "name": "Marketing models",
+        "details": "the chasm, SAVE, and segmentation, targeting and positioning"
+      },
+      {
+        "name": "Financing",
+        "details": "grants, business angels, venture capital and crowdfunding"
+      },
+      {
+        "name": "Market strategies",
+        "details": "cost leadership, differentiation and niche, first mover or follower"
+      },
+      {
+        "name": "Effectuation",
+        "details": "start from the means you already have and risk only what you can lose"
+      },
+      {
+        "name": "Intrapreneurship",
+        "details": "acting like a founder inside a company, and six programme models"
+      },
+      {
+        "name": "Triple helix",
+        "details": "universities, business and government build an innovative region together"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-MSC-Business-Innovation-and-Entrepreneurship"
+  },
+  {
+    "name": "Deep Network Development",
+    "color": "#F53DB8",
+    "description": "Semester 1 course of the MSc on neural networks, from linear regression to Transformers. The lectures explain the theory and the practices build it up in Python, NumPy and PyTorch. This repo has a summary of every lecture and every exercise sheet, solved exercises, and study material for the two theory tests and the coding test.",
+    "topics": [
+      {
+        "name": "Regression and classification",
+        "details": "linear and logistic regression, gradient descent, feature scaling"
+      },
+      {
+        "name": "Overfitting and validation",
+        "details": "train, validation and test sets, early stopping, dropout, weight decay"
+      },
+      {
+        "name": "Multilayer perceptron",
+        "details": "neurons, activation functions, output layers and the matching loss"
+      },
+      {
+        "name": "Backpropagation",
+        "details": "the chain rule step by step and automatic gradients in PyTorch"
+      },
+      {
+        "name": "Convolutional networks",
+        "details": "filters, pooling, output sizes, batch normalization, residual connections, transfer learning"
+      },
+      {
+        "name": "Recurrent networks",
+        "details": "sequences, sequence-to-sequence models, unstable gradients in time, LSTM"
+      },
+      {
+        "name": "Attention and Transformers",
+        "details": "self-attention, word embeddings, tokenization, encoder and decoder models"
+      },
+      {
+        "name": "Unsupervised learning",
+        "details": "clustering, autoencoders, pre-training of large language models"
+      },
+      {
+        "name": "NumPy and data preparation",
+        "details": "masks, broadcasting, missing values, mini-batches, Dataset and DataLoader"
+      },
+      {
+        "name": "Model evaluation",
+        "details": "confusion matrix, precision, recall and F1, comparing models fairly"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-MSC-Deep-Network-Development"
+  },
+  {
+    "name": "Introduction to Vehicles and Sensors",
+    "color": "#C20A94",
+    "description": "Semester 1 course of the MSc on self-driving cars and field robots: how they sense the world, how good that data is, and how the sensors, computers and networks in a vehicle work together. This repository has summaries of all 13 modules, exercise sheets with the method for each task, class notes and four homework projects.",
+    "topics": [
+      {
+        "name": "Robot world and computer world",
+        "details": "sensors turn an analog, uncertain world into digital data"
+      },
+      {
+        "name": "Driving automation levels",
+        "details": "SAE J3016, the driving task, the operational design domain and the fallback"
+      },
+      {
+        "name": "Driver assistance systems",
+        "details": "history, world model, level 2 and level 3, take-over time and safety standards"
+      },
+      {
+        "name": "Sensor quality",
+        "details": "bias, precision, resolution, uncertainty and latency"
+      },
+      {
+        "name": "Cameras",
+        "details": "field of view, shutter, motion blur, HDR and depth from stereo"
+      },
+      {
+        "name": "LiDAR and radar",
+        "details": "time of flight, point clouds, Doppler, FMCW, beamforming and weather"
+      },
+      {
+        "name": "GNSS and GPS",
+        "details": "pseudorange, error sources, SBAS, RTK and PPP, and NMEA decoding"
+      },
+      {
+        "name": "Inertial navigation",
+        "details": "IMU, AHRS and INS, drift, dead reckoning and fusion with GNSS"
+      },
+      {
+        "name": "Other sensors",
+        "details": "ultrasound, wheel odometry, driver monitoring and maps"
+      },
+      {
+        "name": "Vehicle networks",
+        "details": "CAN, LIN, FlexRay, automotive Ethernet with TSN, zones and the bandwidth budget"
+      },
+      {
+        "name": "Onboard computers",
+        "details": "CPU, GPU, NPU, TOPS, power and the time from pixel to brake"
+      },
+      {
+        "name": "Security and society",
+        "details": "CAN injection, threat analysis, privacy, V2X, safety statistics and regulation"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-MSC-Introduction-to-Vehicles-and-Sensors"
+  },
+  {
+    "name": "Principles of Artificial Intelligence",
+    "color": "#0D59F2",
+    "description": "Semester 1 course of the MSc on the foundations of artificial intelligence. The first half is about search: how to describe a problem as states and steps, and how to solve it with local search, backtracking, graph search, game trees and evolutionary algorithms. The second half is about learning from data: neural networks, machine learning experiments, text processing with word embeddings and recurrent networks, and unsupervised learning.",
+    "topics": [
+      {
+        "name": "State-space model",
+        "details": "states, operators, start and goal, and the problem as a graph"
+      },
+      {
+        "name": "Local search",
+        "details": "hill climbing, tabu search and simulated annealing"
+      },
+      {
+        "name": "Backtracking",
+        "details": "depth-first solutions, n-queens and how to cut dead ends early"
+      },
+      {
+        "name": "Graph search",
+        "details": "breadth-first, depth-first, uniform-cost and A with heuristics"
+      },
+      {
+        "name": "Two-player games",
+        "details": "game trees, minimax and alpha-beta pruning"
+      },
+      {
+        "name": "Evolutionary algorithms",
+        "details": "selection, recombination, mutation and replacement"
+      },
+      {
+        "name": "Neural networks",
+        "details": "layers, activations, loss functions and gradient descent, in NumPy and TensorFlow"
+      },
+      {
+        "name": "Machine learning experiments",
+        "details": "data exploration, cross-validation, confusion matrix and tuning"
+      },
+      {
+        "name": "Text processing",
+        "details": "bag of words, TF-IDF, word embeddings, GRU and LSTM networks"
+      },
+      {
+        "name": "Unsupervised learning",
+        "details": "k-means, topic models, PCA and autoencoders"
+      }
+    ],
+    "url": "https://github.com/ELUCKTRON/ELTE-MSC-Principles-of-Artificial-Intelligence"
   }
 ]

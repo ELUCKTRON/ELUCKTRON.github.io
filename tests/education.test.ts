@@ -80,10 +80,10 @@ describe('real education data', () => {
     ])
   })
 
-  it('marks exactly the finished MSc courses as finished', () => {
+  it('marks every MSc course of the first semester as finished', () => {
     const open = shelves[0].books.filter((book) => !book.done).map((book) => book.name)
-    expect(open).toEqual(['Deep Network Development'])
-    expect(shelves[0].books).toHaveLength(6)
+    expect(open).toEqual([])
+    expect(shelves[0].books).toHaveLength(5)
   })
 })
 

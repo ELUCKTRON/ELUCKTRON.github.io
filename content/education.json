@@ -104,7 +104,7 @@
     {
       "shelf": "msc-ausir",
       "name": "Deep Network Development",
-      "status": "in progress",
+      "status": "done",
       "starred": true,
       "term": "Autumn 2026",
       "school": "ELTE Faculty of Informatics",
@@ -199,35 +199,10 @@
     },
     {
       "shelf": "msc-ausir",
-      "name": "Business Development Lab I",
+      "name": "Business, Innovation and Entrepreneurship",
       "status": "done",
       "term": "Autumn 2026",
-      "school": "ELTE Faculty of Informatics",
-      "color": "rust",
-      "description": "Part of the innovation and entrepreneurship track: taking an idea and testing whether it can stand as a business.",
-      "topics": [
-        {
-          "name": "STEEPLE",
-          "details": "the forces around a business"
-        },
-        {
-          "name": "Business Model Canvas",
-          "details": "the whole model on one page"
-        },
-        {
-          "name": "Porter's Five Forces",
-          "details": "how competitive a market is"
-        }
-      ]
-    },
-    {
-      "shelf": "msc-ausir",
-      "name": "I&E Basics",
-      "status": "done",
-      "term": "Autumn 2026",
-      "school": "ELTE Faculty of Informatics",
-      "color": "amber",
-      "description": "The introduction to innovation and entrepreneurship, the business side of the EIT Digital programme."
+      "school": "ELTE Faculty of Informatics"
     },
     {
       "shelf": "bsc-computer-science",

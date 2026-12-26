@@ -25,7 +25,7 @@ Phase 6: missing images, brief checklist. Every page is built and responsive fro
 - News on phones: the helix is a still picture instead of a canvas (decision 64); to be confirmed on the owner's iPhone.
 
 ## Next
-1. After the Deep Network Development exams (January 2027): update its status in `education.json`, `cvs.json`, About, News and README, then `npm run cv:pdf`.
+1. After the Deep Network Development exams (January 2027): update its status in `cvs.json` (the bookshelf already shows it as finished), About, News and README, then `npm run cv:pdf`.
 2. Missing pictures: see `public/assets/_MISSING-FILES.tmp`.
 3. Brief section 9 checklist; try it with a real screen reader and a real phone.
 
