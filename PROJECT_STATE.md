@@ -1,6 +1,6 @@
 # Project state
 
-Updated 24 Dec 2026. The glass redesign is committed and pushed.
+Updated 26 Dec 2026. The glass redesign is committed and pushed.
 
 ## Current phase
 Phase 6: missing images, brief checklist. Every page is built and responsive from 320 to 1920px.
@@ -23,6 +23,7 @@ Phase 6: missing images, brief checklist. Every page is built and responsive fro
 - Lighter files (24 Dec 2026): WebP covers, smaller demo videos, a share card for links (decision 58).
 - References page, new Home and CV order (decisions 59 to 61); readable header over white pages, reachable network links, stronger focus rings (decision 63).
 - News on phones: the helix is a still picture instead of a canvas (decision 64); to be confirmed on the owner's iPhone.
+- README (26 Dec 2026): website button on top, a moving tour of the pages (`.github/readme/tour.svg`, drawn by `tools/draw.py tour` in the ELUCKTRON/ELUCKTRON repo), one-colour link badges, 3D reconstruction added to Selected Work.
 
 ## Next
 1. After the Deep Network Development exams (January 2027): update its status in `cvs.json` (the bookshelf already shows it as finished), About, News and README, then `npm run cv:pdf`.

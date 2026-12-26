@@ -1,5 +1,16 @@
 <div align="center">
 
+<a href="https://elucktron.github.io"><img src=".github/readme/visit-website.svg" alt="Visit my website" width="330" /></a>
+
+<a href="https://elucktron.github.io"><img src=".github/readme/tour.svg" alt="A tour of the website: home, how I got here, projects, 3D viewer, education and globe" width="100%" /></a>
+
+<a href="https://elucktron.github.io/#/news"><img src="https://img.shields.io/badge/%F0%9F%93%B0_News-E5484D?style=for-the-badge" alt="News" height="28"></a>
+<a href="https://elucktron.github.io/#/projects"><img src="https://img.shields.io/badge/%F0%9F%9A%80_Projects-D97706?style=for-the-badge" alt="Projects" height="28"></a>
+<a href="https://elucktron.github.io/#/education"><img src="https://img.shields.io/badge/%F0%9F%93%9A_Education-16A34A?style=for-the-badge" alt="Education" height="28"></a>
+<a href="https://elucktron.github.io/#/experience"><img src="https://img.shields.io/badge/%F0%9F%92%BC_Experience-0891B2?style=for-the-badge" alt="Experience" height="28"></a>
+<a href="https://elucktron.github.io/#/references"><img src="https://img.shields.io/badge/%F0%9F%92%AC_References-2563EB?style=for-the-badge" alt="References" height="28"></a>
+<a href="https://elucktron.github.io/#/globe"><img src="https://img.shields.io/badge/%F0%9F%8C%8D_Globe-7C3AED?style=for-the-badge" alt="Globe" height="28"></a>
+
 <img src="public/assets/profile/photo.jpg" alt="Portrait of Saeed Khanloo" width="140" />
 
 # 🚀 Saeed Khanloo
@@ -8,16 +19,12 @@
 
 MSc student in Autonomous Systems and Intelligent Robots · EIT Digital (ELTE Budapest, then KTH Stockholm)
 
-[![Website](https://img.shields.io/badge/elucktron.github.io-live-1e3a8a?style=for-the-badge&logo=githubpages&logoColor=white)](https://elucktron.github.io)
-[![React](https://img.shields.io/badge/Built_with-React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev)
-[![Tailwind CSS](https://img.shields.io/badge/Styled_with-Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![CI and deploy](https://img.shields.io/github/actions/workflow/status/ELUCKTRON/ELUCKTRON.github.io/deploy.yml?branch=main&style=for-the-badge&label=deploy)](https://github.com/ELUCKTRON/ELUCKTRON.github.io/actions/workflows/deploy.yml)
+<a href="https://www.linkedin.com/in/saeedkhanloo"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTIwLjQ0NyAyMC40NTJoLTMuNTU0di01LjU2OWMwLTEuMzI4LS4wMjctMy4wMzctMS44NTItMy4wMzctMS44NTMgMC0yLjEzNiAxLjQ0NS0yLjEzNiAyLjkzOXY1LjY2N0g5LjM1MVY5aDMuNDE0djEuNTYxaC4wNDZjLjQ3Ny0uOSAxLjYzNy0xLjg1IDMuMzctMS44NSAzLjYwMSAwIDQuMjY3IDIuMzcgNC4yNjcgNC40NTV2Ni4yODZ6TTUuMzM3IDcuNDMzYy0xLjE0NCAwLTIuMDYzLS45MjYtMi4wNjMtMi4wNjUgMC0xLjEzOC45Mi0yLjA2MyAyLjA2My0yLjA2MyAxLjE0IDAgMi4wNjQuOTI1IDIuMDY0IDIuMDYzIDAgMS4xMzktLjkyNSAyLjA2NS0yLjA2NCAyLjA2NXptMS43ODIgMTMuMDE5SDMuNTU1VjloMy41NjR2MTEuNDUyek0yMi4yMjUgMEgxLjc3MUMuNzkyIDAgMCAuNzc0IDAgMS43Mjl2MjAuNTQyQzAgMjMuMjI3Ljc5MiAyNCAxLjc3MSAyNGgyMC40NTFDMjMuMiAyNCAyNCAyMy4yMjcgMjQgMjIuMjcxVjEuNzI5QzI0IC43NzQgMjMuMiAwIDIyLjIyMiAwaC4wMDN6Ii8%2BPC9zdmc%2B&logoColor=white" alt="LinkedIn" height="32"></a>
+<a href="https://github.com/ELUCKTRON"><img src="https://img.shields.io/badge/GitHub-8A5CF6?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" height="32"></a>
+<a href="mailto:saeedkhanloo@yahoo.com"><img src="https://img.shields.io/badge/Email_me-6001D2?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTIgNWgyMHYxLjZsLTEwIDYuNEwyIDYuNnpNMiA5djEwaDIwVjlsLTEwIDYuNHoiLz48L3N2Zz4%3D&logoColor=white" alt="Email me" height="32"></a>
+<a href="https://elucktron.github.io/#/cv"><img src="https://img.shields.io/badge/My_CV-E09B1A?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTUgMmg5bDUgNXYxNUg1ek04IDExaDh2MS44SDh6bTAgNGg4djEuOEg4ek0xMyAzLjVWOGg0LjV6Ii8%2BPC9zdmc%2B&logoColor=white" alt="My CV" height="32"></a>
 
-### 📱 **Quick Links**
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-saeedkhanloo-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/saeedkhanloo)
-[![GitHub](https://img.shields.io/badge/GitHub-ELUCKTRON-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ELUCKTRON)
-[![Email](https://img.shields.io/badge/Email-get_in_touch-6001D2?style=for-the-badge&logo=yahoo&logoColor=white)](mailto:saeedkhanloo@yahoo.com)
+[![CI and deploy](https://img.shields.io/github/actions/workflow/status/ELUCKTRON/ELUCKTRON.github.io/deploy.yml?branch=main&style=for-the-badge&label=deploy&labelColor=1e3a8a&logo=githubactions&logoColor=white)](https://github.com/ELUCKTRON/ELUCKTRON.github.io/actions/workflows/deploy.yml)
 
 </div>
 
@@ -74,7 +81,8 @@ clearly and to make decisions that have a real cost.
 
 | Project | What it is | Built with |
 |---|---|---|
-| **What2Wear** | My BSc thesis (5/5). Suggests outfits from your own wardrobe based on the weather and the day. The model proposes, the code validates. | React, TypeScript, FastAPI, PostgreSQL, Docker |
+| **[3D Reconstruction from Phone Photos](https://elucktron.github.io/#/projects/3d-reconstruction)** | Turns a handful of overlapping phone photos into one coloured point cloud. | Python, NumPy, OpenCV |
+| **[What2Wear](https://elucktron.github.io/#/projects/what2wear)** | My BSc thesis (5/5). Suggests outfits from your own wardrobe based on the weather and the day. The model proposes, the code validates. | React, TypeScript, FastAPI, PostgreSQL, Docker |
 | **[ELTE Cybersecurity Lab Portal](https://github.com/elte-cybersec)** | The lab's public website, built so a visitor can learn from it. | React, TypeScript |
 | **[Arena Battle Sim](https://github.com/ELUCKTRON/gui-arena-simulator-univerity)** | A real-time arena simulation where every character runs on its own schedule. | Java, Swing |
 | **[Process Simulation with IPC](https://github.com/ELUCKTRON/cli-c-bunny-king-election-university)** | Two processes coordinating over pipes and signals on Linux. | C, POSIX |
@@ -155,7 +163,13 @@ tests/                  parser, schemas, copy rules, layout logic, import layers
 ### 🤝 **Let's Connect**
 
 **Looking for part-time R&D, applied AI or computer vision help in Budapest or Stockholm?**
-[Email me](mailto:saeedkhanloo@yahoo.com) · [LinkedIn](https://www.linkedin.com/in/saeedkhanloo) · [elucktron.github.io](https://elucktron.github.io)
+
+<a href="https://elucktron.github.io"><img src=".github/readme/visit-website.svg" alt="Visit my website" width="280" /></a>
+
+<a href="https://www.linkedin.com/in/saeedkhanloo"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTIwLjQ0NyAyMC40NTJoLTMuNTU0di01LjU2OWMwLTEuMzI4LS4wMjctMy4wMzctMS44NTItMy4wMzctMS44NTMgMC0yLjEzNiAxLjQ0NS0yLjEzNiAyLjkzOXY1LjY2N0g5LjM1MVY5aDMuNDE0djEuNTYxaC4wNDZjLjQ3Ny0uOSAxLjYzNy0xLjg1IDMuMzctMS44NSAzLjYwMSAwIDQuMjY3IDIuMzcgNC4yNjcgNC40NTV2Ni4yODZ6TTUuMzM3IDcuNDMzYy0xLjE0NCAwLTIuMDYzLS45MjYtMi4wNjMtMi4wNjUgMC0xLjEzOC45Mi0yLjA2MyAyLjA2My0yLjA2MyAxLjE0IDAgMi4wNjQuOTI1IDIuMDY0IDIuMDYzIDAgMS4xMzktLjkyNSAyLjA2NS0yLjA2NCAyLjA2NXptMS43ODIgMTMuMDE5SDMuNTU1VjloMy41NjR2MTEuNDUyek0yMi4yMjUgMEgxLjc3MUMuNzkyIDAgMCAuNzc0IDAgMS43Mjl2MjAuNTQyQzAgMjMuMjI3Ljc5MiAyNCAxLjc3MSAyNGgyMC40NTFDMjMuMiAyNCAyNCAyMy4yMjcgMjQgMjIuMjcxVjEuNzI5QzI0IC43NzQgMjMuMiAwIDIyLjIyMiAwaC4wMDN6Ii8%2BPC9zdmc%2B&logoColor=white" alt="LinkedIn" height="32"></a>
+<a href="https://github.com/ELUCKTRON"><img src="https://img.shields.io/badge/GitHub-8A5CF6?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" height="32"></a>
+<a href="mailto:saeedkhanloo@yahoo.com"><img src="https://img.shields.io/badge/Email_me-6001D2?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTIgNWgyMHYxLjZsLTEwIDYuNEwyIDYuNnpNMiA5djEwaDIwVjlsLTEwIDYuNHoiLz48L3N2Zz4%3D&logoColor=white" alt="Email me" height="32"></a>
+<a href="https://elucktron.github.io/#/cv"><img src="https://img.shields.io/badge/My_CV-E09B1A?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTUgMmg5bDUgNXYxNUg1ek04IDExaDh2MS44SDh6bTAgNGg4djEuOEg4ek0xMyAzLjVWOGg0LjV6Ii8%2BPC9zdmc%2B&logoColor=white" alt="My CV" height="32"></a>
 
 <sub>© 2026 Saeed Khanloo. Content and photos are mine; please ask before reusing them.</sub>
 
