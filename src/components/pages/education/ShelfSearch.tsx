@@ -6,6 +6,8 @@ interface ShelfSearchProps {
   onQuery: (query: string) => void
   /** Books on the shelves right now. */
   count: number
+  /** Whether any book still carries a bookmark, so the legend explains only what is shown. */
+  bookmarks: boolean
 }
 
 function Gold({ shape, className }: { shape: string; className: string }) {
@@ -15,7 +17,7 @@ function Gold({ shape, className }: { shape: string; className: string }) {
 }
 
 /** Search across every shelf, with the legend below it. */
-export default function ShelfSearch({ query, onQuery, count }: ShelfSearchProps) {
+export default function ShelfSearch({ query, onQuery, count, bookmarks }: ShelfSearchProps) {
   const searching = query.trim() !== ''
   return (
     <div className="flex flex-col items-center gap-5 text-center">
@@ -48,10 +50,12 @@ export default function ShelfSearch({ query, onQuery, count }: ShelfSearchProps)
           <Gold shape={STAR} className="size-3.5" />
           Star: closest to the work I look for
         </li>
-        <li className="flex items-center gap-2">
-          <Gold shape={BOOKMARK} className="h-5 w-2" />
-          Bookmark: still in progress
-        </li>
+        {bookmarks && (
+          <li className="flex items-center gap-2">
+            <Gold shape={BOOKMARK} className="h-5 w-2" />
+            Bookmark: still in progress
+          </li>
+        )}
       </ul>
     </div>
   )

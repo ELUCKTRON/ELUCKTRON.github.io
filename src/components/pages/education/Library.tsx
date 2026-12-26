@@ -14,6 +14,7 @@ import { useLibraryEvents } from './useLibraryEvents'
 /** Shelves with at most this many books share a row on wide screens. */
 const SMALL = 3
 const smallShelves = new Set(shelves.filter((s) => s.books.length <= SMALL).map((s) => s.key))
+const bookmarks = shelves.some((shelf) => shelf.books.some((book) => !book.done))
 
 /**
  * Every bookcase, the search, the preview card and the open book. State is split so that hovering
@@ -62,7 +63,7 @@ export default function Library() {
   const entry = openKey ? findBook(openKey) : undefined
   return (
     <>
-      <ShelfSearch query={query} onQuery={search} count={count} />
+      <ShelfSearch query={query} onQuery={search} count={count} bookmarks={bookmarks} />
       <div
         ref={rootRef}
         className="mt-16 flex flex-wrap justify-center gap-x-8 gap-y-20"

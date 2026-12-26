@@ -164,6 +164,7 @@
       "shelf": "msc-ausir",
       "name": "Principles of Artificial Intelligence",
       "status": "done",
+      "starred": true,
       "term": "Autumn 2026",
       "school": "ELTE Faculty of Informatics",
       "color": "plum",
@@ -331,8 +332,8 @@
     {
       "shelf": "learning-and-development",
       "name": "Speed Master Next Gen",
-      "status": "in progress",
-      "term": "Since November 2026",
+      "status": "done",
+      "term": "Autumn 2026",
       "school": "28DIGITAL",
       "color": "orange",
       "description": "A 28DIGITAL programme I was accepted to in November 2026. The first module is about organisational culture.",
