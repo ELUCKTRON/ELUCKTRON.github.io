@@ -75,7 +75,6 @@ export default function Library() {
             shelf={shelf}
             small={smallShelves.has(shelf.key)}
             openKey={openKey?.startsWith(`${shelf.key}/`) ? openKey : undefined}
-            searching={!!shelf.closed && wanted.trim() !== ''}
           />
         ))}
       </div>

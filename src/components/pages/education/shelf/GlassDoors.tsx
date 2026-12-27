@@ -1,8 +1,9 @@
 import { cn } from '@/lib/utils'
 import { KNOB } from './wood'
 
+/** Thin reflections only: glass that is too milky takes the colour out of the books behind it. */
 const GLARE =
-  'linear-gradient(112deg, transparent 22%, oklch(1 0 0 / 0.07) 30%, oklch(1 0 0 / 0.02) 44%, transparent 45%, transparent 58%, oklch(1 0 0 / 0.05) 64%, transparent 74%), linear-gradient(180deg, oklch(1 0 0 / 0.07), transparent 18%)'
+  'linear-gradient(112deg, transparent 22%, oklch(1 0 0 / 0.05) 30%, oklch(1 0 0 / 0.012) 44%, transparent 45%, transparent 58%, oklch(1 0 0 / 0.035) 64%, transparent 74%), linear-gradient(180deg, oklch(1 0 0 / 0.04), transparent 12%)'
 
 const DOOR =
   'absolute inset-y-0 w-1/2 border border-white/12 transition-[transform,opacity] duration-700 ease-out motion-reduce:transition-opacity motion-reduce:group-hover/case:transform-none'

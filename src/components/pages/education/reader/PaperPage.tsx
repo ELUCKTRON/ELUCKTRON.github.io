@@ -1,5 +1,6 @@
 import { useRef, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
+import { CLOTH } from '../bookColors'
 import { INK, pageBackground, pageStack } from './paper'
 import { useOverflows } from './useOverflows'
 
@@ -8,7 +9,7 @@ interface PaperPageProps {
   label: string
   /** Side on which the page is bound. */
   fold: 'left' | 'right'
-  /** Colour of the cover, which shows around the paper. */
+  /** Colour of the cover, which shows around the paper with its cloth. */
   cover: string
   children: ReactNode
 }
@@ -24,7 +25,7 @@ export default function PaperPage({ label, fold, cover, children }: PaperPagePro
   return (
     <div
       className={cn('absolute inset-0 py-1.5 shadow-2xl', left ? 'rounded-r-md' : 'rounded-l-md')}
-      style={{ background: cover }}
+      style={{ background: `${CLOTH}, ${cover}` }}
     >
       <div
         className={cn('size-full', left ? 'pr-3' : 'pl-3')}

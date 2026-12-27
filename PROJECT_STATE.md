@@ -1,6 +1,6 @@
 # Project state
 
-Updated 26 Dec 2026. The glass redesign is committed and pushed.
+Updated 27 Dec 2026. The glass redesign and the bookcase restyle (decision 65) are committed and pushed.
 
 ## Current phase
 Phase 6: missing images, brief checklist. Every page is built and responsive from 320 to 1920px.
@@ -11,7 +11,7 @@ Phase 6: missing images, brief checklist. Every page is built and responsive fro
   - Home: simulated LiDAR scan with real RANSAC (WebGL, web worker), new About, "How I got here" as a network ending in a robot, gold and silver awards, skills, buttons to News and LinkedIn.
   - News: LinkedIn posts merged into the timeline, filter by kind, helix colour follows time; major events are larger.
   - Projects: featured rows, detection frame, small exercises behind "Show more", search and tags; 3D reconstruction with an interactive point-cloud viewer; FridgeMate pipeline as a diagram.
-  - Education: bookshelves from `education.json` + `courses.json`; book title stays visible while opening, hover card no longer sticks; starred courses first, the Sadra cabinet starts closed.
+  - Education: bookshelves from `education.json` + `courses.json`; book title stays visible while opening, hover card no longer sticks; starred courses first; every case is open, with dyed cloth books and walnut wood (decision 65).
   - Experience: centred git graph, single column below 1024px.
   - Globe: Visited and Connections (numbers only); flick it to spin, scroll on it to zoom; story cards for four cities.
   - CV: General, SaaS / full-stack and Deep learning as one-page sheets from `content/cvs.json`; `npm run cv:pdf` prints the PDFs.

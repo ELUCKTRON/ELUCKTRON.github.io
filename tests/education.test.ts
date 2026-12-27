@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
 import { diffCourses } from '../scripts/syncCourses.ts'
-import { forLightText, luminance } from '../src/components/pages/education/bookColors.ts'
+import { dye, forLightText, luminance } from '../src/components/pages/education/bookColors.ts'
 import { HoverCardStore } from '../src/components/pages/education/hover/HoverCardStore.ts'
 import { flightPose, turnTransform } from '../src/components/pages/education/reader/flight.ts'
 import { filterShelves } from '../src/components/pages/education/shelf/filterShelves.ts'
@@ -71,13 +71,10 @@ describe('real education data', () => {
     expect(linked.filter((page) => !pages.has(page))).toEqual([])
   })
 
-  it('stars courses on both degrees and keeps the long old shelf closed', () => {
+  it('stars courses on both degrees', () => {
     const [msc, bsc] = shelves
     expect(msc.books[0].name).toBe('3D Computer Vision')
     expect(bsc.books.filter((book) => book.starred).length).toBeGreaterThan(5)
-    expect(shelves.filter((s) => s.closed).map((s) => s.key)).toEqual([
-      'associate-electrical-technology',
-    ])
   })
 
   it('marks every MSc course of the first semester as finished', () => {
@@ -133,11 +130,8 @@ describe('merging both course files', () => {
     expect(msc.books.map((book) => book.starred)).toEqual([true, true, false, false])
   })
 
-  it('needs no topics, and passes on which shelf stays closed', () => {
-    const own = file([{ shelf: 'old', name: 'Bare', description: 'Mine.' }])
-    own.shelves[2].closed = true
-    const shelves = buildShelves([], own)
-    expect(shelves.map(({ closed }) => Boolean(closed))).toEqual([false, false, true])
+  it('needs no topics', () => {
+    const shelves = buildShelves([], file([{ shelf: 'old', name: 'Bare', description: 'Mine.' }]))
     expect(shelves[2].books[0]).toMatchObject({ topics: [], built: [], starred: false, done: true })
   })
 
@@ -216,6 +210,21 @@ describe('shelf helpers', () => {
       expect(contrast).toBeGreaterThan(4.5)
     }
     expect(forLightText('#101820')).toBe('#101820')
+  })
+
+  it('dyes every synced colour deep enough for white text, and never grey', () => {
+    const spread = (hex: string) => {
+      const parts = [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16))
+      return Math.max(...parts) - Math.min(...parts)
+    }
+    for (const { color } of synced) {
+      const dyed = dye(color)
+      expect(dyed).toMatch(/^#[0-9a-f]{6}$/)
+      expect(1.05 / (luminance(dyed) + 0.05)).toBeGreaterThan(4.5)
+      expect(spread(dyed)).toBeGreaterThan(60)
+    }
+    // A grey stays the grey that was asked for.
+    expect(dye('#808080')).toBe('#808080')
   })
 })
 

@@ -2,23 +2,19 @@ import { memo } from 'react'
 import type { Shelf } from '@/data/educationData'
 import { cn } from '@/lib/utils'
 import Bookcase from './Bookcase'
-import Cabinet from './Cabinet'
 
 interface ShelfSectionProps {
   shelf: Shelf
   /** Few books: shares its row with the next small shelf on wide screens. */
   small: boolean
   openKey?: string
-  /** A search is running: only told to shelves behind doors, so the others need not render. */
-  searching: boolean
 }
 
 /** One degree or programme: its facts, then its bookcase. */
 const ShelfSection = memo(function ShelfSection(props: ShelfSectionProps) {
-  const { shelf, small, openKey, searching } = props
+  const { shelf, small, openKey } = props
   const headingId = `shelf-${shelf.key}`
   const count = shelf.books.length
-  const label = `Books on the shelf ${shelf.title}`
   return (
     <section
       aria-labelledby={headingId}
@@ -47,11 +43,12 @@ const ShelfSection = memo(function ShelfSection(props: ShelfSectionProps) {
         </p>
       </header>
       <div className="mt-auto">
-        {shelf.closed ? (
-          <Cabinet shelf={shelf} label={label} openKey={openKey} searching={searching} />
-        ) : (
-          <Bookcase label={label} plate={shelf.period} books={shelf.books} openKey={openKey} />
-        )}
+        <Bookcase
+          label={`Books on the shelf ${shelf.title}`}
+          plate={shelf.period}
+          books={shelf.books}
+          openKey={openKey}
+        />
       </div>
     </section>
   )

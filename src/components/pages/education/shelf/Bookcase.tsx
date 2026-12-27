@@ -1,13 +1,22 @@
-import type { ReactNode } from 'react'
 import type { Book } from '@/data/educationData'
 import BookSpine from './BookSpine'
 import GlassDoors from './GlassDoors'
 import Plate from './Plate'
-import { ROW } from './spineLayout'
-import { SHELF_ROWS, WOOD_BACK, WOOD_FRAME } from './wood'
+import { SHELF_ROWS, WOOD_BACK, WOOD_FRAME, WOOD_RAIL } from './wood'
 
 /** With more unstarred books than this, a shelf counts as long. */
 const LONG = 6
+
+/** The frame is a moulding: light on its top and left edges, shade on the others. */
+const FRAME =
+  'shadow-[0_30px_60px_-20px_rgb(0_0_0/0.75),inset_0_1px_0_rgb(255_255_255/0.28),inset_1px_0_0_rgb(255_255_255/0.1),inset_0_-2px_3px_rgb(0_0_0/0.45),inset_-1px_0_2px_rgb(0_0_0/0.35)]'
+
+/** A rail fills the frame between the two uprights; a thin dark line shows each joint. */
+const RAIL = 'absolute inset-x-3 h-3 border-x border-black/35 sm:inset-x-4 sm:h-4'
+
+/** The opening: a dark lip all round, and shade that gathers under the top and in the corners. */
+const INSIDE =
+  'shadow-[0_0_0_1px_rgb(0_0_0/0.55),0_1px_0_1px_rgb(255_255_255/0.14),inset_0_12px_30px_rgb(0_0_0/0.5),inset_18px_0_26px_-14px_rgb(0_0_0/0.75),inset_-18px_0_26px_-14px_rgb(0_0_0/0.75)]'
 
 interface BookcaseProps {
   label: string
@@ -16,15 +25,10 @@ interface BookcaseProps {
   books: Book[]
   /** Key of the book that is being read, when it belongs to this case. */
   openKey?: string
-  /** Only the first row shows, and none of its books can be reached: `children` covers it. */
-  shut?: boolean
-  /** Something in front of the glass, e.g. wooden doors. */
-  children?: ReactNode
 }
 
 /** The wooden case: brass plate, lit shelves full of books, and a glass front. */
-export default function Bookcase(props: BookcaseProps) {
-  const { label, plate, books, openKey, shut = false, children } = props
+export default function Bookcase({ label, plate, books, openKey }: BookcaseProps) {
   const starred = books.filter((book) => book.starred)
   const others = books.filter((book) => !book.starred)
   const spine = (book: Book) => (
@@ -41,17 +45,22 @@ export default function Bookcase(props: BookcaseProps) {
   return (
     <div
       data-reading={openKey ? '' : undefined}
-      className="group/case relative mx-auto w-fit max-w-full min-w-[min(100%,19rem)] rounded-lg p-3 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.75),inset_0_1px_0_rgb(255_255_255/0.18)] sm:p-4"
+      className={`group/case relative mx-auto w-fit max-w-full min-w-[min(100%,19rem)] rounded-lg p-3 sm:p-4 ${FRAME}`}
       style={{ background: WOOD_FRAME }}
     >
+      <span
+        aria-hidden="true"
+        className={`${RAIL} top-0 shadow-[inset_0_1px_0_rgb(255_255_255/0.28)]`}
+        style={{ background: WOOD_RAIL.top }}
+      />
+      <span
+        aria-hidden="true"
+        className={`${RAIL} bottom-0 shadow-[inset_0_-2px_3px_rgb(0_0_0/0.45)]`}
+        style={{ background: WOOD_RAIL.foot }}
+      />
       <Plate text={plate} />
       <div className="relative">
-        {/* Where a browser cannot animate to `auto`, the case simply has its new height at once. */}
-        <div
-          inert={shut}
-          className="overflow-hidden rounded-sm shadow-[inset_0_0_0_1px_rgb(0_0_0/0.5),inset_0_12px_30px_rgb(0_0_0/0.55)] transition-[height] duration-700 ease-in-out [interpolate-size:allow-keywords] motion-reduce:transition-none"
-          style={{ background: WOOD_BACK, height: shut ? `${ROW}rem` : 'auto' }}
-        >
+        <div className={`overflow-hidden rounded-sm ${INSIDE}`} style={{ background: WOOD_BACK }}>
           <ul
             aria-label={label}
             className="flex flex-wrap justify-center gap-x-1 px-3 sm:px-6"
@@ -65,8 +74,7 @@ export default function Bookcase(props: BookcaseProps) {
             {others.map(spine)}
           </ul>
         </div>
-        {!shut && <GlassDoors />}
-        {children}
+        <GlassDoors />
       </div>
     </div>
   )

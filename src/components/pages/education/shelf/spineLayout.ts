@@ -5,9 +5,9 @@ import { seed } from '../bookColors.ts'
  * their shelves grow with it, so no title is cut off.
  */
 
-/** Height of one shelf row and of its wooden board. */
-export const ROW = 16
-export const BOARD = 0.875
+/** Height of one shelf row, and of its wooden board: the top in front of the books and the front. */
+export const ROW = 16.5
+export const BOARD = 1.25
 
 const LINE = 1
 const SIDE_PADDING = 1.5

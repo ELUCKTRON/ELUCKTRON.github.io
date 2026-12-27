@@ -49,8 +49,6 @@ export const ShelfSchema = z.strictObject({
   school: text,
   period: text,
   result: text.optional(),
-  /** Kept behind wooden doors until the visitor opens them: for a long shelf that matters less. */
-  closed: z.boolean().optional(),
   /** Still going: its courses count as in progress unless they say otherwise. */
   current: z.boolean(),
   /** e.g. "ELTE-BSC-": a course at github.com/<user>/ELTE-BSC-Analysis-1 belongs here. */
@@ -186,8 +184,8 @@ export function buildShelves(synced: SyncedCourse[], file: EducationFile): Shelf
     const keys = books.map((book) => book.key)
     const twice = books.find((book, index) => keys.indexOf(book.key) !== index)
     if (twice) throw new Error(`"${twice.name}" is on the shelf "${shelf.title}" twice.`)
-    const { key, title, school, period, result, closed, current, details } = shelf
-    return { key, title, school, period, result, closed, current, details, books }
+    const { key, title, school, period, result, current, details } = shelf
+    return { key, title, school, period, result, current, details, books }
   })
 }
 

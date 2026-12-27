@@ -1,5 +1,5 @@
 import { Search } from 'lucide-react'
-import { BOOKMARK, GILT, STAR } from './shelf/wood'
+import { BOOKMARK, FOIL, STAR } from './shelf/wood'
 
 interface ShelfSearchProps {
   query: string
@@ -12,7 +12,7 @@ interface ShelfSearchProps {
 
 function Gold({ shape, className }: { shape: string; className: string }) {
   return (
-    <span aria-hidden="true" className={className} style={{ background: GILT, clipPath: shape }} />
+    <span aria-hidden="true" className={className} style={{ background: FOIL, clipPath: shape }} />
   )
 }
 
