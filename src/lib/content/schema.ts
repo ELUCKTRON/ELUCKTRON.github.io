@@ -181,9 +181,8 @@ export const HackathonSchema = z.object({
   certificates: z.array(CertificateSchema),
 })
 
-/** Project video: a .mp4/.webm inside public/assets/, or a YouTube watch or youtu.be link. */
+/** Project video: a .mp4/.webm inside public/assets/. */
 const VIDEO_FILE = /^(?!\/)(?!.*\.\.)[A-Za-z0-9/_.-]+\.(mp4|webm)$/i
-const YOUTUBE = /^https:\/\/(www\.)?(youtube\.com\/watch\?v=|youtu\.be\/)[A-Za-z0-9_-]{6,}/
 
 /** One scene of the point-cloud viewer: made by scripts/convert-cloud.py. */
 export const CloudSceneSchema = z.object({
@@ -223,12 +222,10 @@ export const ProjectSchema = z.object({
     .optional(),
   /** Reconstructed scenes to turn in 3D at the top of the page. */
   clouds: z.array(CloudSceneSchema),
-  /** A video file in public/assets/ (.mp4 or .webm) or a YouTube link. */
+  /** A video file in public/assets/ (.mp4 or .webm). */
   video: z
     .string()
-    .refine((value) => VIDEO_FILE.test(value) || YOUTUBE.test(value), {
-      message: 'use a .mp4/.webm path inside public/assets/ or a YouTube link',
-    })
+    .regex(VIDEO_FILE, 'use a .mp4/.webm path inside public/assets/')
     .optional(),
   /** Thumbnail before the video plays; the project image when left out. */
   videoPoster: assetPath.optional(),

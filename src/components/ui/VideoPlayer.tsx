@@ -4,14 +4,8 @@ import { cn } from '@/lib/utils'
 import { assetUrl } from '@/utils/assets'
 import AssetImage from './AssetImage'
 
-/** YouTube video id from a watch or youtu.be link. */
-function youtubeId(url: string) {
-  const match = /(?:v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/.exec(url)
-  return match?.[1]
-}
-
 interface VideoPlayerProps {
-  /** Path inside public/assets/ (.mp4/.webm) or a YouTube link. */
+  /** Path inside public/assets/ (.mp4/.webm). */
   src: string
   /** Thumbnail shown before playing (path inside public/assets/). */
   poster?: string
@@ -23,12 +17,10 @@ interface VideoPlayerProps {
 
 /**
  * Shows a thumbnail with a play button; nothing of the video loads before the visitor clicks.
- * YouTube runs through youtube-nocookie.com and is not contacted before the click (no tracking
- * on page load).
+ * Only our own files: a player of another site would show it the visitor's IP address.
  */
 export default function VideoPlayer({ src, poster, title, className, fallback }: VideoPlayerProps) {
   const [playing, setPlaying] = useState(false)
-  const youtube = src.startsWith('https://') ? youtubeId(src) : undefined
 
   return (
     <div
@@ -38,27 +30,17 @@ export default function VideoPlayer({ src, poster, title, className, fallback }:
       )}
     >
       {playing ? (
-        youtube ? (
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${youtube}?autoplay=1&rel=0`}
-            title={title}
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            allowFullScreen
-            className="absolute inset-0 size-full"
-          />
-        ) : (
-          <video
-            src={assetUrl(src)}
-            poster={poster ? assetUrl(poster) : undefined}
-            preload="none"
-            controls
-            autoPlay
-            playsInline
-            className="absolute inset-0 size-full bg-black object-contain"
-          >
-            <track kind="captions" />
-          </video>
-        )
+        <video
+          src={assetUrl(src)}
+          poster={poster ? assetUrl(poster) : undefined}
+          preload="none"
+          controls
+          autoPlay
+          playsInline
+          className="absolute inset-0 size-full bg-black object-contain"
+        >
+          <track kind="captions" />
+        </video>
       ) : (
         <button
           type="button"

@@ -130,14 +130,12 @@ describe('builder', () => {
     expect(portfolio.projects[0].links.map((l) => l.kind)).toEqual(['external', 'email'])
   })
 
-  it('accepts project videos as asset files or YouTube links', () => {
+  it('accepts project videos as asset files only, no player of another site', () => {
     expect(
       buildPortfolio(minimal('- video: projects/one/demo.mp4')).portfolio.projects[0].video,
     ).toBe('projects/one/demo.mp4')
-    expect(
-      buildPortfolio(minimal('- video: https://youtu.be/abcdef123')).portfolio.projects[0].video,
-    ).toContain('youtu.be')
-    expect(() => buildPortfolio(minimal('- video: projects/one/demo.mov'))).toThrow(/YouTube link/)
+    for (const video of ['projects/one/demo.mov', 'https://youtu.be/abcdef123'])
+      expect(() => buildPortfolio(minimal(`- video: ${video}`))).toThrow(/public\/assets/)
   })
 
   it('rejects links that are not https, mailto, section or route', () => {

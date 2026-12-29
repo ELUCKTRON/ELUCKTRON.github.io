@@ -18,7 +18,7 @@ const SIZES = {
   certificate:
     'The whole sheet, 1600 px on the long side, .webp, under 200 KB. Blur the signatures of other people.',
   video:
-    '.mp4 (H.264), up to 1080p, under 50 MB: GitHub refuses files over 100 MB. Longer videos: use an unlisted YouTube link instead.',
+    '.mp4 (H.264), up to 1080p, under 50 MB: GitHub refuses files over 100 MB. Longer videos: cut or compress them (npm run videos).',
 }
 
 /** Every asset referenced by the content, with what it is for. */
@@ -76,7 +76,7 @@ export function expectedAssets(portfolio: Portfolio): ExpectedAsset[] {
     })
   }
   for (const project of portfolio.projects) {
-    if (project.video && !project.video.startsWith('https://')) {
+    if (project.video) {
       assets.push({
         path: project.video,
         what: `Video: ${project.title}`,

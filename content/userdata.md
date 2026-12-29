@@ -688,8 +688,8 @@ The canvas and business plan were made with Claude's help.
   left out, it is applied work (thesis, internship). Both are filters on the Projects page.
   languages: what it is written in.
   languages and stack become the filter tags on the Projects page.
-  video: optional, on the detail page: a .mp4/.webm in public/assets/ (under 50 MB) or a
-    YouTube link (loads only when played). videoPoster: optional thumbnail, else the image.
+  video: optional, on the detail page: a .mp4/.webm in public/assets/ (under 50 MB);
+    no YouTube, see DECISIONS.md 66. videoPoster: optional thumbnail, else the image.
   imageRatio: shape of the image, only when it is far from 16/10, e.g. 16/9.
   A project with featured or a video has its own page and is always listed; the others wait
     behind "Show more".

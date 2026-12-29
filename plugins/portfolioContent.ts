@@ -71,7 +71,7 @@ export function portfolioContent(file = 'content/userdata.md'): Plugin {
       if (!serving) {
         for (const project of result.portfolio.projects) {
           const { video } = project
-          if (video && !video.startsWith('https://') && !existsSync(path.join(assetsDir, video))) {
+          if (video && !existsSync(path.join(assetsDir, video))) {
             delete project.video
             this.info(`Video not added yet, page shows the image: public/assets/${video}`)
           }
