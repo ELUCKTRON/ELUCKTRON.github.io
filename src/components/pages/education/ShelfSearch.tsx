@@ -1,4 +1,6 @@
-import { Search } from 'lucide-react'
+import { Search, X } from 'lucide-react'
+import { useRef } from 'react'
+import { trackSpot } from '@/utils/pointerEffects'
 import { BOOKMARK, FOIL, STAR } from './shelf/wood'
 
 interface ShelfSearchProps {
@@ -19,18 +21,41 @@ function Gold({ shape, className }: { shape: string; className: string }) {
 /** Search across every shelf, with the legend below it. */
 export default function ShelfSearch({ query, onQuery, count, bookmarks }: ShelfSearchProps) {
   const searching = query.trim() !== ''
+  const input = useRef<HTMLInputElement>(null)
+  const clear = () => {
+    onQuery('')
+    input.current?.focus()
+  }
   return (
     <div className="flex flex-col items-center gap-5 text-center">
-      <label className="glass-panel flex w-full max-w-md items-center gap-3 rounded-full px-5 focus-within:ring-3 focus-within:ring-ring">
-        <Search aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+      {/* A well set into the page: a light follows the pointer along its edge, gold while typing. */}
+      <label
+        onPointerMove={trackSpot}
+        className="search-well glass-panel spotlight group flex h-14 w-full max-w-md items-center gap-3 rounded-full pr-2.5 pl-5"
+      >
+        <Search
+          aria-hidden="true"
+          className="size-[1.125rem] shrink-0 text-muted-foreground transition-colors group-focus-within:text-highlight"
+        />
         <span className="sr-only">Search the books</span>
         <input
+          ref={input}
           type="search"
           value={query}
           onChange={(event) => onQuery(event.target.value)}
           placeholder="Search by course or topic"
-          className="h-12 w-full min-w-0 bg-transparent text-base outline-none placeholder:text-muted-foreground"
+          className="h-full w-full min-w-0 bg-transparent text-base outline-none placeholder:text-muted-foreground"
         />
+        {searching && (
+          <button
+            type="button"
+            onClick={clear}
+            aria-label="Clear the search"
+            className="grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+          >
+            <X aria-hidden="true" className="size-4" />
+          </button>
+        )}
       </label>
       <p aria-live="polite" className="text-sm text-muted-foreground">
         {!count && 'No book matches. Try a shorter word.'}

@@ -41,8 +41,10 @@ const GenomeListItem = memo(function GenomeListItem({ event, compact, year }: Ge
           <Link
             to={event.href}
             className={cn(
-              'mt-0.5 block font-heading leading-snug text-balance outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:ring-3 focus-visible:after:ring-ring',
-              major ? 'text-xl font-semibold tracking-tight' : 'text-base text-foreground/90',
+              'mt-0.5 block font-heading text-balance outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:ring-3 focus-visible:after:ring-ring',
+              major ? 'text-xl font-semibold' : 'text-base text-foreground/90',
+              // After the size: cn() drops a line height that comes before one.
+              'leading-snug',
             )}
           >
             {event.title}

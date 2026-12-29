@@ -5,7 +5,13 @@ import { gaussian, seededRandom } from '../src/lib/pointcloud/random.ts'
 import { ransac, triesNeeded } from '../src/lib/pointcloud/ransac.ts'
 import { ROOM, scanRoom } from '../src/lib/pointcloud/scene.ts'
 import { INLIER_THRESHOLD, segmentScan } from '../src/lib/pointcloud/segment.ts'
-import { momentAt, pickGuesses, showLength } from '../src/lib/pointcloud/timeline.ts'
+import {
+  momentAt,
+  pickGuesses,
+  settledAt,
+  showLength,
+  TIMING,
+} from '../src/lib/pointcloud/timeline.ts'
 
 const NOISE = 0.01
 
@@ -149,5 +155,17 @@ describe('camera and timeline', () => {
     expect(end.search).toBeNull()
     for (const lock of end.locks) expect(lock).toBeCloseTo(1, 3)
     expect(pickGuesses(100, 42, 5)).toEqual([0, 20, 40, 60, 42])
+  })
+
+  it('lets a label count from the moment its shape locks, and ends on the full number', () => {
+    const firstLock = TIMING.fitStart + TIMING.search
+    expect(momentAt(firstLock - 0.01, 4).counts).toEqual([0, 0, 0, 0])
+    const half = momentAt(firstLock + TIMING.count / 2, 4).counts
+    expect(half[0]).toBeGreaterThan(0.5)
+    expect(half[0]).toBeLessThan(1)
+    expect(half[3]).toBe(0)
+    // The still picture (reduced motion) is drawn at this time: every number must be whole.
+    for (const count of momentAt(settledAt(4), 4).counts) expect(count).toBeCloseTo(1, 6)
+    expect(momentAt(settledAt(4), 4).pulse).toBeNull()
   })
 })

@@ -25,7 +25,12 @@ export default function HeroText({ ref }: { ref: RefObject<HTMLDivElement | null
       </p>
       <div className="mt-5 flex w-full flex-col flex-wrap items-center justify-center gap-3 sm:flex-row">
         {profile.actions.map((action, index) => (
-          <ActionLink key={action.href} link={action} variant={index === 0 ? 'default' : 'link'} />
+          <ActionLink
+            key={action.href}
+            link={action}
+            variant={index === 0 ? 'default' : 'link'}
+            className={index === 0 ? 'shine hover:bg-primary' : undefined}
+          />
         ))}
         <ContactLinks
           className={cn(contactCells, 'glass-panel rounded-3xl px-1.5 py-0.5 sm:rounded-full')}

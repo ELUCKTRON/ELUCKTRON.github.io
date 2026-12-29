@@ -51,6 +51,9 @@
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
 
+  /* Something worked: the address was copied. */
+  --color-success: var(--success);
+
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -135,6 +138,13 @@
   --glass-edge: oklch(1 0 0 / 0.95);
   --glass-line: oklch(0.4 0.06 262 / 0.16);
   --glass-shadow: 0 24px 60px -32px oklch(0.3 0.08 264 / 0.45);
+  /* Spotlight on a filled button: faint on navy so the white label keeps its contrast. */
+  --spot-light: oklch(1 0 0 / 0.2);
+  --spot-edge: var(--highlight);
+  /* Shine on the main button: quiet on navy, where the label is white. */
+  --shine-top: oklch(1 0 0 / 0.18);
+  --shine-glint: oklch(1 0 0 / 0.22);
+  --success: oklch(0.47 0.13 150);
   --ambient-a: oklch(0.86 0.07 215 / 0.55);
   --ambient-b: oklch(0.86 0.07 290 / 0.45);
   --ambient-c: oklch(0.92 0.06 75 / 0.5);
@@ -195,6 +205,11 @@
     --glass-edge: oklch(1 0 0 / 0.2);
     --glass-line: oklch(1 0 0 / 0.1);
     --glass-shadow: 0 28px 70px -34px oklch(0 0 0 / 0.9);
+    --spot-light: oklch(1 0 0 / 0.55);
+    --spot-edge: oklch(1 0 0 / 0.95);
+    --shine-top: oklch(1 0 0 / 0.32);
+    --shine-glint: oklch(1 0 0 / 0.55);
+    --success: oklch(0.82 0.17 150);
     --ambient-a: oklch(0.5 0.12 225 / 0.34);
     --ambient-b: oklch(0.42 0.16 285 / 0.32);
     --ambient-c: oklch(0.6 0.12 70 / 0.14);
@@ -233,6 +248,17 @@
     font-weight: 600;
     font-stretch: 112%;
     letter-spacing: -0.02em;
+    /* Hubot's own word gap is narrow, and the tight tracking takes more of it. */
+    word-spacing: 0.06em;
+  }
+  /*
+   * The heading voice is the same outside h1 to h3: titles in lists, quotes, large numbers. At its
+   * normal width with tight tracking the letters touched. SVG text keeps its measured width.
+   */
+  .font-heading:not(text) {
+    font-stretch: 112%;
+    letter-spacing: -0.02em;
+    word-spacing: 0.06em;
   }
   /* Tailwind leaves the arrow on buttons; everything clickable shows the finger. */
   button:not(:disabled),
@@ -263,6 +289,93 @@
   }
   to {
     stroke-dashoffset: 0;
+  }
+}
+
+/* Scan again: the sweep crosses in the first third of its time, then waits. */
+@keyframes scan-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  30%,
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/*
+ * The reflection in my name is a slanted window that slides across a bright copy of the letters.
+ * The window moves one way and the copy the same distance back, so the copy stays on the letters:
+ * transforms only, which cost nothing while the reflection waits. The window is 40% of the name
+ * wide, so 260% of its own width is 104% of the copy's.
+ */
+@keyframes brand-window {
+  from {
+    transform: translateX(-110%) skewX(-18deg);
+  }
+  16%,
+  to {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+@keyframes brand-copy {
+  from {
+    transform: skewX(18deg) translateX(44%);
+  }
+  16%,
+  to {
+    transform: skewX(18deg) translateX(-104%);
+  }
+}
+
+/* The same crossing once, at the moment the pointer arrives. */
+@keyframes brand-window-now {
+  from {
+    transform: translateX(-110%) skewX(-18deg);
+  }
+  to {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+@keyframes brand-copy-now {
+  from {
+    transform: skewX(18deg) translateX(44%);
+  }
+  to {
+    transform: skewX(18deg) translateX(-104%);
+  }
+}
+
+/* The main button: the glint crosses in the first fifth of its time, then waits. */
+@keyframes shine-glint {
+  from {
+    transform: translateX(-110%);
+  }
+  22%,
+  to {
+    transform: translateX(110%);
+  }
+}
+
+/* The same glint once, at the moment the pointer arrives. */
+@keyframes shine-glint-now {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(110%);
+  }
+}
+
+/* Scan again: a ring that leaves the button on a click. A pill grows evenly with these two scales. */
+@keyframes scan-ping {
+  from {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.22, 1.8);
   }
 }
 
@@ -299,6 +412,294 @@
     .glass-panel {
       background: var(--card);
       backdrop-filter: none;
+    }
+  }
+
+  /*
+   * A soft light under the pointer, for a filled button. `trackSpot` sets --spot-x and --spot-y;
+   * without a pointer (keyboard focus) the light sits in the middle.
+   */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+    --spot-at: var(--spot-x, 50%) var(--spot-y, 50%);
+  }
+  .spotlight::before,
+  .spotlight::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  /* The light on the surface, under the label. */
+  .spotlight::before {
+    inset: 0;
+    background: radial-gradient(circle 5.5rem at var(--spot-at), var(--spot-light), transparent);
+  }
+  /* The same light on the edge: a ring that only shows near the pointer. */
+  .spotlight::after {
+    inset: -2px;
+    padding: 2px;
+    background: radial-gradient(circle 4.5rem at var(--spot-at), var(--spot-edge), transparent);
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+  .spotlight:hover::before,
+  .spotlight:hover::after,
+  .spotlight:focus-visible::before,
+  .spotlight:focus-visible::after {
+    opacity: 1;
+  }
+
+  /*
+   * A search field set into the page like a well. Use it with `glass-panel spotlight` and
+   * `trackSpot`: a gold light follows the pointer along the edge, and the edge is gold while typing.
+   */
+  .search-well {
+    --spot-edge: var(--highlight);
+    --spot-light: oklch(1 0 0 / 0.06);
+    box-shadow:
+      inset 0 2px 8px oklch(0 0 0 / 0.16),
+      var(--glass-shadow);
+    transition: border-color 0.15s;
+  }
+  .search-well:focus-within {
+    border-color: var(--highlight);
+    box-shadow:
+      inset 0 2px 8px oklch(0 0 0 / 0.16),
+      0 0 0 3px color-mix(in oklab, var(--highlight) 45%, transparent),
+      var(--glass-shadow);
+  }
+  /* The field's own clear button replaces the browser's. */
+  .search-well input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  /*
+   * My name in the header, lettered in metal like the medals: gold on the landing page, silver on
+   * every other page. A reflection crosses it now and then, and at once on hover. All of it is
+   * painted inside the letters, so nothing lights up behind them. Five tones per metal, from the
+   * deepest shade to the lit one, then the glint of the reflection; in the light theme the lit tone
+   * still has 4.5:1 on the bar, because this is small text.
+   */
+  .brand {
+    /* The window waits outside the name: it must not widen the bar. */
+    overflow: clip;
+    --metal-deep: oklch(0.3 0.02 255);
+    --metal-shade: oklch(0.38 0.024 250);
+    --metal-body: oklch(0.46 0.022 245);
+    --metal-lit: oklch(0.53 0.018 240);
+    --metal-glint: oklch(0.74 0.012 235);
+  }
+  .brand[aria-current='page'] {
+    --metal-deep: oklch(0.39 0.09 66);
+    --metal-shade: oklch(0.45 0.105 70);
+    --metal-body: oklch(0.51 0.12 76);
+    --metal-lit: oklch(0.55 0.125 82);
+    --metal-glint: oklch(0.76 0.13 90);
+  }
+  @media not print {
+    .dark .brand {
+      --metal-deep: oklch(0.58 0.025 255);
+      --metal-shade: oklch(0.7 0.024 250);
+      --metal-body: oklch(0.81 0.018 245);
+      --metal-lit: oklch(0.92 0.01 240);
+      --metal-glint: oklch(1 0 0);
+    }
+    .dark .brand[aria-current='page'] {
+      --metal-deep: oklch(0.62 0.12 68);
+      --metal-shade: oklch(0.72 0.14 76);
+      --metal-body: oklch(0.8 0.145 83);
+      --metal-lit: oklch(0.9 0.12 92);
+      --metal-glint: oklch(0.98 0.05 98);
+    }
+  }
+  .brand-name {
+    position: relative;
+    display: inline-block;
+    background: linear-gradient(
+      176deg,
+      var(--metal-lit) 14%,
+      var(--metal-body) 34%,
+      var(--metal-shade) 53%,
+      var(--metal-deep) 60%,
+      var(--metal-body) 66%,
+      var(--metal-lit) 84%,
+      var(--metal-body) 96%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  /* The window, with soft edges. Shown only where motion is welcome. */
+  .brand-glint {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    transform-origin: 0 0;
+    transform: translateX(-110%) skewX(-18deg);
+    mask-image: linear-gradient(90deg, transparent, #000 38%, #000 62%, transparent);
+  }
+  /* The bright copy of the letters, as wide as the name, drawn from the link's own text. */
+  .brand-glint::before {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 250%;
+    transform-origin: 0 0;
+    transform: skewX(18deg) translateX(44%);
+    -webkit-text-fill-color: var(--metal-glint);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .brand-glint {
+      display: block;
+      animation: brand-window 7s ease-in-out 4s infinite;
+    }
+    .brand-glint::before {
+      animation: brand-copy 7s ease-in-out 4s infinite;
+    }
+    .brand:hover .brand-glint {
+      animation: brand-window-now 0.9s ease-in-out;
+    }
+    .brand:hover .brand-glint::before {
+      animation: brand-copy-now 0.9s ease-in-out;
+    }
+  }
+  /* Contrast themes drop backgrounds: the letters get their own colour back. */
+  @media (forced-colors: active) {
+    .brand-name {
+      background: none;
+      -webkit-text-fill-color: currentColor;
+    }
+    .brand-glint {
+      display: none;
+    }
+  }
+
+  /*
+   * The main button of a page: a lit surface with a soft glow under it, and a glint that crosses
+   * now and then, and at once when the pointer arrives.
+   */
+  .shine {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-image: linear-gradient(180deg, var(--shine-top), transparent 62%);
+    box-shadow:
+      inset 0 1px 0 var(--shine-top),
+      0 10px 24px -12px color-mix(in oklab, var(--primary) 90%, transparent);
+  }
+  .shine::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 36%, var(--shine-glint) 50%, transparent 64%);
+    transform: translateX(-110%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .shine::before {
+      animation: shine-glint 4.5s ease-in-out 2.5s infinite;
+    }
+    .shine:hover::before {
+      animation: shine-glint-now 0.7s ease-out;
+    }
+  }
+
+  /*
+   * Scan again. Once a scan is fitted, a sweep crosses the button now and then, like the scanner's
+   * own; the icon leans on hover and makes one turn per click, and a click sends out a ping.
+   */
+  .scan-button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .scan-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      100deg,
+      transparent 30%,
+      color-mix(in oklab, var(--highlight) 30%, transparent) 50%,
+      transparent 70%
+    );
+    transform: translateX(-100%);
+  }
+  .scan-button svg {
+    rotate: calc(var(--turns, 0) * 1turn);
+  }
+  .scan-ping,
+  .scan-ping::after {
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--highlight);
+    border-radius: 9999px;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .scan-ping::after {
+    content: '';
+    inset: -1.5px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .scan-button:not([data-scanning])::before {
+      animation: scan-sweep 5s ease-in-out 1.2s infinite;
+    }
+    .scan-button svg {
+      transition: rotate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .scan-button:hover svg {
+      rotate: calc(var(--turns, 0) * 1turn + 60deg);
+    }
+    .scan-ping {
+      animation: scan-ping 0.7s ease-out;
+    }
+    .scan-ping::after {
+      animation: scan-ping 0.7s ease-out 0.16s;
+    }
+  }
+
+  /*
+   * Home sections rise in softly when they come into view (`useShown`), the heading first.
+   * Screen only: paper and reduced motion get the finished page at once.
+   */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    [data-reveal] > * {
+      transition:
+        opacity 0.6s ease-out,
+        transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    [data-reveal] > :nth-child(n + 2) {
+      transition-delay: 0.12s;
+    }
+    [data-reveal='waiting'] > * {
+      opacity: 0;
+      transform: translateY(1.75rem);
+    }
+  }
+
+  /* A cover that leans toward the mouse, 8 degrees at most; `trackTilt` on a parent sets the lean. */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .tilt {
+      transform: perspective(60rem) rotateY(calc(var(--tilt-x, 0) * 16deg))
+        rotateX(calc(var(--tilt-y, 0) * -14deg));
+      transition: transform 0.25s ease-out;
     }
   }
 

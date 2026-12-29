@@ -1,6 +1,6 @@
 /**
  * Only one WebGL scene on a page animates at a time. A scene further down the page says when it is
- * in view; the hero listens and holds still for as long.
+ * in view; the hero listens and, once its own show is over, holds still for as long.
  */
 type Listener = (busy: boolean) => void
 

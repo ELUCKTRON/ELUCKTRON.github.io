@@ -2,6 +2,7 @@ import { Mail } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
 import { profile } from '@/data/profileData'
 import { cn } from '@/lib/utils'
+import { trackSpot } from '@/utils/pointerEffects'
 import HomeSection from '../HomeSection'
 import CopyEmail from './CopyEmail'
 
@@ -21,9 +22,11 @@ export default function WorkWithMe() {
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <a
             href={`mailto:${profile.email}`}
+            onPointerMove={trackSpot}
             className={cn(
               buttonVariants(),
-              'h-12 rounded-full px-8 text-base font-semibold dark:bg-highlight dark:text-highlight-foreground dark:hover:bg-highlight/85',
+              // Solid on hover: the spotlight is the feedback, and a tint under it would cost contrast.
+              'spotlight h-12 rounded-full px-8 text-base font-semibold hover:bg-primary dark:bg-highlight dark:text-highlight-foreground dark:hover:bg-highlight/85',
             )}
           >
             <Mail aria-hidden="true" />

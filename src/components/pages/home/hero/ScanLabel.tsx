@@ -8,6 +8,7 @@ const WALL = 1
 
 /** Data label of a found shape. Invisible until the player places it. */
 function ScanLabel({ shape, index }: { shape: FoundShape; index: number }) {
+  const inliers = shape.inliers.toLocaleString('en')
   return (
     <li
       className={cn(
@@ -21,7 +22,14 @@ function ScanLabel({ shape, index }: { shape: FoundShape; index: number }) {
         {shape.radius && <span className="hidden sm:inline"> r {shape.radius.toFixed(2)} m</span>}
       </span>
       <span className="block text-foreground/80">
-        {shape.inliers.toLocaleString('en')}
+        {/* The player counts this up as the shape locks on; the width is kept for the full number. */}
+        <span
+          data-count={shape.inliers}
+          className="inline-block text-right"
+          style={{ minWidth: `${inliers.length}ch` }}
+        >
+          {inliers}
+        </span>
         <span className="hidden sm:inline"> inliers</span>
       </span>
     </li>

@@ -6,7 +6,7 @@ import { PointCloudRenderer } from './PointCloudRenderer.ts'
 import { ScanSource } from './ScanSource.ts'
 import type { Segmentation } from './segment.ts'
 import type { ScanReport } from './takeScan.ts'
-import { momentAt, pickGuesses, showLength } from './timeline.ts'
+import { momentAt, pickGuesses, settledAt } from './timeline.ts'
 import type { Scan } from './types.ts'
 import { COMPACT, DISTANCE, layoutView, poseAt, type Box, type View } from './view.ts'
 import { watchHero, type Pull } from './watchHero.ts'
@@ -102,7 +102,7 @@ export class ScanPlayer {
     )
     this.show = { ...report, guesses }
     this.renderer.setScan(scan, result, patches)
-    this.time = this.options.still ? showLength(result.shapes.length) : 0
+    this.time = this.options.still ? settledAt(result.shapes.length) : 0
     this.announced = false
     this.options.onScan(scan, result)
     this.layout()
@@ -145,7 +145,8 @@ export class ScanPlayer {
   /** Asks for a frame if there is a reason to draw one. */
   private wake() {
     if (this.request || !this.onScreen || document.hidden) return
-    // While another scene has its turn, frames are drawn on request only and the clock stands.
+    // Once the show is over and another scene has its turn, frames are drawn on request only and
+    // the clock stands.
     this.last = performance.now()
     this.request = requestAnimationFrame(this.tick)
   }
@@ -154,7 +155,10 @@ export class ScanPlayer {
     this.request = 0
     const step = Math.min(MAX_STEP, Math.max(0, (now - this.last) / 1000))
     this.last = now
-    const moving = !this.options.still && !this.yielding
+    // Another scene's turn stops the camera drift and the quiet sweep, never the show itself:
+    // a scan stopped half-way stays grey until the visitor scrolls all the way back up.
+    const resting = this.yielding && this.announced
+    const moving = !this.options.still && !resting
     if (moving) this.time += step
     this.draw(step)
     if (!moving || !this.onScreen || document.hidden) return
@@ -179,7 +183,8 @@ export class ScanPlayer {
       : null
     const { lens, dot, quiet, floor } = view
     this.renderer.draw({ matrix, lens, distance: DISTANCE, dot, quiet, floor, moment, guess })
-    placeLabels(this.options.labels.children, this.anchors, matrix, view, moment.locks)
+    const { locks, counts } = moment
+    placeLabels(this.options.labels.children, this.anchors, matrix, view, locks, counts)
 
     if (moment.done && !this.announced) {
       this.announced = true

@@ -11,7 +11,9 @@ export default function Footer() {
         <p className="text-pretty">
           © {YEAR} {profile.fullName}, {profile.location}
         </p>
-        {profile.privacy && <p className="text-xs text-balance">{profile.privacy}</p>}
+        {profile.privacy && (
+          <p className="text-xs leading-relaxed text-balance">{profile.privacy}</p>
+        )}
       </div>
     </footer>
   )

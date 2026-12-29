@@ -92,11 +92,13 @@ const GeneRow = memo(function GeneRow({
             }}
             onBlur={onLeave}
             className={cn(
-              'block max-w-md scroll-my-28 font-heading leading-snug text-balance decoration-primary/60 underline-offset-4 outline-none group-hover:text-foreground group-hover:underline focus-visible:underline',
+              'block max-w-md scroll-my-28 font-heading text-balance decoration-primary/60 underline-offset-4 outline-none group-hover:text-foreground group-hover:underline focus-visible:underline',
               left && 'ml-auto',
               major
-                ? 'text-xl font-semibold tracking-tight text-foreground lg:text-2xl'
+                ? 'text-xl font-semibold text-foreground lg:text-2xl'
                 : 'text-base text-foreground/90 lg:text-lg',
+              // After the size: cn() drops a line height that comes before one.
+              'leading-snug lg:leading-snug',
             )}
           >
             {/* Stretched over the row, so the marker and the empty space open the event too. */}

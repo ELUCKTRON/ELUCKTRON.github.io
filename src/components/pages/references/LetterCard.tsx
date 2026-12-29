@@ -27,8 +27,10 @@ export default function LetterCard({ reference, lead }: LetterCardProps) {
         >
           <p
             className={cn(
-              'font-heading leading-snug font-medium tracking-tight text-pretty',
+              'font-heading font-medium text-pretty',
               lead ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl',
+              // After the size: cn() drops a line height that comes before one.
+              'leading-snug',
             )}
           >
             “{quote}”

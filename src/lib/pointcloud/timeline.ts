@@ -7,6 +7,8 @@ export const TIMING = {
   /** Per shape: guesses flicker by, then the best one locks on. */
   search: 0.62,
   lock: 0.4,
+  /** A label's number climbs to its value from the moment its shape locks on. */
+  count: 0.8,
   /** Guesses shown per shape. */
   guesses: 7,
   /** After the show, a faint sweep keeps passing this often. */
@@ -21,6 +23,8 @@ export interface Moment {
   search: { shape: number; guess: number } | null
   /** 0..1 per shape: how far it has locked on. */
   locks: number[]
+  /** 0..1 per shape: how far the number in its label has climbed. */
+  counts: number[]
   done: boolean
   /** 0..1 position of the quiet sweep once the show is over, else null. */
   pulse: number | null
@@ -33,6 +37,11 @@ export function showLength(shapes: number) {
   return TIMING.fitStart + shapes * (TIMING.search + TIMING.lock)
 }
 
+/** When nothing moves any more: the last number has climbed too. The still picture is drawn here. */
+export function settledAt(shapes: number) {
+  return showLength(shapes) - TIMING.lock + Math.max(TIMING.lock, TIMING.count)
+}
+
 /** What the show looks like `time` seconds in. Pure, so any moment can be drawn directly. */
 export function momentAt(time: number, shapes: number): Moment {
   const perShape = TIMING.search + TIMING.lock
@@ -40,6 +49,7 @@ export function momentAt(time: number, shapes: number): Moment {
   const shape = Math.floor(fitting / perShape)
   const within = fitting - shape * perShape
   const end = showLength(shapes)
+  const since = (i: number) => fitting - i * perShape - TIMING.search
   return {
     arrive: easeOut(clamp01(time / TIMING.arrive)),
     sweep: clamp01((time - TIMING.sweepStart) / TIMING.sweep),
@@ -47,9 +57,8 @@ export function momentAt(time: number, shapes: number): Moment {
       fitting >= 0 && shape < shapes && within < TIMING.search
         ? { shape, guess: Math.floor((within / TIMING.search) * TIMING.guesses) }
         : null,
-    locks: Array.from({ length: shapes }, (_, i) =>
-      easeOut(clamp01((fitting - i * perShape - TIMING.search) / TIMING.lock)),
-    ),
+    locks: Array.from({ length: shapes }, (_, i) => easeOut(clamp01(since(i) / TIMING.lock))),
+    counts: Array.from({ length: shapes }, (_, i) => easeOut(clamp01(since(i) / TIMING.count))),
     done: time >= end,
     pulse: time > end + 1 ? ((time - end - 1) % TIMING.pulse) / TIMING.pulse : null,
   }

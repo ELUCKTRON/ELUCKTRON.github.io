@@ -1,6 +1,6 @@
 # Project state
 
-Updated 27 Dec 2026. The glass redesign and the bookcase restyle (decision 65) are committed and pushed.
+Updated 29 Dec 2026. The glass redesign and the bookcase restyle (decision 65) are committed and pushed.
 
 ## Current phase
 Phase 6: missing images, brief checklist. Every page is built and responsive from 320 to 1920px.
@@ -24,6 +24,7 @@ Phase 6: missing images, brief checklist. Every page is built and responsive fro
 - References page, new Home and CV order (decisions 59 to 61); readable header over white pages, reachable network links, stronger focus rings (decision 63).
 - News on phones: the helix is a still picture instead of a canvas (decision 64); to be confirmed on the owner's iPhone.
 - README (26 Dec 2026): website button on top, a moving tour of the pages (`.github/readme/tour.svg`, drawn by `tools/draw.py tour` in the ELUCKTRON/ELUCKTRON repo), one-colour link badges, 3D reconstruction added to Selected Work.
+- Design polish (29 Dec 2026): the hero scan no longer freezes when the 3D viewer below scrolls into view before the shapes are fitted (`ScanPlayer.ts`: it gives way only once the show is over); "Scan again" has a sweep, a turning icon and a ping on click; "Email me" has a spotlight under the pointer (`spotlight` class in `theme.css`, `src/utils/pointerEffects.ts`). Three quiet effects from the design skills: the sections under the hero rise in when they come into view (`home/useShown.ts`, `data-reveal`), the supporting covers in Selected work lean toward the mouse (`tilt`), and the inlier numbers in the scan labels count up as each shape locks on (`timeline.ts` `counts`). "Copy address" turns green with a tick; "See my projects" has a lit surface and a glint (`shine`); the Education and Projects searches are a deeper well with a clear button (`search-well`); my name in the header is lettered in metal like the medals, gold on the landing page and silver elsewhere, with a reflection inside the letters, moved by transforms only (`brand`). Fonts: the heading font now has one width and tracking everywhere (`.font-heading` in `theme.css`), with a little word spacing; quotes and News titles got back the line height that `cn()` dropped (a size class after a `leading-*` class removes it). `private/PROJECT_MAP.md` still needs the two new files.
 
 ## Next
 1. After the Deep Network Development exams (January 2027): update its status in `cvs.json` (the bookshelf already shows it as finished), About, News and README, then `npm run cv:pdf`.

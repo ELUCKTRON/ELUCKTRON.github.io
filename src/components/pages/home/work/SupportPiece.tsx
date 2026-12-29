@@ -1,15 +1,21 @@
 import { Link } from 'react-router'
 import AssetImage from '@/components/ui/AssetImage'
 import type { Project } from '@/types/portfolio'
+import { dropTilt, trackTilt } from '@/utils/pointerEffects'
 import { ratioOf } from '@/utils/ratio'
 
-/** A supporting piece: the cover without a frame, its name and one line. */
+/** A supporting piece: the cover without a frame, leaning toward the mouse, its name and one line. */
 export default function SupportPiece({ project }: { project: Project }) {
   const ratio = project.imageRatio ?? '16/10'
   return (
     // Growing by its shape gives neighbours covers of the same height.
-    <article className="group relative min-w-0 md:basis-0" style={{ flexGrow: ratioOf(ratio) }}>
-      <div className="overflow-hidden rounded-xl">
+    <article
+      onPointerMove={trackTilt}
+      onPointerLeave={dropTilt}
+      className="group relative min-w-0 md:basis-0"
+      style={{ flexGrow: ratioOf(ratio) }}
+    >
+      <div className="tilt overflow-hidden rounded-xl">
         <AssetImage
           src={project.image}
           alt={project.imageAlt ?? project.title}

@@ -24,7 +24,7 @@ export function useNearViewport(ref: RefObject<HTMLElement | null>, margin = '40
   return near
 }
 
-/** Holds the page's WebGL turn while the element is in view, so the hero stands still. */
+/** Holds the page's WebGL turn while the element is in view, so the finished hero stands still. */
 export function useSceneTurn(ref: RefObject<HTMLElement | null>) {
   useEffect(() => {
     if (!ref.current) return

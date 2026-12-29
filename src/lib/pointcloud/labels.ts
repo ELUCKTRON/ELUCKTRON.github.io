@@ -5,13 +5,25 @@ import type { View } from './view.ts'
 /** Space kept between a label and the screen edge, the photo and the text. */
 const GAP = 8
 
-/** Moves the DOM labels to their shapes. A label that would cover the text stays hidden. */
+/** The number in a label climbs to its true value, which `data-count` keeps. */
+function showCount(label: HTMLElement, progress: number) {
+  const number = label.querySelector<HTMLElement>('[data-count]')
+  if (!number) return
+  const text = Math.round(progress * Number(number.dataset.count)).toLocaleString('en')
+  if (number.textContent !== text) number.textContent = text
+}
+
+/**
+ * Moves the DOM labels to their shapes and lets their numbers climb. A label that would cover the
+ * text stays hidden.
+ */
 export function placeLabels(
   labels: HTMLCollection,
   anchors: LabelAnchor[],
   matrix: Float32Array,
   { lens, photoHalf, textBox }: View,
   locks: number[],
+  counts: number[],
 ) {
   anchors.forEach(({ point, placement }, i) => {
     const label = labels[i]
@@ -38,6 +50,7 @@ export function placeLabels(
       top < textBox.y + textBox.height + GAP &&
       left < textBox.x + textBox.width + GAP &&
       left + width > textBox.x - GAP
+    showCount(label, counts[i] ?? 1)
     label.style.opacity = covers ? '0' : String(lock)
     label.style.transform = `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px)`
   })

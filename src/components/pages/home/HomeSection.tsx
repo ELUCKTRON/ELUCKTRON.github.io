@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
+import { useShown } from './useShown'
 
 interface HomeSectionProps {
   title: string
@@ -24,8 +25,16 @@ export default function HomeSection({
   children,
 }: HomeSectionProps) {
   const loud = tone === 'loud'
+  const section = useRef<HTMLElement>(null)
+  const shown = useShown(section)
   return (
-    <section aria-labelledby={id} className={cn('mx-auto w-full px-5 py-10 sm:py-14', className)}>
+    // data-reveal: the heading, then the content, rise in when the section comes into view.
+    <section
+      ref={section}
+      aria-labelledby={id}
+      data-reveal={shown ? 'shown' : 'waiting'}
+      className={cn('mx-auto w-full px-5 py-10 sm:py-14', className)}
+    >
       <header className={cn('text-center', loud ? 'mb-8' : 'mb-5')}>
         <h2
           id={id}

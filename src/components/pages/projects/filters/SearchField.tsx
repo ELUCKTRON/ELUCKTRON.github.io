@@ -1,4 +1,6 @@
-import { Search } from 'lucide-react'
+import { Search, X } from 'lucide-react'
+import { useRef } from 'react'
+import { trackSpot } from '@/utils/pointerEffects'
 
 interface SearchFieldProps {
   value: string
@@ -6,22 +8,42 @@ interface SearchFieldProps {
   onBlur: () => void
 }
 
+/** The search of the filter row: the same well as on Education, in the row's height. */
 export default function SearchField({ value, onChange, onBlur }: SearchFieldProps) {
+  const input = useRef<HTMLInputElement>(null)
+  const clear = () => {
+    onChange('')
+    input.current?.focus()
+  }
   return (
-    <label className="relative block min-w-0 flex-1 sm:w-52 sm:flex-none">
+    <label
+      onPointerMove={trackSpot}
+      className="search-well glass-panel spotlight group flex h-9 min-w-0 flex-1 items-center gap-2 rounded-full pr-1 pl-3 sm:w-60 sm:flex-none"
+    >
       <span className="sr-only">Search projects by name or technology</span>
       <Search
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+        className="size-4 shrink-0 text-muted-foreground transition-colors group-focus-within:text-highlight"
       />
       <input
+        ref={input}
         type="search"
         value={value}
         onChange={(event) => onChange(event.target.value)}
         onBlur={onBlur}
         placeholder="Search"
-        className="h-9 w-full rounded-full border border-border bg-background/50 pr-3 pl-9 text-base text-foreground placeholder:text-muted-foreground focus-visible:border-highlight focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none sm:text-sm"
+        className="h-full w-full min-w-0 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground sm:text-sm"
       />
+      {value !== '' && (
+        <button
+          type="button"
+          onClick={clear}
+          aria-label="Clear the search"
+          className="grid size-7 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+        >
+          <X aria-hidden="true" className="size-3.5" />
+        </button>
+      )}
     </label>
   )
 }
