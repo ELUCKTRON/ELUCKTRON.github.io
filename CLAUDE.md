@@ -87,4 +87,14 @@ src/
 - Back buttons use `useBack(fallback)` (history back, so ScrollRestoration restores the list position). No global smooth scrolling: it breaks scroll-to-top on new pages.
 
 ## Skills
-`portfolio-news` (add news, awards, courses and jobs here and on LinkedIn): lives in the private skill library, linked into `.claude/skills/` and git-ignored. Edit it there, never copy it into this repo.
+General skills come from the private skill library, linked into `~/.claude/skills/` and called by name:
+
+| Task | Skill |
+|---|---|
+| Add or change a feature | `project-feature` |
+| A look, a layout, an effect or a part | the `web-` skills |
+| The final check of a page: phone, contrast, keyboard, no motion | `web-site-basics` |
+| Legal: legal notice, privacy text, pictures and names of others, a new font, video, form or outside service | `legal-check` |
+| Test, check security, and remember what passed | `tester`, `security-auditor`, `check-log` |
+
+`portfolio-news` (add news, awards, courses and jobs here and on LinkedIn): lives in the same library, linked into `.claude/skills/` and git-ignored. Edit it there, never copy it into this repo.
